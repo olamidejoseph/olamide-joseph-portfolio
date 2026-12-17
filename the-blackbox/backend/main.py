@@ -11,6 +11,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from google import genai
 from tavily import TavilyClient
@@ -25,7 +26,12 @@ load_dotenv(BASE_DIR / ".env")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    if origin.strip()
+]
 
 DB_PATH = BASE_DIR / "blackbox_memory.db"
 
@@ -35,7 +41,15 @@ app = FastAPI(
         "A portfolio assistant with generative AI, "
         "live web research and persistent knowledge."
     ),
-    version="1.0.0",
+    version="1.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 ai_client = (
@@ -368,11 +382,16 @@ def needs_web_research(message: str) -> bool:
     triggers = [
         "search the web",
         "search online",
+        "web search",
         "look this up",
+        "look up",
         "research this",
+        "research online",
         "find sources",
         "provide sources",
         "cite your sources",
+        "with sources",
+        "according to recent",
         "latest",
         "current news",
         "today",
@@ -639,19 +658,31 @@ def chat(request: ChatRequest):
 
     saved_research = retrieve_saved_research(message)
 
+    if not ai_client:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Gemini is not configured on the backend. "
+                "Set GEMINI_API_KEY in backend/.env and restart the API."
+            ),
+        )
+
     try:
         reply = generate_ai_answer(
             message=message,
-            history=history,
+            history=history[:-1],
             web_results=web_results,
             saved_research=saved_research,
         )
-    except Exception:
-        reply = (
-            "I couldn't reach the AI service successfully. "
-            "Check your Gemini API key, model availability, internet "
-            "connection, and usage limits, then try again."
-        )
+    except Exception as error:
+        error_name = type(error).__name__
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                f"Gemini request failed ({error_name}). "
+                "Check the API key, selected model, quota, and backend logs."
+            ),
+        ) from error
 
     # Save research with its sources for future retrieval.
     memory_saved = False
@@ -802,7 +833,10 @@ def health_check():
     return {
         "status": "healthy",
         "ai_configured": bool(ai_client),
+        "ai_provider": "Google Gemini",
+        "ai_model": GEMINI_MODEL,
         "web_search_configured": bool(web_client),
+        "web_search_provider": "Tavily",
         "persistent_memory": True,
     }
 
