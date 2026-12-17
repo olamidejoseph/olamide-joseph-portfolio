@@ -1,41 +1,78 @@
 # THE BLACKBOX
 
-An experimental, monochrome portfolio combining three experiences:
-
-- **THE BLACKBOX** — portfolio identity and navigation.
-- **THE VOID** — immersive visuals and interaction.
-- **THE ENGINE ROOM** — technical demos and AI-powered tools.
-
-The profile intentionally uses an abstract monogram rather than a personal photograph.
+An experimental, monochrome portfolio combining a personal project archive with an AI-assisted intelligence layer.
 
 ## Current build
 
-Phase 1 frontend foundation:
-- React + Vite
-- Tailwind CSS
+### Frontend
+- React 18 + Vite 6
+- Tailwind CSS 3
 - Motion for React
-- Light/dark mode with saved preference and system preference on first visit
-- Responsive navigation
+- Responsive navigation with a sticky header and mobile menu
+- Light/dark theme with saved preference
 - Keyboard command palette (`Ctrl/Cmd + K`, or `/`)
-- Interactive terminal commands
-- Portfolio AI, AI Lab, and AI Builder preview panels
-- Reduced-motion support
+- Interactive portfolio terminal
+- Selected project cards with live-demo or source-code links
+- Cinematic THE UNSEEN splash screen
+- Portfolio Intelligence chat with Markdown rendering
 
-**Important:** the AI panels are currently honest UI previews. They do not call an LLM yet. The FastAPI backend and secure model integration are subsequent milestones.
+### Backend
+- FastAPI service proxied through Vite at `/api`
+- Gemini-powered general responses
+- Direct answers grounded in verified portfolio data
+- Tavily web research when configured
+- SQLite conversation history and saved research memory
+- Health endpoint at `/api/health`
+
+### Modules and current scope
+- **Portfolio Intelligence:** connected to the FastAPI `/api/chat` endpoint.
+- **The AI Lab:** interface preview; interactive experiments are not implemented yet.
+- **The AI Builder:** interface preview; prototype generation is not implemented yet.
 
 ## Requirements
 
 - Node.js 20.19+ or 22.12+
 - npm
+- Python 3.10+
 
 ## Run locally
+
+Open the `the-blackbox` project folder in VS Code.
+
+### 1. Frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite prints a local URL, usually `http://localhost:5173`.
+Vite normally serves the frontend at `http://localhost:5173`.
+
+### 2. Backend
+
+In a second terminal:
+
+**PowerShell**
+```powershell
+py -m venv backend/.venv
+backend/.venv/Scripts/Activate.ps1
+pip install -r backend/requirements.txt
+Copy-Item backend/.env.example backend/.env
+uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env
+uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Add your own provider credentials to `backend/.env`. Never commit that file or expose provider keys in frontend code.
+
+The backend health check is available at `http://127.0.0.1:8000/api/health`. The Vite development server proxies frontend `/api` requests to this backend.
 
 ## Production build
 
@@ -44,18 +81,12 @@ npm run build
 npm run preview
 ```
 
-## Suggested next steps
+The production-ready frontend files are generated in `dist`.
 
-1. Replace sample project descriptions with verified project details and working demo/repository links.
-2. Add the Python FastAPI backend and environment-based server-side LLM credentials.
-3. Implement portfolio Q&A grounded in a verified data file.
-4. Build the AI Lab demonstrations.
-5. Build the AI Builder with strict output validation and a sandboxed preview iframe.
-6. Add tests, accessibility checks, analytics only if desired, and deployment configuration.
+## Security notes
 
-## Security rules for the AI Builder
-
-- Never expose a provider API key in frontend code or a `VITE_` variable.
-- Never execute arbitrary generated code on the FastAPI host.
-- Validate inputs and output sizes, rate-limit public endpoints, and sandbox previews.
-- Treat generated code and prompts as untrusted input.
+- Keep Gemini and Tavily keys in the backend environment only.
+- Do not place secrets in `VITE_` variables.
+- Do not execute arbitrary generated code on the FastAPI host.
+- Treat prompts, retrieved web pages, and generated code as untrusted input.
+- The AI Lab and AI Builder remain previews until their execution and sandboxing controls are implemented.
