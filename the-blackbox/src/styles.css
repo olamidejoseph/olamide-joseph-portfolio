@@ -161,6 +161,60 @@ body { background: var(--bg); color: var(--text); transition: background .25s ea
 .project-stack span { border: 1px solid var(--line); color: var(--text-soft); padding: 5px 7px; font: 8px 'IBM Plex Mono', monospace; }
 .project-live-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text); font: 9px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-decoration: none; transition: gap .2s ease, color .2s ease; }
 .project-live-link:hover { gap: 12px; color: var(--accent); }
+.solaris-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(48, 71, 132, .28), transparent 58%),
+    linear-gradient(145deg, #080d20, #111a34 58%, #070b18);
+}
+.solaris-starfield {
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #dbe5ff 98%, transparent),
+    radial-gradient(1px 1px at 78% 24%, #dbe5ff 98%, transparent),
+    radial-gradient(1px 1px at 31% 72%, #dbe5ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 81%, #dbe5ff 98%, transparent),
+    radial-gradient(1px 1px at 62% 11%, #dbe5ff 98%, transparent),
+    radial-gradient(1px 1px at 7% 86%, #dbe5ff 98%, transparent);
+  background-size: 100% 100%;
+}
+.solaris-orbit {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(181, 199, 255, .22);
+  border-radius: 50%;
+  transform: scaleY(.48) rotate(-24deg);
+}
+.solaris-orbit-two { width: 53%; transform: scaleY(.48) rotate(28deg); border-style: dashed; }
+.solaris-orbit-three { width: 35%; transform: scaleY(.48) rotate(68deg); }
+.solaris-sun {
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff4c5, #f5bd6c 40%, #d77a39 72%, #7e3e35);
+  box-shadow: 0 0 22px rgba(255, 186, 104, .6), 0 0 60px rgba(255, 145, 72, .22);
+  z-index: 1;
+}
+.solaris-planet { position: absolute; border-radius: 50%; box-shadow: inset -5px -3px 7px rgba(0,0,0,.55), 0 0 12px rgba(170,190,255,.18); }
+.solaris-planet-one { width: 5%; aspect-ratio: 1; background: #8c9aaf; top: 24%; left: 28%; }
+.solaris-planet-two { width: 8%; aspect-ratio: 1; background: linear-gradient(135deg,#7dc1dc,#245c9b); top: 61%; right: 24%; }
+.solaris-planet-three { width: 12%; aspect-ratio: 1; background: linear-gradient(135deg,#e3c69d,#8d6e52); right: 18%; top: 29%; }
+.solaris-caption, .solaris-index {
+  position: absolute;
+  color: #aebcde;
+  font: 7px 'IBM Plex Mono', monospace;
+  letter-spacing: .12em;
+}
+.solaris-caption { left: 7%; bottom: 7%; }
+.solaris-index { right: 7%; top: 7%; color: #7f8cac; }
+
 .scout-visual { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--surface-raised); }
 .scout-grid-lines { position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(135deg, black, transparent 85%); }
 .scout-orbit { position: absolute; width: 170px; height: 170px; border: 1px solid var(--line); border-radius: 50%; }
