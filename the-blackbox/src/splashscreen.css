@@ -133,13 +133,13 @@
 .unseen-curtain--left {
   left: 0;
   transform-origin: left;
-  animation: unseen-curtain-left 0.85s 7.9s cubic-bezier(.76,0,.24,1) forwards;
+  animation: unseen-curtain-left 0.85s 4.2s cubic-bezier(.76,0,.24,1) forwards;
 }
 
 .unseen-curtain--right {
   right: 0;
   transform-origin: right;
-  animation: unseen-curtain-right 0.85s 7.9s cubic-bezier(.76,0,.24,1) forwards;
+  animation: unseen-curtain-right 0.85s 4.2s cubic-bezier(.76,0,.24,1) forwards;
 }
 
 .unseen-screen--leaving {
