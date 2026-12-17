@@ -99,6 +99,8 @@ GitHub Pages can host the static React frontend, but it cannot run this FastAPI 
 
 ## Publish without Vercel
 
+The GitHub Pages deployment workflow rebuilds the frontend whenever files in this project change on the `main` branch.
+
 The repository includes a GitHub Pages workflow for the React frontend and a Render Blueprint for the FastAPI backend.
 
 1. In GitHub, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected.
