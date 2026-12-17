@@ -25,6 +25,8 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { capabilities, projects } from "./data";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
 const navItems = [
   { label: "Work", href: "#work" },
   { label: "System", href: "#system" },
@@ -207,7 +209,7 @@ function AIOverlay({ mode, onClose }) {
     const controller = new AbortController();
     setApiStatus("checking");
 
-    fetch("/api/health", { signal: controller.signal })
+    fetch(`${API_BASE_URL}/api/health`, { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("API health check failed");
         return response.json();
@@ -251,7 +253,7 @@ function AIOverlay({ mode, onClose }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
