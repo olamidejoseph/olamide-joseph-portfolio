@@ -117,6 +117,20 @@ PORTFOLIO = {
             "url": "https://wishlist-omega-six.vercel.app/",
         },
         {
+            "name": "SOLARIS 3D",
+            "description": (
+                "A cinematic, interactive Solar System explorer built with "
+                "Three.js. It features nine celestial bodies, orbital motion, "
+                "planet selection and facts, camera controls, and simulation "
+                "speed controls."
+            ),
+            "status": "Source available",
+            "url": (
+                "https://github.com/olamidejoseph/solaris-3d-project/"
+                "tree/main/solaris-3d"
+            ),
+        },
+        {
             "name": "OTOBONG",
             "description": "A fashion project.",
             "status": "Details to be documented",
