@@ -349,7 +349,7 @@ function AIOverlay({ mode, onClose }) {
                     ? "CHECKING BACKEND"
                     : apiStatus === "offline"
                       ? "BACKEND UNREACHABLE"
-                      : `API ONLINE · GEMINI ${aiReady ? "READY" : "NOT CONFIGURED"} · TAVILY ${webReady ? "READY" : "NOT CONFIGURED"}`}
+                      : `API ONLINE · GEMINI ${aiReady ? "KEY SET" : "NOT CONFIGURED"} · TAVILY ${webReady ? "KEY SET" : "NOT CONFIGURED"}`}
                 </span>
               </div>
             )}
