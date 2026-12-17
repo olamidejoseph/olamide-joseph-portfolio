@@ -51,6 +51,18 @@ export const projects = [
     visual: "wishlist",
     link: "https://wishlist-omega-six.vercel.app/",
   },
+  {
+    number: "06",
+    title: "SOLARIS 3D",
+    type: "INTERACTIVE 3D EXPERIENCE",
+    description:
+      "A cinematic Solar System explorer built with Three.js. Explore nine celestial bodies, inspect planetary facts, and control orbital motion in an interactive 3D scene.",
+    stack: ["Three.js", "JavaScript", "Vite", "WebGL"],
+    status: "SOURCE AVAILABLE",
+    visual: "solaris",
+    link: "https://github.com/olamidejoseph/solaris-3d-project/tree/main/solaris-3d",
+    linkLabel: "VIEW SOURCE CODE",
+  },
 ];
 
 export const capabilities = [
