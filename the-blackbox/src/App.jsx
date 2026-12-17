@@ -453,7 +453,7 @@ function AIOverlay({ mode, onClose }) {
                   ? apiStatus === "offline"
                     ? "CHECK BACKEND SERVER"
                     : aiReady
-                      ? "GEMINI CONNECTION READY"
+                      ? "GEMINI KEY CONFIGURED"
                       : "AI CONNECTION NOT VERIFIED"
                   : "MODULE IN DEVELOPMENT"}
               </span>
