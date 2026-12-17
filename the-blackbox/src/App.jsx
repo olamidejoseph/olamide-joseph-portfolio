@@ -84,6 +84,22 @@ function ProjectVisual({ kind }) {
       </div>
     );
   }
+  if (kind === "solaris") {
+    return (
+      <div className="project-visual solaris-visual" aria-hidden="true">
+        <div className="solaris-starfield" />
+        <div className="solaris-orbit solaris-orbit-one" />
+        <div className="solaris-orbit solaris-orbit-two" />
+        <div className="solaris-orbit solaris-orbit-three" />
+        <div className="solaris-sun" />
+        <span className="solaris-planet solaris-planet-one" />
+        <span className="solaris-planet solaris-planet-two" />
+        <span className="solaris-planet solaris-planet-three" />
+        <span className="solaris-caption">A CINEMATIC SOLAR SYSTEM</span>
+        <span className="solaris-index">3D / 006</span>
+      </div>
+    );
+  }
   if (kind === "scout") {
     return (
       <div className="project-visual scout-visual" aria-hidden="true">
@@ -458,9 +474,9 @@ export default function App() {
     const commands = {
       help: "AVAILABLE: ABOUT · WORK · SYSTEM · AI · LAB · BUILD · CONTACT · CLEAR",
       about: "A petroleum engineering student and frontend developer exploring interfaces, systems, and AI-assisted tools.",
-      work: "THREE PROJECT STUDIES ARE AVAILABLE ABOVE. MORE ENGINEERING NOTES WILL BE ADDED AS PROJECTS SHIP.",
-      system: "FRONTEND: REACT + VITE / STYLING: TAILWIND / MOTION: MOTION FOR REACT / BACKEND: FASTAPI (PLANNED)",
-      ai: "PORTFOLIO INTELLIGENCE IS IN PREVIEW. THE REAL MODEL CONNECTION WILL BE ADDED VIA THE PYTHON BACKEND.",
+      work: "SIX PROJECTS ARE FEATURED ABOVE, INCLUDING EDIT SCOUT AI, BIRTHDAY WISHLIST, OTOBONG, MARK BOX AND SOLARIS 3D. EXPLORE THE PROJECT CARDS FOR DETAILS AND LINKS.",
+      system: "FRONTEND: REACT + VITE / STYLING: TAILWIND CSS / MOTION: MOTION FOR REACT / BACKEND: FASTAPI + GEMINI / WEB RESEARCH: TAVILY / MEMORY: SQLITE",
+      ai: "PORTFOLIO INTELLIGENCE IS CONNECTED TO THE FASTAPI BACKEND. GEMINI HANDLES GENERAL RESPONSES; VERIFIED PORTFOLIO FACTS ARE ANSWERED DIRECTLY. TAVILY WEB RESEARCH AND SQLITE RESEARCH MEMORY ARE AVAILABLE WHEN CONFIGURED.",
       lab: "THE AI LAB MODULE IS QUEUED FOR PHASE 4.",
       build: "THE AI BUILDER MODULE IS QUEUED FOR PHASE 5.",
       cv: "CV: FRONTEND DEVELOPER / REACT.JS / JAVASCRIPT / TAILWIND CSS. SCROLL TO THE CV SECTION TO REVIEW OR PRINT THE FULL RESUME.",
@@ -551,7 +567,7 @@ export default function App() {
                 <div className="project-title-row"><h3>{project.title}</h3><ArrowUpRight size={20} /></div>
                 <p className="project-description">{project.description}</p>
                 <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer">OPEN LIVE PROJECT <ArrowUpRight size={14} /></a>}
+                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel || "OPEN LIVE PROJECT"} <ArrowUpRight size={14} /></a>}
               </motion.article>
             ))}
           </div>
@@ -608,8 +624,10 @@ export default function App() {
             <div className="resume-links"><a href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={14} /> GitHub <ArrowUpRight size={12} /></a><a href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={12} /></a><a href="https://otobong.vercel.app/" target="_blank" rel="noreferrer">Portfolio Projects <ArrowUpRight size={12} /></a></div>
             <div className="resume-section"><h4><span>01</span> PROFESSIONAL SUMMARY</h4><p>Intermediate Frontend Developer skilled in HTML, CSS, JavaScript, React.js, and Tailwind CSS, with hands-on experience developing and deploying web projects. Interested in building responsive, accessible, and user-friendly web applications that solve practical problems. Certified in Frontend Web Development by Pioneer Yourself 50 (PY50), with a strong commitment to continuous learning, clean implementation, and collaborative problem-solving.</p></div>
             <div className="resume-section"><h4><span>02</span> TECHNICAL SKILLS</h4><div className="resume-skills"><p><strong>Languages</strong><span>HTML5, CSS3, JavaScript (ES6+)</span></p><p><strong>Frameworks and Styling</strong><span>React.js, Tailwind CSS</span></p><p><strong>Development</strong><span>Responsive Web Design, UI Development, Component-Based Architecture, DOM Manipulation, Debugging</span></p><p><strong>Tools and Platforms</strong><span>GitHub, Vercel, Visual Studio Code</span></p></div></div>
-            <div className="resume-section"><h4><span>03</span> SELECTED PROJECTS</h4><div className="resume-project"><div><strong>OTOBONG — Fashion Website</strong><a href="https://otobong.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Developed a fashion-focused web project with an emphasis on visual presentation, branding, and user experience. Applied frontend development skills to create a digital platform for a fashion brand.</p></div><div className="resume-project"><div><strong>Mark Box — Fresh Food Sourcing Platform</strong><a href="https://mark-box.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Built a web project concept focused on simplifying fresh food sourcing. Explored interface design and digital presentation for a practical, consumer-oriented service.</p></div><div className="resume-project"><div><strong>Edit Scout AI — Web Application</strong><a href="https://edit-scout-ai.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Developed a web project focused on AI-assisted discovery of video-editing work opportunities. Explored the application of web technologies to streamline opportunity discovery.</p></div><div className="resume-project"><div><strong>WhatsApp Status Web</strong><a href="https://whatsapp-status-web-ola.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Built and deployed a web project related to WhatsApp status content. Practised implementing web interfaces and publishing projects for public access.</p></div><div className="resume-project"><div><strong>Birthday Wishlist — Personal Web Experience</strong><a href="https://wishlist-omega-six.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Creating a personalised birthday website with a curated wishlist, featured gift ideas, experience contributions, and a message wall. The project is live and still in progress.</p></div></div>
-            <div className="resume-two-col"><div className="resume-section"><h4><span>04</span> EDUCATION</h4><p><strong>University of Uyo, Akwa Ibom State, Nigeria</strong><br />B.Eng. Petroleum Engineering | 300 Level</p></div><div className="resume-section"><h4><span>05</span> CERTIFICATION</h4><p><strong>Frontend Web Development</strong><br />Pioneer Yourself 50 (PY50)</p></div></div>
+            <div className="resume-section"><h4><span>03</span> SELECTED PROJECTS</h4><div className="resume-project"><div><strong>OTOBONG — Fashion Website</strong><a href="https://otobong.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Developed a fashion-focused web project with an emphasis on visual presentation, branding, and user experience. Applied frontend development skills to create a digital platform for a fashion brand.</p></div><div className="resume-project"><div><strong>Mark Box — Fresh Food Sourcing Platform</strong><a href="https://mark-box.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Built a web project concept focused on simplifying fresh food sourcing. Explored interface design and digital presentation for a practical, consumer-oriented service.</p></div><div className="resume-project"><div><strong>Edit Scout AI — Web Application</strong><a href="https://edit-scout-ai.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Developed a web project focused on AI-assisted discovery of video-editing work opportunities. Explored the application of web technologies to streamline opportunity discovery.</p></div><div className="resume-project"><div><strong>WhatsApp Status Web</strong><a href="https://whatsapp-status-web-ola.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Built and deployed a web project related to WhatsApp status content. Practised implementing web interfaces and publishing projects for public access.</p></div><div className="resume-project"><div><strong>Birthday Wishlist — Personal Web Experience</strong><a href="https://wishlist-omega-six.vercel.app/" target="_blank" rel="noreferrer">LIVE DEMO <ArrowUpRight size={11} /></a></div><p>Creating a personalised birthday website with a curated wishlist, featured gift ideas, experience contributions, and a message wall. The project is live and still in progress.</p></div>
+              <div className="resume-project"><div><strong>SOLARIS 3D — Interactive Solar System Explorer</strong><a href="https://github.com/olamidejoseph/solaris-3d-project/tree/main/solaris-3d" target="_blank" rel="noreferrer">SOURCE CODE <ArrowUpRight size={11} /></a></div><p>Built a cinematic, interactive 3D Solar System explorer with Three.js, featuring nine celestial bodies, orbital simulation, selectable planets, planetary information, camera controls, and adjustable simulation speed.</p></div></div>
+            <div className="resume-project"><div><strong>SOLARIS 3D — Interactive Solar System Explorer</strong><a href="https://github.com/olamidejoseph/solaris-3d-project/tree/main/solaris-3d" target="_blank" rel="noreferrer">SOURCE CODE <ArrowUpRight size={11} /></a></div><p>Built a cinematic, interactive 3D Solar System explorer with Three.js, featuring nine celestial bodies, orbital simulation, selectable planets, planetary information, camera controls, and adjustable simulation speed.</p></div></div>
+            <div className="resume-two-col"><div className="resume-section"><h4><span>04</span> EDUCATION</h4><p><strong>University of Uyo, Akwa Ibom State, Nigeria</strong><br />B.Eng. Petroleum Engineering | 400 Level</p></div><div className="resume-section"><h4><span>05</span> CERTIFICATION</h4><p><strong>Frontend Web Development</strong><br />Pioneer Yourself 50 (PY50)</p></div></div>
             <div className="resume-two-col"><div className="resume-section"><h4><span>06</span> ACHIEVEMENTS & LEADERSHIP</h4><ul><li>First-place winner, ACS150 LinkedIn Challenge.</li><li>SPE Student Membership Chairperson, Society of Petroleum Engineers, University of Uyo Student Chapter.</li></ul></div><div className="resume-section"><h4><span>07</span> PROFESSIONAL STRENGTHS</h4><div className="resume-tags"><span>Problem-solving</span><span>Creativity</span><span>Adaptability</span><span>Continuous Learning</span><span>Teamwork</span><span>Communication</span></div></div></div>
             <div className="resume-bottomline"><span>OLAMIDE JOSEPH OLUWADAMILARE</span><span>PROOF OVER CLAIMS.</span></div>
           </article>
