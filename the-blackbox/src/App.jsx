@@ -184,6 +184,10 @@ function AIOverlay({ mode, onClose }) {
   const [messages, setMessages] = useState([]);
   const [sessionId, setSessionId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [researchEnabled, setResearchEnabled] = useState(false);
+  const [apiStatus, setApiStatus] = useState("checking");
+  const [aiReady, setAiReady] = useState(false);
+  const [webReady, setWebReady] = useState(false);
 
   const title = mode === "lab"
     ? "THE AI LAB"
@@ -197,11 +201,36 @@ function AIOverlay({ mode, onClose }) {
       ? "Describe an interface to prototype. The generation service will connect in a later build phase."
       : "Ask about projects, skills, decisions, or the thinking behind this work.";
 
+  useEffect(() => {
+    if (mode !== "ask") return undefined;
+
+    const controller = new AbortController();
+    setApiStatus("checking");
+
+    fetch("/api/health", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("API health check failed");
+        return response.json();
+      })
+      .then((data) => {
+        setApiStatus("online");
+        setAiReady(Boolean(data.ai_configured));
+        setWebReady(Boolean(data.web_search_configured));
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setApiStatus("offline");
+          setAiReady(false);
+          setWebReady(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [mode]);
+
   async function submitQuestion(event) {
     event.preventDefault();
-
     const trimmed = question.trim();
-
     if (!trimmed || isLoading) return;
 
     if (mode !== "ask") {
@@ -217,50 +246,61 @@ function AIOverlay({ mode, onClose }) {
       return;
     }
 
-    setMessages((current) => [
-      ...current,
-      { role: "user", text: trimmed }
-    ]);
-
+    setMessages((current) => [...current, { role: "user", text: trimmed }]);
     setQuestion("");
     setIsLoading(true);
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: trimmed,
-          session_id: sessionId
+          session_id: sessionId,
+          research: researchEnabled
         })
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
+      const rawBody = await response.text();
+      let data;
+      try {
+        data = rawBody ? JSON.parse(rawBody) : {};
+      } catch {
         throw new Error(
-          data.detail || "The server could not process your request."
+          response.ok
+            ? "The server returned an unreadable response. Check the backend logs."
+            : `The server returned HTTP ${response.status} without a readable error message.`
         );
       }
 
-      setSessionId(data.session_id);
+      if (!response.ok) {
+        const detail = typeof data.detail === "string"
+          ? data.detail
+          : "The server could not process your request.";
+        throw new Error(detail);
+      }
 
+      if (!data.reply) {
+        throw new Error("The AI service returned an empty reply.");
+      }
+
+      setSessionId(data.session_id || sessionId);
       setMessages((current) => [
         ...current,
         {
           role: "system",
-          text: data.reply || "The AI returned an empty response."
+          text: data.reply,
+          sources: Array.isArray(data.sources) ? data.sources : [],
+          mode: data.mode,
+          memorySaved: Boolean(data.memory_saved)
         }
       ]);
-
     } catch (error) {
       setMessages((current) => [
         ...current,
         {
           role: "system",
-          text: `CONNECTION ERROR: ${error.message}. Please try again.`
+          text: `CONNECTION ERROR: ${error.message}`
         }
       ]);
     } finally {
@@ -286,44 +326,40 @@ function AIOverlay({ mode, onClose }) {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{
-              type: "spring",
-              damping: 28,
-              stiffness: 260
-            }}
+            transition={{ type: "spring", damping: 28, stiffness: 260 }}
             onMouseDown={(event) => event.stopPropagation()}
           >
             <div className="drawer-topline">
-              <span>
-                <span className="status-dot" />
-                SYSTEM MODULE / {mode?.toUpperCase()}
-              </span>
-              <button
-                className="icon-button"
-                onClick={onClose}
-                aria-label="Close AI panel"
-              >
-                <X size={18} />
-              </button>
+              <span><span className="status-dot" /> SYSTEM MODULE / {mode?.toUpperCase()}</span>
+              <button className="icon-button" onClick={onClose} aria-label="Close AI panel"><X size={18} /></button>
             </div>
 
             <div className="drawer-heading">
-              <div className="drawer-symbol">
-                <Sparkles size={23} />
-              </div>
+              <div className="drawer-symbol"><Sparkles size={23} /></div>
               <p className="eyebrow">BLACKBOX INTELLIGENCE</p>
               <h2>{title}</h2>
               <p>{subtitle}</p>
             </div>
+
+            {mode === "ask" && (
+              <div className={`ai-connection-status ${apiStatus}`}>
+                <span className="ai-connection-dot" />
+                <span>
+                  {apiStatus === "checking"
+                    ? "CHECKING BACKEND"
+                    : apiStatus === "offline"
+                      ? "BACKEND UNREACHABLE"
+                      : `API ONLINE · GEMINI ${aiReady ? "READY" : "NOT CONFIGURED"} · TAVILY ${webReady ? "READY" : "NOT CONFIGURED"}`}
+                </span>
+              </div>
+            )}
 
             <div className="drawer-body">
               {mode === "lab" && (
                 <div className="module-placeholder">
                   <Braces size={25} />
                   <strong>EXPERIMENT ENVIRONMENT</strong>
-                  <span>
-                    Interactive demos and sandboxed code previews arrive in Phase 4.
-                  </span>
+                  <span>Interactive demos and sandboxed code previews are not connected yet.</span>
                 </div>
               )}
 
@@ -331,81 +367,81 @@ function AIOverlay({ mode, onClose }) {
                 <div className="module-placeholder">
                   <Layers3 size={25} />
                   <strong>PROTOTYPE WORKSPACE</strong>
-                  <span>
-                    Generated code will run in a restricted preview frame,
-                    never on the application server.
-                  </span>
+                  <span>Generated code will run in a restricted preview frame, never on the application server.</span>
                 </div>
               )}
 
               {mode === "ask" && messages.length === 0 && (
                 <div className="suggestion-list">
                   <p className="eyebrow">START WITH A QUESTION</p>
-
                   {[
-                    "What kinds of projects are featured here?",
-                    "What technologies does this portfolio use?",
-                    "How is this portfolio being built?"
+                    "What is this portfolio about?",
+                    "Explain the SOLARIS 3D project.",
+                    "What technologies and tools are used here?",
+                    "How is the AI system designed?"
                   ].map((item) => (
-                    <button
-                      key={item}
-                      onClick={() => setQuestion(item)}
-                    >
-                      {item}
-                      <ArrowUpRight size={15} />
+                    <button key={item} onClick={() => setQuestion(item)}>
+                      {item}<ArrowUpRight size={15} />
                     </button>
                   ))}
                 </div>
               )}
 
               {messages.map((message, index) => (
-                <div
-                  key={`${message.role}-${index}`}
-                  className={`chat-message ${message.role}`}
-                >
-                  <span>
-                    {message.role === "user" ? "YOU" : "SYSTEM"}
-                  </span>
-                                  {message.role === "user" ? (
-                  <p>{message.text}</p>
-                ) : (
-                  <div className="markdown-content">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                      {message.text}
-                    </ReactMarkdown>
-                  </div>
-                )}
-                                </div>
-                              ))}
+                <div key={`${message.role}-${index}`} className={`chat-message ${message.role}`}>
+                  <span>{message.role === "user" ? "YOU" : "SYSTEM"}</span>
+                  {message.role === "user" ? (
+                    <p>{message.text}</p>
+                  ) : (
+                    <div className="markdown-content">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown>
+                      {message.sources?.length > 0 && (
+                        <div className="chat-sources">
+                          <strong>SOURCES</strong>
+                          {message.sources.map((source, sourceIndex) => (
+                            <a key={source.url || sourceIndex} href={source.url} target="_blank" rel="noreferrer">
+                              {source.title || source.url}<ArrowUpRight size={12} />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {message.memorySaved && <p className="chat-memory-note">RESEARCH SAVED TO BLACKBOX MEMORY</p>}
+                    </div>
+                  )}
+                </div>
+              ))}
 
               {isLoading && (
                 <div className="chat-message system">
                   <span>BLACKBOX</span>
-                  <p>Processing your request...</p>
+                  <p>{researchEnabled ? "Searching sources and analysing your question..." : "Thinking through your question..."}</p>
                 </div>
               )}
             </div>
+
+            {mode === "ask" && (
+              <button
+                type="button"
+                className={`research-toggle ${researchEnabled ? "active" : ""}`}
+                onClick={() => setResearchEnabled((current) => !current)}
+                disabled={isLoading}
+                aria-pressed={researchEnabled}
+              >
+                <Search size={13} />
+                {researchEnabled ? "WEB RESEARCH ON" : "ADD WEB RESEARCH"}
+                <span>{webReady ? "TAVILY" : "CHECK SETUP"}</span>
+              </button>
+            )}
 
             <form className="drawer-input" onSubmit={submitQuestion}>
               <input
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
-                placeholder={
-                  mode === "build"
-                    ? "Describe your prototype..."
-                    : mode === "lab"
-                      ? "Suggest an experiment..."
-                      : "Ask the system anything..."
-                }
+                placeholder={mode === "build" ? "Describe your prototype..." : mode === "lab" ? "Suggest an experiment..." : "Ask the system anything..."}
                 aria-label="Message the AI module"
                 disabled={isLoading}
               />
-
-              <button
-                type="submit"
-                aria-label="Submit message"
-                disabled={isLoading || !question.trim()}
-              >
+              <button type="submit" aria-label="Submit message" disabled={isLoading || !question.trim()}>
                 <Send size={17} />
               </button>
             </form>
@@ -414,7 +450,11 @@ function AIOverlay({ mode, onClose }) {
               {isLoading ? "PROCESSING" : "SYSTEM STATUS"}
               <span>
                 {mode === "ask"
-                  ? "AI CONNECTION ACTIVE"
+                  ? apiStatus === "offline"
+                    ? "CHECK BACKEND SERVER"
+                    : aiReady
+                      ? "GEMINI CONNECTION READY"
+                      : "AI CONNECTION NOT VERIFIED"
                   : "MODULE IN DEVELOPMENT"}
               </span>
             </div>
@@ -424,7 +464,6 @@ function AIOverlay({ mode, onClose }) {
     </AnimatePresence>
   );
 }
-
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
