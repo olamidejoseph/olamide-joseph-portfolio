@@ -18,9 +18,9 @@ An experimental, monochrome portfolio combining a personal project archive with 
 
 ### Backend
 - FastAPI service proxied through Vite at `/api`
-- Gemini-powered general responses
+- Gemini 3.8 Flash-powered general responses
 - Direct answers grounded in verified portfolio data
-- Tavily web research when configured
+- Explicit Tavily web research toggle, source links, and research-memory saving
 - SQLite conversation history and saved research memory
 - Health endpoint at `/api/health`
 
@@ -72,7 +72,7 @@ uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 
 Add your own provider credentials to `backend/.env`. Never commit that file or expose provider keys in frontend code.
 
-The backend health check is available at `http://127.0.0.1:8000/api/health`. The Vite development server proxies frontend `/api` requests to this backend.
+The backend health check is available at `http://127.0.0.1:8000/api/health`. It reports whether Gemini and Tavily keys are configured and which Gemini model is selected. The Vite development server proxies frontend `/api` requests to this backend. For a production frontend hosted on a different origin, set `CORS_ORIGINS` to the exact site origin(s) in the backend environment.
 
 ## Production build
 
@@ -90,3 +90,8 @@ The production-ready frontend files are generated in `dist`.
 - Do not execute arbitrary generated code on the FastAPI host.
 - Treat prompts, retrieved web pages, and generated code as untrusted input.
 - The AI Lab and AI Builder remain previews until their execution and sandboxing controls are implemented.
+
+
+## Hosting note
+
+GitHub Pages can host the static React frontend, but it cannot run this FastAPI backend. The AI chat, Gemini generation, Tavily search, and SQLite memory require the backend to run on a separate Python-capable hosting service. Keep provider keys in that backend host's environment settings; never commit real keys to GitHub.
