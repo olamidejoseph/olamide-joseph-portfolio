@@ -241,7 +241,20 @@ function AIOverlay({ mode, onClose }) {
         { role: "user", text: trimmed },
         {
           role: "system",
-          text: "This module is still being developed. Portfolio Intelligence is currently available."
+          text: "This module is still being developed. Portfolio Intelligence is currently available when its backend is hosted."
+        }
+      ]);
+      setQuestion("");
+      return;
+    }
+
+    if (apiStatus === "offline") {
+      setMessages((current) => [
+        ...current,
+        { role: "user", text: trimmed },
+        {
+          role: "system",
+          text: "The AI backend is not connected to this website yet. The portfolio is live; AI chat and web research will be enabled when backend hosting is added."
         }
       ]);
       setQuestion("");
@@ -351,7 +364,7 @@ function AIOverlay({ mode, onClose }) {
                     ? "CHECKING BACKEND"
                     : apiStatus === "offline"
                       ? "BACKEND UNREACHABLE"
-                      : `API ONLINE · GEMINI ${aiReady ? "KEY SET" : "NOT CONFIGURED"} · TAVILY ${webReady ? "KEY SET" : "NOT CONFIGURED"}`}
+                      : `API REACHABLE · GEMINI ${aiReady ? "CONFIGURED" : "NOT CONFIGURED"} · TAVILY ${webReady ? "CONFIGURED" : "NOT CONFIGURED"}`}
                 </span>
               </div>
             )}
@@ -426,11 +439,11 @@ function AIOverlay({ mode, onClose }) {
                 type="button"
                 className={`research-toggle ${researchEnabled ? "active" : ""}`}
                 onClick={() => setResearchEnabled((current) => !current)}
-                disabled={isLoading}
+                disabled={isLoading || !webReady}
                 aria-pressed={researchEnabled}
               >
                 <Search size={13} />
-                {researchEnabled ? "WEB RESEARCH ON" : "ADD WEB RESEARCH"}
+                {researchEnabled ? "WEB RESEARCH ON" : webReady ? "ADD WEB RESEARCH" : "WEB RESEARCH NOT CONNECTED"}
                 <span>{webReady ? "TAVILY" : "CHECK SETUP"}</span>
               </button>
             )}
