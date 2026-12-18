@@ -79,7 +79,7 @@ export const capabilities = [
     title: "The AI Lab",
     eyebrow: "EXPERIMENT / OBSERVE",
     description:
-      "Explore interactive technical demos, coding concepts, and small experiments built to make ideas tangible.",
+      "A planned module for interactive technical demos, coding concepts, and small experiments built to make ideas tangible.",
     command: "lab",
   },
   {
@@ -87,7 +87,7 @@ export const capabilities = [
     title: "The AI Builder",
     eyebrow: "PROMPT / PROTOTYPE",
     description:
-      "Describe a small interface. Generate a prototype, inspect it, and iterate on the result.",
+      "A planned workspace for describing small interfaces, generating prototypes, and iterating on the result.",
     command: "build",
   },
 ];
