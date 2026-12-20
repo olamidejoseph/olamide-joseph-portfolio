@@ -3,6 +3,7 @@ import remarkGfm from "remark-gfm";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowDownRight,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Braces,
@@ -480,11 +481,77 @@ function AIOverlay({ mode, onClose }) {
   );
 }
 
+
+function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
+  return (
+    <section className="work-archive page-wrap" aria-labelledby="work-archive-title">
+      <div className="archive-topline">
+        <button className="archive-back" onClick={onHome}><ArrowLeft size={15} /> BACK TO HOME</button>
+        <span>THE BLACKBOX / WORK INDEX</span><span>2026 — SELECTED BUILDS</span>
+      </div>
+      <div className="archive-intro">
+        <p className="eyebrow"><span className="status-dot" /> SELECTED WORK / 001—007</p>
+        <h1 id="work-archive-title">IDEAS INTO<br /><span>INTERFACES.</span></h1>
+        <div className="archive-intro-bottom">
+          <p>A collection of experiments, products and digital experiences. Each project is a record of a problem explored, a decision made and something brought a little closer to reality.</p>
+          <div className="archive-count"><strong>{String(projects.length).padStart(2,"0")}</strong><span>PROJECTS<br />IN THE INDEX</span></div>
+        </div>
+      </div>
+      <div className="archive-divider"><span>PROJECT INDEX</span><span>SELECT A PROJECT TO EXPLORE ↘</span></div>
+      <div className="archive-grid">
+        {projects.map((project) => (
+          <motion.button type="button" className={`archive-card archive-card--${project.visual}`} key={project.number} onClick={() => onSelect(project)} whileHover={reduceMotion ? undefined : { y: -7 }} whileTap={{ scale: .99 }} transition={{ duration: .22 }}>
+            <div className="archive-card-visual"><ProjectVisual kind={project.visual} /><span className="archive-card-open"><ArrowUpRight size={19} /></span></div>
+            <div className="archive-card-meta"><span>{project.number} / {project.type}</span><span className="project-status"><i /> {project.status}</span></div>
+            <div className="archive-card-title"><h2>{project.title}</h2><span>VIEW CASE <ArrowUpRight size={13} /></span></div>
+            <p>{project.description}</p>
+            <div className="project-stack">{project.stack.slice(0,4).map((item) => <span key={item}>{item}</span>)}</div>
+          </motion.button>
+        ))}
+      </div>
+      <div className="archive-endnote"><span>THE INDEX IS NEVER REALLY CLOSED.</span><span>MORE WORK / IN PROGRESS ↗</span></div>
+    </section>
+  );
+}
+
+function ProjectDetail({ project, onBack, reduceMotion }) {
+  return (
+    <section className="project-detail page-wrap">
+      <div className="archive-topline">
+        <button className="archive-back" onClick={onBack}><ArrowLeft size={15} /> ALL PROJECTS</button>
+        <span>PROJECT FILE / {project.number}</span><span>{project.year || "2026"}</span>
+      </div>
+      <motion.div className="detail-heading" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
+        <p className="eyebrow">{project.type} / {project.status}</p><h1>{project.title}</h1><p className="detail-lede">{project.description}</p>
+      </motion.div>
+      <div className="detail-visual"><ProjectVisual kind={project.visual} /><span className="detail-visual-index">THE BLACKBOX / PROJECT {project.number}</span></div>
+      <div className="detail-content-grid">
+        <div className="detail-main-copy">
+          <p className="eyebrow">01 / OVERVIEW</p><h2>THE IDEA<br /><span>IN CONTEXT.</span></h2>
+          <p>{project.overview || project.description}</p>
+          <div className="detail-contribution"><span>MY CONTRIBUTION</span><p>{project.contribution || "Interface exploration and implementation."}</p></div>
+        </div>
+        <aside className="detail-sidebar">
+          <div className="detail-fact"><span>PROJECT STATUS</span><strong>{project.status}</strong></div>
+          <div className="detail-fact"><span>DISCIPLINE</span><strong>{project.type}</strong></div>
+          <div className="detail-fact"><span>YEAR</span><strong>{project.year || "2026"}</strong></div>
+          <div className="detail-fact"><span>TOOLS / STACK</span><div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div>
+          {project.link && <a className="button-primary detail-visit" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel || "OPEN PROJECT"} <ArrowUpRight size={16} /></a>}
+        </aside>
+      </div>
+      <div className="detail-focus"><p className="eyebrow">02 / AREAS OF FOCUS</p><div>{(project.focus || []).map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={15} /></div>)}</div></div>
+      <div className="detail-next"><span>END OF PROJECT FILE / {project.number}</span><button onClick={onBack}>RETURN TO THE INDEX <ArrowRight size={15} /></button></div>
+    </section>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [aiMode, setAiMode] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeView, setActiveView] = useState("home");
+  const [selectedProject, setSelectedProject] = useState(null);
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalOutput, setTerminalOutput] = useState("SYSTEM READY. TYPE “HELP” TO EXPLORE.");
   const reduceMotion = useReducedMotion();
@@ -497,8 +564,18 @@ export default function App() {
   }, [theme]);
 
   const navigate = useCallback((href) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     setMobileMenuOpen(false);
+    if (href === "#work") {
+      setSelectedProject(null);
+      setActiveView("work");
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      return;
+    }
+    setActiveView("home");
+    window.setTimeout(() => {
+      if (href === "#top") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      else document.querySelector(href)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }, 40);
   }, [reduceMotion]);
 
   const openAI = useCallback((mode) => setAiMode(mode), []);
@@ -537,6 +614,7 @@ export default function App() {
       contact: "EMAIL: josephola577@gmail.com. LINKEDIN: linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/",
       clear: "",
     };
+    if (command === "work") navigate("#work");
     setTerminalOutput(commands[command] ?? `COMMAND NOT FOUND: ${command.toUpperCase()}. TYPE “HELP” FOR AVAILABLE COMMANDS.`);
     setTerminalInput("");
   }
@@ -545,13 +623,13 @@ export default function App() {
     <div className={`app-shell theme-${theme}`}>
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="The Blackbox home">
+        <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="The Blackbox home">
           <span className="brand-mark"><span /></span>
           <span className="brand-word">THE<span>BLACKBOX</span></span>
           <span className="brand-version">/ 001</span>
         </a>
         <nav className={`desktop-nav ${mobileMenuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
-          {navItems.map((item, index) => <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}><span>0{index + 1}</span>{item.label}</a>)}
+          {navItems.map((item, index) => <a key={item.href} href={item.href} onClick={(event) => { event.preventDefault(); navigate(item.href); }}><span>0{index + 1}</span>{item.label}</a>)}
         </nav>
         <div className="header-actions">
           <button className="command-trigger" onClick={() => setPaletteOpen(true)} aria-label="Open command palette"><Command size={14} /><span>COMMAND</span><kbd>⌘ K</kbd></button>
@@ -563,20 +641,22 @@ export default function App() {
       </header>
 
       <main id="top">
+        {activeView === "work" ? (selectedProject ? <ProjectDetail project={selectedProject} onBack={() => setSelectedProject(null)} reduceMotion={reduceMotion} /> : <WorkArchive projects={projects} onSelect={setSelectedProject} onHome={() => navigate("#top")} reduceMotion={reduceMotion} />) : (
+        <>
         <section className="hero-section page-wrap">
           <div className="hero-topline"><span><span className="status-dot" /> INDEPENDENT DIGITAL SYSTEMS</span><span>PORTFOLIO / 2026</span></div>
           <div className="hero-grid">
             <div className="hero-copy">
-              <motion.p className="eyebrow hero-eyebrow" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>ENGINEERED WITH INTENT. BUILT TO EXPLORE.</motion.p>
+              <motion.p className="eyebrow hero-eyebrow" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>PETROLEUM ENGINEERING × FRONTEND DEVELOPMENT</motion.p>
               <motion.h1 initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08 }}>
                 THINK<br /><span className="outline-type">BEYOND</span><br />THE <span className="italic-type">BOX.</span>
               </motion.h1>
               <motion.div className="hero-bottom-copy" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.6 }}>
                 <span className="hero-asterisk">✳</span>
-                <p>A digital portfolio at the intersection of <strong>frontend engineering</strong>, intelligent tools, and unconventional ideas.</p>
+                <p>A working archive of <strong>digital experiences</strong>, technical experiments and ideas shaped through engineering, design and continuous learning.</p>
               </motion.div>
               <div className="hero-cta-row">
-                <a className="button-primary" href="#work">EXPLORE THE WORK <ArrowDownRight size={16} /></a>
+                <a className="button-primary" href="#work" onClick={(event) => { event.preventDefault(); navigate("#work"); }}>EXPLORE THE WORK <ArrowDownRight size={16} /></a>
                 <button className="button-text" onClick={() => setPaletteOpen(true)}><Command size={15} /> EXPLORE THE SYSTEM</button>
               </div>
             </div>
@@ -606,26 +686,6 @@ export default function App() {
               <div className="manifesto-signoff"><span>THE MINDSET</span><span className="signoff-line" /><span>ALWAYS IN PROGRESS ↗</span></div>
             </div>
           </div>
-        </section>
-
-        <section id="work" className="work-section page-wrap">
-          <div className="section-heading-row">
-            <div><SectionLabel number="02">SELECTED WORK</SectionLabel><h2>PROOF OF<br /><span>THINKING.</span></h2></div>
-            <p className="section-intro">Projects are not just things to look at. They are decisions, trade-offs, problems, and ideas made real.</p>
-          </div>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <motion.article className="project-card" key={project.number} whileHover={reduceMotion ? undefined : { y: -5 }} transition={{ duration: 0.22 }}>
-                <ProjectVisual kind={project.visual} />
-                <div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status"><i /> {project.status}</span></div>
-                <div className="project-title-row"><h3>{project.title}</h3><ArrowUpRight size={20} /></div>
-                <p className="project-description">{project.description}</p>
-                <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel || "OPEN LIVE PROJECT"} <ArrowUpRight size={14} /></a>}
-              </motion.article>
-            ))}
-          </div>
-          <div className="work-footnote"><span>MORE PROJECTS WILL APPEAR AS THEY SHIP.</span><a href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer">EXPLORE GITHUB <ArrowUpRight size={14} /></a></div>
         </section>
 
         <section id="system" className="system-section">
@@ -706,9 +766,10 @@ export default function App() {
           <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a></div></div>
           <div className="contact-stamp"><span>OPEN TO OPPORTUNITIES</span><Zap size={15} /><span>LET THE WORK SPEAK</span></div>
         </section>
+        </>)}
       </main>
 
-      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top"><span className="brand-mark"><span /></span><span className="brand-word">THE<span>BLACKBOX</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
+      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}><span className="brand-mark"><span /></span><span className="brand-word">THE<span>BLACKBOX</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} onOpenAI={openAI} />
       <AIOverlay mode={aiMode} onClose={() => setAiMode(null)} />
