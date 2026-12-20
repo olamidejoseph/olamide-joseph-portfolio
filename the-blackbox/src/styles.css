@@ -691,3 +691,107 @@ body { background: var(--bg); color: var(--text); transition: background .25s ea
   font: 9px 'IBM Plex Mono', monospace;
   letter-spacing: .04em;
 }
+
+
+/* BLACKBOX WORK ARCHIVE — dedicated project index and case files */
+.work-archive, .project-detail { padding-top: 26px; padding-bottom: 110px; min-height: calc(100vh - 82px); }
+.archive-topline { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.archive-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; border: 0; background: transparent; color: var(--text-soft); font: inherit; letter-spacing: inherit; }
+.archive-back:hover { color: var(--text); }
+.archive-intro { padding: clamp(65px, 10vw, 132px) 0 58px; }
+.archive-intro > .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; }
+.archive-intro h1 { margin: 0; font: 700 clamp(68px, 12.5vw, 166px)/.78 'Space Grotesk', sans-serif; letter-spacing: -.105em; }
+.archive-intro h1 span { color: var(--muted); }
+.archive-intro-bottom { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-top: 48px; }
+.archive-intro-bottom > p { max-width: 510px; margin: 0; color: var(--muted); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.85; }
+.archive-count { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.archive-count strong { font: 500 52px/.8 'Space Grotesk', sans-serif; letter-spacing: -.08em; }
+.archive-count span { color: var(--muted); font: 8px/1.6 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.archive-divider { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-block: 1px solid var(--line-strong); color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .1em; }
+.archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 54px 24px; padding-top: 28px; }
+.archive-card { display: block; min-width: 0; width: 100%; padding: 0; border: 0; background: transparent; color: var(--text); text-align: left; }
+.archive-card-visual { position: relative; margin-bottom: 17px; overflow: hidden; background: var(--panel); }
+.archive-card-visual .project-visual { aspect-ratio: 1.48; margin: 0; border-color: var(--line); transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .3s ease; }
+.archive-card:hover .archive-card-visual .project-visual { transform: scale(1.025); filter: saturate(1.08); }
+.archive-card-open { position: absolute; right: 15px; bottom: 15px; width: 42px; height: 42px; display: grid; place-items: center; background: var(--contrast); color: var(--contrast-text); opacity: 0; transform: translateY(7px); transition: opacity .2s ease, transform .2s ease; }
+.archive-card:hover .archive-card-open, .archive-card:focus-visible .archive-card-open { opacity: 1; transform: translateY(0); }
+.archive-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .045em; }
+.archive-card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+.archive-card-title h2 { margin: 0; font: 600 clamp(25px, 3.5vw, 43px)/1 'Space Grotesk', sans-serif; letter-spacing: -.065em; }
+.archive-card-title > span { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .06em; }
+.archive-card > p { max-width: 570px; min-height: 52px; margin: 14px 0 17px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.archive-card .project-stack { gap: 6px; }
+.archive-endnote { display: flex; justify-content: space-between; gap: 15px; margin-top: 70px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+
+.project-detail { padding-bottom: 120px; }
+.detail-heading { padding: clamp(65px, 10vw, 120px) 0 45px; }
+.detail-heading .eyebrow { margin: 0 0 20px; }
+.detail-heading h1 { margin: 0; font: 700 clamp(56px, 11vw, 140px)/.88 'Space Grotesk', sans-serif; letter-spacing: -.095em; overflow-wrap: anywhere; }
+.detail-lede { max-width: 690px; margin: 26px 0 0; color: var(--muted); font-size: clamp(15px, 1.8vw, 19px); line-height: 1.8; }
+.detail-visual { position: relative; overflow: hidden; }
+.detail-visual .project-visual { aspect-ratio: 2.05; margin: 0; }
+.detail-visual-index { position: absolute; right: 16px; bottom: 15px; color: rgba(255,255,255,.72); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-shadow: 0 1px 5px rgba(0,0,0,.4); }
+.detail-content-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10%; padding: 90px 0 80px; border-bottom: 1px solid var(--line); }
+.detail-main-copy .eyebrow, .detail-focus > .eyebrow { margin: 0 0 24px; }
+.detail-main-copy h2 { margin: 0 0 24px; font: 700 clamp(39px, 6vw, 76px)/.88 'Space Grotesk', sans-serif; letter-spacing: -.085em; }
+.detail-main-copy h2 span { color: var(--muted); }
+.detail-main-copy > p:not(.eyebrow) { max-width: 650px; color: var(--muted); font-size: 15px; line-height: 1.95; }
+.detail-contribution { margin-top: 36px; padding-top: 17px; border-top: 1px solid var(--line); }
+.detail-contribution > span, .detail-fact > span { display: block; color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .1em; }
+.detail-contribution p { margin: 10px 0 0; color: var(--text-soft); font-size: 13px; line-height: 1.7; }
+.detail-sidebar { align-self: start; border-top: 1px solid var(--line-strong); }
+.detail-fact { padding: 17px 0; border-bottom: 1px solid var(--line); }
+.detail-fact > strong { display: block; margin-top: 9px; font: 500 12px 'IBM Plex Mono', monospace; line-height: 1.6; }
+.detail-fact .project-stack { margin-top: 12px; }
+.detail-visit { width: 100%; justify-content: space-between; margin-top: 22px; }
+.detail-focus { padding: 65px 0; }
+.detail-focus > div { border-top: 1px solid var(--line-strong); }
+.detail-focus > div > div { display: grid; grid-template-columns: 55px 1fr 20px; align-items: center; gap: 15px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.detail-focus > div > div > span { color: var(--muted); font: 9px 'IBM Plex Mono', monospace; }
+.detail-focus > div > div > strong { font: 500 clamp(15px, 2vw, 20px) 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+.detail-focus svg { color: var(--muted); }
+.detail-next { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.detail-next button { display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; color: var(--text); font: inherit; letter-spacing: inherit; }
+
+@media (max-width: 760px) {
+  .work-archive, .project-detail { width: calc(100% - 36px); padding-top: 17px; padding-bottom: 75px; }
+  .archive-topline { flex-wrap: wrap; min-height: 48px; font-size: 7px; }
+  .archive-topline > span:last-child { display: none; }
+  .archive-intro { padding: 70px 0 42px; }
+  .archive-intro h1 { font-size: clamp(58px, 14vw, 100px); }
+  .archive-intro-bottom { align-items: start; margin-top: 32px; }
+  .archive-intro-bottom > p { font-size: 13px; }
+  .archive-count { gap: 7px; }
+  .archive-count strong { font-size: 37px; }
+  .archive-count span { font-size: 7px; }
+  .archive-divider { font-size: 7px; }
+  .archive-grid { grid-template-columns: 1fr; gap: 38px; padding-top: 22px; }
+  .archive-card-visual .project-visual { aspect-ratio: 1.22; }
+  .archive-card-open { opacity: 1; transform: none; width: 36px; height: 36px; }
+  .archive-card-title h2 { font-size: clamp(27px, 8vw, 36px); }
+  .archive-card > p { min-height: 0; font-size: 12px; }
+  .archive-endnote { margin-top: 45px; font-size: 7px; }
+  .detail-heading { padding: 65px 0 30px; }
+  .detail-heading h1 { font-size: clamp(49px, 12vw, 88px); }
+  .detail-visual .project-visual { aspect-ratio: 1.18; }
+  .detail-content-grid { grid-template-columns: 1fr; gap: 42px; padding: 58px 0; }
+  .detail-main-copy > p:not(.eyebrow) { font-size: 14px; }
+  .detail-focus { padding: 45px 0; }
+  .detail-next { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .archive-intro-bottom { flex-direction: column; }
+  .archive-count { align-self: flex-end; }
+  .archive-divider span:last-child { text-align: right; }
+  .archive-card-meta { font-size: 7px; }
+}
+
+/* Homepage refinement */
+.hero-section { position: relative; }
+.hero-copy h1 { text-wrap: balance; }
+.hero-bottom-copy p { max-width: 360px; }
+.hero-art { transition: box-shadow .35s ease, border-color .35s ease; }
+.hero-art:hover { border-color: var(--muted); box-shadow: 22px 22px 0 var(--panel-2); }
+.site-header { transition: border-color .25s ease, background .25s ease; }
+.desktop-nav a, .button-primary, .button-text, .theme-toggle, .command-trigger { outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
