@@ -125,7 +125,7 @@ function ProjectVisual({ kind }) {
   );
 }
 
-function CommandPalette({ open, onClose, onNavigate, onOpenAI }) {
+function CommandPalette({ open, onClose, onNavigate, onOpenAI, onOpenProject }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
     const actions = [
@@ -133,10 +133,11 @@ function CommandPalette({ open, onClose, onNavigate, onOpenAI }) {
       { label: "Open Portfolio AI", detail: "Ask the system", action: () => onOpenAI("ask") },
       { label: "Open AI Lab", detail: "Experiments", action: () => onOpenAI("lab") },
       { label: "Open AI Builder", detail: "Prototype", action: () => onOpenAI("build") },
+      ...projects.map((project) => ({ label: `Open ${project.title}`, detail: `PROJECT / ${project.type}`, action: () => onOpenProject(project) })),
       { label: "View GitHub", detail: "External link", action: () => window.open("https://github.com/olamidejoseph/", "_blank", "noopener,noreferrer") },
     ];
     return actions.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query.toLowerCase()));
-  }, [query, onNavigate, onOpenAI]);
+  }, [query, onNavigate, onOpenAI, onOpenProject]);
 
   useEffect(() => {
     if (!open) setQuery("");
@@ -603,9 +604,11 @@ export default function App() {
     event.preventDefault();
     const command = terminalInput.trim().toLowerCase();
     const commands = {
-      help: "AVAILABLE: ABOUT · WORK · SYSTEM · AI · LAB · BUILD · CONTACT · CLEAR",
+      help: "AVAILABLE: HOME · ABOUT · WORK · PROJECTS · SYSTEM · AI · LAB · BUILD · CV · CONTACT · CLEAR",
       about: "A petroleum engineering student and frontend developer exploring interfaces, systems, and AI-assisted tools.",
-      work: "SIX PROJECTS ARE FEATURED ABOVE, INCLUDING EDIT SCOUT AI, BIRTHDAY WISHLIST, OTOBONG, MARK BOX AND SOLARIS 3D. EXPLORE THE PROJECT CARDS FOR DETAILS AND LINKS.",
+      work: "OPENING THE WORK INDEX. SEVEN PROJECT FILES ARE AVAILABLE TO EXPLORE.",
+      projects: "OPENING THE WORK INDEX. SELECT A PROJECT TO READ ITS CASE FILE.",
+      home: "RETURNING TO THE BLACKBOX HOME PAGE.",
       system: "FRONTEND: REACT + VITE / STYLING: TAILWIND CSS / MOTION: MOTION FOR REACT / BACKEND: FASTAPI (HOSTING PENDING) / AI: GEMINI / WEB RESEARCH: TAVILY / MEMORY: SQLITE",
       ai: "PORTFOLIO INTELLIGENCE USES FASTAPI + GEMINI. THE BACKEND IS NOT HOSTED YET, SO AI CHAT, TAVILY RESEARCH AND SQLITE MEMORY ARE CURRENTLY OFFLINE.",
       lab: "THE AI LAB MODULE IS QUEUED FOR PHASE 4.",
@@ -614,7 +617,10 @@ export default function App() {
       contact: "EMAIL: josephola577@gmail.com. LINKEDIN: linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/",
       clear: "",
     };
-    if (command === "work") navigate("#work");
+    const destinations = { home: "#top", about: "#about", system: "#system", cv: "#cv", contact: "#contact" };
+    if (command === "work" || command === "projects") navigate("#work");
+    else if (destinations[command]) navigate(destinations[command]);
+    else if (["ai", "lab", "build"].includes(command)) openAI(command === "ai" ? "ask" : command);
     setTerminalOutput(commands[command] ?? `COMMAND NOT FOUND: ${command.toUpperCase()}. TYPE “HELP” FOR AVAILABLE COMMANDS.`);
     setTerminalInput("");
   }
@@ -710,7 +716,7 @@ export default function App() {
         </section>
 
         <section id="about" className="about-section page-wrap">
-          <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">A petroleum engineering student. A frontend developer. A researcher by instinct. Interested in what happens when disciplines meet and ideas become useful things.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
+          <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">I study Petroleum Engineering while building a parallel practice in frontend development. I enjoy shaping interfaces, testing ideas and understanding how systems work beneath the surface. My interests move between engineering, software, research and visual storytelling — connected by a habit of learning by building.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
           <div className="about-right">
             <div className="operator-card">
               <div className="operator-card-head"><span>OPERATOR PROFILE / 001</span><span>STATUS: LEARNING + BUILDING</span></div>
@@ -720,7 +726,7 @@ export default function App() {
               <div className="operator-rule" />
               <div className="operator-facts"><div><span>01 / FOCUS</span><strong>Frontend + AI</strong></div><div><span>02 / APPROACH</span><strong>Build. Test. Refine.</strong></div><div><span>03 / PRINCIPLE</span><strong>Proof over claims.</strong></div></div>
             </div>
-            <div className="stack-strip"><span>THE CURRENT TOOLKIT</span><div><span>REACT</span><span>JAVASCRIPT</span><span>TAILWIND</span><span>PYTHON / NEXT</span></div></div>
+            <div className="stack-strip"><span>THE CURRENT TOOLKIT</span><div><span>REACT</span><span>JAVASCRIPT</span><span>TAILWIND</span><span>PYTHON</span><span>FASTAPI</span></div></div>
           </div>
         </section>
 
@@ -769,9 +775,9 @@ export default function App() {
         </>)}
       </main>
 
-      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}><span className="brand-mark"><span /></span><span className="brand-word">THE<span>BLACKBOX</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
+      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}><span className="brand-mark"><span /></span><span className="brand-word">THE<span>BLACKBOX</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}>BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} onOpenAI={openAI} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} onOpenAI={openAI} onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); setPaletteOpen(false); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
       <AIOverlay mode={aiMode} onClose={() => setAiMode(null)} />
     </div>
   );
