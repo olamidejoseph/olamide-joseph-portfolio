@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./splashscreen.css";
 
@@ -7,14 +6,8 @@ export default function SplashScreen({ children }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const leaveTimer = window.setTimeout(() => {
-      setLeaving(true);
-    }, 4200);
-
-    const removeTimer = window.setTimeout(() => {
-      setVisible(false);
-    }, 5100);
-
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 4200);
+    const removeTimer = window.setTimeout(() => setVisible(false), 5000);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
@@ -24,48 +17,49 @@ export default function SplashScreen({ children }) {
   return (
     <>
       {children}
-
       {visible && (
         <div
           className={`unseen-screen ${leaving ? "unseen-screen--leaving" : ""}`}
           role="status"
           aria-label="Entering The Blackbox"
         >
-          <div className="unseen-topline">
-            <span>THE BLACKBOX</span>
-            <span>AN EXPLORATION OF WHAT LIES BENEATH</span>
-            <span>EST. 001</span>
-          </div>
+          <div className="unseen-grain" aria-hidden="true" />
+          <header className="unseen-topline">
+            <span className="unseen-brand"><i /> THE BLACKBOX</span>
+            <span className="unseen-edition">AN EXPLORATION OF WHAT LIES BENEATH</span>
+            <span className="unseen-serial">EST. 001</span>
+          </header>
 
-          <div className="unseen-stage">
-            <div className="unseen-index">A STUDY IN POSSIBILITY</div>
+          <main className="unseen-stage">
+            <div className="unseen-orbit" aria-hidden="true">
+              <span className="unseen-orbit-ring" />
+              <span className="unseen-orbit-core" />
+              <span className="unseen-orbit-cross unseen-orbit-cross--h" />
+              <span className="unseen-orbit-cross unseen-orbit-cross--v" />
+            </div>
+            <div className="unseen-index"><span>01</span> / A STUDY IN POSSIBILITY</div>
 
-            <div className="unseen-typography">
-              <span className="unseen-line unseen-line--one">
-                NOT
-              </span>
-              <span className="unseen-line unseen-line--two">
-                EVERYTHING
-              </span>
+            <div className="unseen-typography" aria-label="Not everything is visible">
+              <span className="unseen-line unseen-line--one">NOT</span>
+              <span className="unseen-line unseen-line--two">EVERYTHING</span>
               <span className="unseen-line unseen-line--three">
-                IS
-                <span className="unseen-italic"> VISIBLE.</span>
+                <span className="unseen-is">IS</span>
+                <span className="unseen-italic">VISIBLE<span className="unseen-period">.</span></span>
               </span>
             </div>
 
-            <div className="unseen-side-note">
-              LOOK CLOSER
-              <span>↓</span>
+            <div className="unseen-caption">
+              <span className="unseen-caption-rule" />
+              <span>LOOK BEYOND THE OBVIOUS</span>
+              <span className="unseen-caption-number">001 — 026</span>
             </div>
+          </main>
 
-            <div className="unseen-reveal-line" />
-          </div>
-
-          <div className="unseen-bottomline">
+          <footer className="unseen-bottomline">
             <span>THOUGHT / FORM / EXPRESSION</span>
-            <span className="unseen-counter">THE UNSEEN — 001</span>
+            <span className="unseen-enter">AN OPENING INTO THE UNSEEN <b>↗</b></span>
             <span>PLEASE ENTER</span>
-          </div>
+          </footer>
 
           <div className="unseen-curtain unseen-curtain--left" />
           <div className="unseen-curtain unseen-curtain--right" />
