@@ -6,8 +6,8 @@ export default function SplashScreen({ children }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const leaveTimer = window.setTimeout(() => setLeaving(true), 4200);
-    const removeTimer = window.setTimeout(() => setVisible(false), 5000);
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 5500);
+    const removeTimer = window.setTimeout(() => setVisible(false), 6100);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
