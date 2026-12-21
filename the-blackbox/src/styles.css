@@ -1033,3 +1033,74 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     transition: none;
   }
 }
+
+
+/* AMBIENT EXPERIENCE — clearer first-impression presence, still restrained. */
+.ambient-field { opacity: .94; }
+.ambient-glow {
+  filter: blur(76px);
+  opacity: .105;
+}
+.ambient-glow-one { animation-duration: 19s; }
+.ambient-glow-two {
+  opacity: .075;
+  animation-duration: 24s;
+}
+.ambient-grid {
+  opacity: .16;
+  background-size: 82px 82px;
+}
+.ambient-particle {
+  opacity: .42;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--text) 26%, transparent);
+  animation:
+    ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
+    ambient-tone 5.2s steps(1, end) var(--particle-delay) infinite;
+}
+.ambient-particle.particle-bright {
+  opacity: .82;
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--text) 72%, transparent),
+    0 0 20px color-mix(in srgb, var(--text) 30%, transparent);
+}
+.ambient-scanline {
+  opacity: .19;
+  height: 54%;
+  animation-duration: 17s;
+}
+@keyframes ambient-tone {
+  0%, 38%, 100% { filter: brightness(1); opacity: .55; }
+  42%, 62% { filter: brightness(1.8); opacity: 1; }
+  66%, 92% { filter: brightness(.65); opacity: .32; }
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+}
+.footer-brand .brand-monogram {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+}
+.footer-brand .brand-monogram svg { width: 100%; height: 100%; display: block; }
+.footer-brand .brand-word {
+  font-size: 13px;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.footer-brand .brand-word span { margin-left: 4px; }
+@media (max-width: 700px) {
+  .ambient-field { opacity: .78; }
+  .ambient-glow { filter: blur(58px); opacity: .09; }
+  .ambient-grid { opacity: .11; }
+  .ambient-particle { opacity: .48; }
+  .ambient-particle.particle-bright { opacity: .9; }
+  .site-footer { flex-wrap: wrap; padding: 18px 0; }
+  .footer-brand { flex: 1 1 100%; margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-field { opacity: .38; }
+  .ambient-glow, .ambient-particle, .ambient-scanline { animation: none !important; }
+}
