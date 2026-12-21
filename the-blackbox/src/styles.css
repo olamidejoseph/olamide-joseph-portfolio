@@ -1145,3 +1145,20 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media print{.ambient-field,.noise-layer,.site-header,.site-footer,.fullscreen-menu,.palette-backdrop,.drawer-backdrop,.contact-form,.skip-link,.cv-actions{display:none!important}.app-shell,.cv-section{background:#fff!important;color:#111!important}.resume-sheet{box-shadow:none!important;border:0!important;width:100%!important;padding:0!important}.cv-section{padding:0!important}.cv-heading{display:none!important}.resume-sheet *{color:#111!important}.resume-sheet a{text-decoration:underline!important}}
 
 .markdown-loading{color:var(--muted);font:9px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+
+
+/* Dedicated contact page */
+.contact-page{min-height:calc(100vh - 150px);padding-top:clamp(38px,7vw,82px);padding-bottom:90px}
+.contact-page-heading{max-width:760px;margin:clamp(56px,9vw,105px) 0 48px}
+.contact-page-heading h1{margin:25px 0 20px;font-family:'DM Sans',sans-serif;font-size:clamp(58px,10vw,124px);font-weight:500;line-height:.88;letter-spacing:-.085em}
+.contact-page-heading h1 span{color:transparent;-webkit-text-stroke:1px var(--text-soft)}
+.contact-page-heading>p:last-child{max-width:510px;color:var(--text-soft);font-size:clamp(14px,1.5vw,17px);line-height:1.8}
+.contact-page-form{max-width:850px;margin:0;padding:clamp(22px,4vw,42px);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px)}
+.contact-page-form .contact-form-heading{font-size:9px}
+.contact-page-form label{font-size:9px}
+.contact-page-form input,.contact-page-form textarea{padding:16px 14px;font-size:14px;transition:border-color .2s,background .2s}
+.contact-page-form input:focus,.contact-page-form textarea:focus{border-color:var(--text-soft);background:var(--panel)}
+.contact-page-form textarea{min-height:180px}
+.contact-page-form .button-primary{display:inline-flex;align-items:center;gap:18px;cursor:pointer}
+.contact-page-foot{max-width:850px;margin:24px 0 0;display:flex;justify-content:space-between;gap:14px;color:var(--muted);font:8px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+@media(max-width:600px){.contact-page{padding-top:25px;padding-bottom:60px}.contact-page-heading{margin:60px 0 34px}.contact-page-form{padding:20px 16px}.contact-page-form .contact-form-heading{align-items:flex-start;flex-direction:column;gap:7px}.contact-page-foot{flex-direction:column;line-height:1.7}}
