@@ -160,6 +160,13 @@ function InteractionLayer() {
           cursor.dataset.label = labelled?.getAttribute("data-cursor-label") || (interactive ? "OPEN" : "MOVE");
         }
 
+        const spotlight = target?.closest(".project-card, .archive-card-visual, .capability-card, .operator-card, .terminal-window, .resume-sheet");
+        if (spotlight && finePointer && !reduceMotion) {
+          const rect = spotlight.getBoundingClientRect();
+          spotlight.style.setProperty("--pointer-x", `${current.clientX - rect.left}px`);
+          spotlight.style.setProperty("--pointer-y", `${current.clientY - rect.top}px`);
+        }
+
         const hero = target?.closest(".hero-art");
         if (hero && finePointer && !reduceMotion) {
           const rect = hero.getBoundingClientRect();
