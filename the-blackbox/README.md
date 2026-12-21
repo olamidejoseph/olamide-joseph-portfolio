@@ -23,6 +23,7 @@ An experimental, monochrome portfolio combining a personal project archive with 
 - Explicit Tavily web research toggle, source links, and research-memory saving
 - SQLite conversation history and saved research memory
 - Health endpoint at `/api/health`
+- Contact endpoint at `/api/contact`, with SMTP delivery, visitor acknowledgement, field validation, a honeypot and basic per-IP throttling
 
 ### Modules and current scope
 - **Portfolio Intelligence:** connected to the FastAPI `/api/chat` endpoint.
@@ -109,6 +110,15 @@ The repository includes a GitHub Pages workflow for the React frontend and a Ren
 4. Copy the Render API service URL, then add a GitHub Actions repository variable named `VITE_API_BASE_URL` with that URL (for example, `https://your-api-service.onrender.com`).
 5. Re-run the **Deploy THE BLACKBOX to GitHub Pages** workflow.
 
-The frontend URL will be `https://olamidejoseph.github.io/the-blackbox-phase-1/`. The AI features become available only after the separate backend service is deployed and its provider keys are configured.
+The frontend URL will be `https://olamidejoseph.github.io/the-blackbox-phase-1/`. The Pages build also generates and publishes `/cv.pdf` from the maintained CV source script. The AI features become available only after the separate backend service is deployed and its provider keys are configured.
 
 GitHub Pages serves static files only; it does not run Python/FastAPI. The default Render Blueprint does not transfer keys from your computer's ignored `backend/.env` file. Add them manually to the Render environment settings.
+
+
+## Contact email setup
+
+The contact form requires SMTP settings on the FastAPI host. Add the values from `backend/.env.example` to the host's private environment settings. For Gmail, use an app password rather than your normal account password. The form cannot send messages until these settings are configured; the direct mail link remains available as a fallback. The API sends the enquiry to the configured destination and a short acknowledgement to the visitor. It does not store message contents in the portfolio database.
+
+## Downloadable CV
+
+The GitHub Pages workflow runs `scripts/generate_cv.py` with ReportLab before the Vite build. The generated PDF is copied into the published site as `cv.pdf`, and the CV section links directly to that file.
