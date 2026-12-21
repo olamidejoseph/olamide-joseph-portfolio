@@ -1104,3 +1104,32 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .ambient-field { opacity: .38; }
   .ambient-glow, .ambient-particle, .ambient-scanline { animation: none !important; }
 }
+
+
+.contact-email-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 16px 17px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--panel) 68%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.contact-email-box:hover {
+  border-color: var(--text);
+  background: var(--panel);
+  transform: translateY(-2px);
+}
+.contact-email-label, .contact-email-action {
+  color: var(--muted);
+  font: 8px 'IBM Plex Mono', monospace;
+  letter-spacing: .09em;
+}
+.contact-email-box strong {
+  font: 500 14px 'Space Grotesk', sans-serif;
+  overflow-wrap: anywhere;
+}
+.contact-email-action { margin-top: 4px; color: var(--text-soft); }
