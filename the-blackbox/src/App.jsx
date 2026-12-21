@@ -630,7 +630,13 @@ export default function App() {
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
         <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home">
-          <span className="brand-mark"><span /></span>
+          <span className="brand-monogram" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" focusable="false">
+              <path d="M10 10h11v19H10z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+              <path d="M18 10h13v14c0 3.3-2.1 5-5.4 5H24" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M7 6h5M28 34h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </span>
           <span className="brand-word">OLAMIDE<span>JOSEPH</span></span>
           <span className="brand-version">/ 001</span>
         </a>
