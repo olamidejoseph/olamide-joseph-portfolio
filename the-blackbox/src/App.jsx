@@ -99,6 +99,29 @@ function SectionLabel({ number, children }) {
   );
 }
 
+const motionWords = [
+  "DESIGN WITH INTENT",
+  "BUILD WITH CURIOSITY",
+  "ENGINEER THE DETAILS",
+  "MAKE IDEAS MOVE",
+  "THINK BEYOND THE BOX"
+];
+
+function MotionMarquee({ reverse = false, secondary = false }) {
+  const items = [...motionWords, ...motionWords];
+  return (
+    <div className={`motion-marquee ${reverse ? "motion-marquee--reverse" : ""} ${secondary ? "motion-marquee--secondary" : ""}`} aria-label="Design with intent. Build with curiosity. Engineer the details.">
+      <div className="motion-marquee-track">
+        {items.map((word, index) => (
+          <span className="motion-marquee-item" key={`${word}-${index}`}>
+            {word}<i aria-hidden="true">✳</i>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProjectVisual({ kind }) {
   if (kind === "signal") {
     return (
@@ -865,6 +888,8 @@ export default function App() {
           <div className="hero-index-row"><span>01 — INTRODUCTION</span><span>SCROLL TO DECODE <ArrowDownRight size={13} /></span><span>DESIGNED FOR CURIOSITY</span></div>
         </section>
 
+        <MotionMarquee />
+
         <section className="manifesto-section">
           <div className="page-wrap manifesto-grid">
             <SectionLabel number="01">THE PREMISE</SectionLabel>
@@ -875,6 +900,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <MotionMarquee reverse secondary />
 
         <section id="system" className="system-section">
           <div className="page-wrap">
