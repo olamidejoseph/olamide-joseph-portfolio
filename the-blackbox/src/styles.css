@@ -1270,3 +1270,79 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .motion-marquee { padding: 17px 0; }
   .motion-marquee--secondary { padding: 12px 0; }
 }
+
+
+/* Interactive field: cursor response, magnetic controls, reveal choreography. */
+.blackbox-cursor {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--text) 65%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .72;
+  transform: translate3d(-100px,-100px,0);
+  transition: width .22s ease, height .22s ease, opacity .22s ease, background .22s ease, border-color .22s ease;
+  will-change: transform;
+}
+.blackbox-cursor span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform .2s ease;
+}
+.blackbox-cursor::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: var(--contrast-text);
+  font: 7px 'IBM Plex Mono', monospace;
+  letter-spacing: .08em;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.7);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.blackbox-cursor.is-hovering {
+  width: 54px;
+  height: 54px;
+  opacity: .92;
+  background: var(--contrast);
+  border-color: var(--contrast);
+}
+.blackbox-cursor.is-hovering span { opacity: 0; }
+.blackbox-cursor.is-hovering::after { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.blackbox-cursor.is-clicking { width: 68px; height: 68px; }
+.is-magnetic { transform: translate3d(var(--mag-x,0),var(--mag-y,0),0); transition: transform .18s ease-out; }
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0,28px,0);
+  transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.motion-reveal.is-in-view { opacity: 1; transform: translate3d(0,0,0); }
+.archive-card.motion-reveal,
+.capability-card.motion-reveal,
+.engineering-panel.motion-reveal,
+.case-study-block.motion-reveal { transition-delay: var(--reveal-delay, 0ms); }
+.archive-card:hover .archive-card-visual .project-visual { transform: scale(1.045) rotate(-.35deg); }
+.archive-card-visual .project-visual { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.hero-art { transform-style: preserve-3d; }
+.hero-art:hover .art-cube { animation-play-state: running; }
+.capability-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s; }
+.capability-card:hover { transform: translateY(-8px) rotateX(1deg); border-color: var(--text-soft); }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (hover: none), (pointer: coarse) {
+  .blackbox-cursor { display: none; }
+  .motion-reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blackbox-cursor { display: none; }
+  .motion-reveal { opacity: 1; transform: none; transition: none; }
+  .is-magnetic { transform: none; }
+}
