@@ -865,7 +865,7 @@ export default function App() {
 
         <section id="contact" className="contact-section page-wrap">
           <SectionLabel number="07">END OF TRANSMISSION?</SectionLabel>
-          <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a></div></div>
+          <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a><a className="contact-email-box" href="mailto:josephola577@gmail.com"><span className="contact-email-label">EMAIL / DIRECT ENQUIRIES</span><strong>josephola577@gmail.com</strong><span className="contact-email-action">START AN EMAIL ↗</span></a></div></div>
           <div className="contact-stamp"><span>OPEN TO OPPORTUNITIES</span><Zap size={15} /><span>LET THE WORK SPEAK</span></div>
         </section>
         </>)}
