@@ -94,77 +94,164 @@ function InteractionLayer() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!finePointer) return undefined;
-
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cursor = cursorRef.current;
-    const move = (event) => {
-      if (cursor) {
-        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-        const target = event.target instanceof Element ? event.target : null;
-        const interactive = target?.closest("a, button, input, textarea, select, [role='button']");
-        cursor.classList.toggle("is-hovering", Boolean(interactive));
-        cursor.dataset.label = interactive ? "OPEN" : "MOVE";
-      }
-      const target = event.target instanceof Element ? event.target : null;
-      const magnetic = target?.closest(".button-primary, .button-text, .theme-toggle, .command-trigger, .mobile-menu-button");
-      if (magnetic) {
-        const rect = magnetic.getBoundingClientRect();
-        const dx = (event.clientX - rect.left - rect.width / 2) * 0.12;
-        const dy = (event.clientY - rect.top - rect.height / 2) * 0.16;
-        magnetic.style.setProperty("--mag-x", `${dx}px`);
-        magnetic.style.setProperty("--mag-y", `${dy}px`);
-        magnetic.classList.add("is-magnetic");
-      }
-      document.querySelectorAll(".is-magnetic").forEach((element) => {
-        if (element !== magnetic) {
-          element.style.setProperty("--mag-x", "0px");
-          element.style.setProperty("--mag-y", "0px");
-          element.classList.remove("is-magnetic");
-        }
-      });
-    };
-    const resetMagnet = (event) => {
-      const target = event.target instanceof Element ? event.target.closest(".is-magnetic") : null;
-      if (target) {
-        target.style.setProperty("--mag-x", "0px");
-        target.style.setProperty("--mag-y", "0px");
-        target.classList.remove("is-magnetic");
-      }
-    };
+    let activeMagnet = null;
     let clickTimer;
-    const click = () => {
-      cursor?.classList.remove("is-clicking");
-      requestAnimationFrame(() => cursor?.classList.add("is-clicking"));
-      window.clearTimeout(clickTimer);
-      clickTimer = window.setTimeout(() => cursor?.classList.remove("is-clicking"), 190);
-    };
-    const observer = new IntersectionObserver((entries) => {
+    let frame = 0;
+    let pointerEvent = null;
+
+    const revealSelector = "main section, .archive-card, .capability-card, .engineering-panel, .case-study-block";
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-in-view");
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
 
-    document.querySelectorAll("main section, .archive-card, .capability-card, .engineering-panel, .case-study-block").forEach((element) => {
-      element.classList.add("motion-reveal");
-      observer.observe(element);
+    const scanForReveals = (root = document) => {
+      if (root instanceof Element && root.matches(revealSelector)) {
+        if (!root.classList.contains("motion-reveal")) {
+          root.classList.add("motion-reveal");
+          revealObserver.observe(root);
+        }
+      }
+      root.querySelectorAll?.(revealSelector).forEach((element) => {
+        if (!element.classList.contains("motion-reveal")) {
+          element.classList.add("motion-reveal");
+          revealObserver.observe(element);
+        }
+      });
+    };
+
+    scanForReveals();
+    const mutationObserver = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node instanceof Element) scanForReveals(node);
+      }));
     });
+    const main = document.querySelector("main");
+    if (main) mutationObserver.observe(main, { childList: true, subtree: true });
 
+    const resetMagnet = () => {
+      if (!activeMagnet) return;
+      activeMagnet.style.setProperty("--mag-x", "0px");
+      activeMagnet.style.setProperty("--mag-y", "0px");
+      activeMagnet.classList.remove("is-magnetic");
+      activeMagnet = null;
+    };
+
+    const move = (event) => {
+      pointerEvent = event;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const current = pointerEvent;
+        if (!current) return;
+        const target = current.target instanceof Element ? current.target : null;
+
+        if (finePointer && cursor) {
+          cursor.style.transform = `translate3d(${current.clientX}px, ${current.clientY}px, 0) translate(-50%, -50%)`;
+          const labelled = target?.closest("[data-cursor-label]");
+          const interactive = target?.closest("a, button, input, textarea, select, [role='button']");
+          cursor.classList.toggle("is-hovering", Boolean(labelled || interactive));
+          cursor.dataset.label = labelled?.getAttribute("data-cursor-label") || (interactive ? "OPEN" : "MOVE");
+        }
+
+        const hero = target?.closest(".hero-art");
+        if (hero && finePointer && !reduceMotion) {
+          const rect = hero.getBoundingClientRect();
+          const x = (current.clientX - rect.left) / rect.width;
+          const y = (current.clientY - rect.top) / rect.height;
+          hero.style.setProperty("--pointer-x", `${x * 100}%`);
+          hero.style.setProperty("--pointer-y", `${y * 100}%`);
+          hero.style.setProperty("--tilt-x", `${(x - 0.5) * 5}deg`);
+          hero.style.setProperty("--tilt-y", `${(0.5 - y) * 5}deg`);
+          hero.classList.add("is-tracking");
+        } else {
+          document.querySelector(".hero-art.is-tracking")?.classList.remove("is-tracking");
+        }
+
+        const magnet = finePointer ? target?.closest(".button-primary, .button-text, .theme-toggle, .command-trigger, .mobile-menu-button") : null;
+        if (magnet) {
+          if (activeMagnet && activeMagnet !== magnet) resetMagnet();
+          activeMagnet = magnet;
+          const rect = magnet.getBoundingClientRect();
+          const dx = (current.clientX - rect.left - rect.width / 2) * 0.1;
+          const dy = (current.clientY - rect.top - rect.height / 2) * 0.13;
+          magnet.style.setProperty("--mag-x", `${dx}px`);
+          magnet.style.setProperty("--mag-y", `${dy}px`);
+          magnet.classList.add("is-magnetic");
+        } else {
+          resetMagnet();
+        }
+
+        if (finePointer && !reduceMotion) {
+          document.documentElement.style.setProperty("--pointer-glow-x", `${current.clientX}px`);
+          document.documentElement.style.setProperty("--pointer-glow-y", `${current.clientY}px`);
+        }
+      });
+    };
+
+    const leave = () => {
+      resetMagnet();
+      document.querySelector(".hero-art.is-tracking")?.classList.remove("is-tracking");
+      cursor?.classList.remove("is-hovering");
+    };
+
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+      document.documentElement.style.setProperty("--page-progress", String(progress));
+    };
+
+    const click = (event) => {
+      if (finePointer && cursor) {
+        cursor.classList.remove("is-clicking");
+        window.requestAnimationFrame(() => cursor.classList.add("is-clicking"));
+        window.clearTimeout(clickTimer);
+        clickTimer = window.setTimeout(() => cursor.classList.remove("is-clicking"), 210);
+      }
+      const target = event.target instanceof Element ? event.target : null;
+      const hero = target?.closest(".hero-art");
+      if (hero && finePointer && !reduceMotion) {
+        hero.classList.remove("is-activated");
+        window.requestAnimationFrame(() => hero.classList.add("is-activated"));
+        window.setTimeout(() => hero.classList.remove("is-activated"), 900);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
     document.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerout", resetMagnet);
+    document.addEventListener("pointerleave", leave);
     document.addEventListener("pointerdown", click);
     return () => {
-      observer.disconnect();
+      revealObserver.disconnect();
+      mutationObserver.disconnect();
       window.clearTimeout(clickTimer);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
       document.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerout", resetMagnet);
+      document.removeEventListener("pointerleave", leave);
       document.removeEventListener("pointerdown", click);
+      resetMagnet();
+      document.documentElement.style.removeProperty("--pointer-glow-x");
+      document.documentElement.style.removeProperty("--pointer-glow-y");
+      document.documentElement.style.removeProperty("--page-progress");
     };
   }, []);
 
-  return <div ref={cursorRef} className="blackbox-cursor" aria-hidden="true"><span /></div>;
+  return (
+    <>
+      <div ref={cursorRef} className="blackbox-cursor" aria-hidden="true"><span /></div>
+      <div className="scroll-progress" aria-hidden="true"><span /></div>
+    </>
+  );
 }
 
 function SectionLabel({ number, children }) {
@@ -950,7 +1037,7 @@ export default function App() {
                 <button className="button-text" onClick={() => setPaletteOpen(true)}><Command size={15} /> EXPLORE THE SYSTEM</button>
               </div>
             </div>
-            <motion.div className="hero-art" initial={reduceMotion ? false : { opacity: 0, scale: 0.92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.18 }}>
+            <motion.div className="hero-art" data-cursor-label="EXPERIENCE" initial={reduceMotion ? false : { opacity: 0, scale: 0.92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.18 }}>
               <div className="art-topline"><span>FIG. 001 / BLACKBOX</span><span>INTERACTIVE ENVIRONMENT</span></div>
               <div className="art-grid">
                 <div className="art-cross cross-one" /><div className="art-cross cross-two" />
