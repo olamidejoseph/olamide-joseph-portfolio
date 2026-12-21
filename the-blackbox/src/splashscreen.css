@@ -316,3 +316,101 @@
   .unseen-screen::before { background-size: 38px 38px; }
   .unseen-typography { font-size: clamp(48px, 13.5vw, 84px); }
 }
+
+
+/* Centered editorial reveal — a quieter, more deliberate entrance. */
+.unseen-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6vh 0 8vh;
+}
+.unseen-index {
+  margin-bottom: clamp(24px, 4.2vw, 52px);
+  letter-spacing: .32em;
+}
+.unseen-typography {
+  width: 100%;
+  align-items: center;
+  gap: .08em;
+  font-size: clamp(54px, 11.6vw, 158px);
+  line-height: .86;
+  letter-spacing: -.09em;
+}
+.unseen-line--one {
+  animation: unseen-center-reveal .9s .45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.unseen-line--two {
+  margin-left: 0;
+  animation: unseen-center-reveal 1s .72s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.unseen-line--three {
+  margin-left: 0;
+  animation: unseen-center-reveal .95s .98s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.unseen-line--two { font-size: .88em; }
+.unseen-line--three { font-size: .91em; }
+.unseen-side-note {
+  right: 2%;
+  bottom: 2%;
+  align-items: center;
+  gap: 7px;
+}
+.unseen-reveal-line {
+  left: 22%;
+  bottom: -2%;
+  width: 56%;
+  transform-origin: center;
+  animation: unseen-center-line 1.1s 1.85s ease forwards;
+}
+@keyframes unseen-center-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(.985);
+    clip-path: inset(0 0 100% 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+@keyframes unseen-center-line {
+  from { transform: scaleX(.12); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@media (max-width: 600px) {
+  .unseen-stage { padding: 5vh 0 9vh; }
+  .unseen-index { margin-bottom: 28px; font-size: 8px; }
+  .unseen-typography {
+    font-size: clamp(39px, 11.7vw, 66px);
+    letter-spacing: -.085em;
+    gap: .12em;
+  }
+  .unseen-line--two { font-size: .84em; }
+  .unseen-line--three { font-size: .9em; }
+  .unseen-side-note {
+    right: 50%;
+    bottom: -13%;
+    transform: translateX(50%);
+    flex-direction: row;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .unseen-side-note span { font-size: 16px; }
+  .unseen-reveal-line { left: 18%; width: 64%; bottom: -3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-line--one,
+  .unseen-line--two,
+  .unseen-line--three {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+}
