@@ -4,13 +4,16 @@ import os
 import re
 import sqlite3
 import uuid
+import smtplib
+import time
+from email.message import EmailMessage
 
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from google import genai
@@ -26,6 +29,15 @@ load_dotenv(BASE_DIR / ".env")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+SMTP_HOST=os.getenv("SMTP_HOST","").strip()
+SMTP_PORT=int(os.getenv("SMTP_PORT","587"))
+SMTP_USERNAME=os.getenv("SMTP_USERNAME","").strip()
+SMTP_PASSWORD=os.getenv("SMTP_PASSWORD","")
+SMTP_FROM=os.getenv("SMTP_FROM",SMTP_USERNAME).strip()
+CONTACT_TO_EMAIL=os.getenv("CONTACT_TO_EMAIL","josephola577@gmail.com").strip()
+SMTP_USE_TLS=os.getenv("SMTP_USE_TLS","true").lower()=="true"
+CONTACT_RATE_LIMIT_SECONDS=int(os.getenv("CONTACT_RATE_LIMIT_SECONDS","45"))
+_contact_attempts: dict[str,float]={}
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 # Migrate the previous invalid project default without requiring a local .env edit.
 if GEMINI_MODEL == "gemini-3.6-flash":
@@ -78,6 +90,39 @@ class ChatRequest(BaseModel):
     research: bool = False
 
 
+class ContactRequest(BaseModel):
+    name: str = Field(min_length=2,max_length=80)
+    email: str = Field(min_length=5,max_length=254)
+    subject: str = Field(default="Portfolio enquiry",max_length=120)
+    message: str = Field(min_length=10,max_length=4000)
+    website: str = Field(default="",max_length=200)
+
+
+# --------------------------------------------------
+# 2A. CONTACT DELIVERY
+# --------------------------------------------------
+
+@app.post("/api/contact")
+def send_contact_message(payload: ContactRequest, request: Request):
+    if payload.website.strip(): return {"ok":True,"message":"Message received."}
+    email=payload.email.strip()
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email): raise HTTPException(status_code=422,detail="Enter a valid email address.")
+    ip=request.client.host if request.client else "unknown"; now=time.monotonic(); previous=_contact_attempts.get(ip)
+    if previous and now-previous<CONTACT_RATE_LIMIT_SECONDS: raise HTTPException(status_code=429,detail="Please wait a little before sending another message.")
+    _contact_attempts[ip]=now
+    if len(_contact_attempts)>1000: _contact_attempts.clear()
+    if not all([SMTP_HOST,SMTP_USERNAME,SMTP_PASSWORD,SMTP_FROM,CONTACT_TO_EMAIL]): raise HTTPException(status_code=503,detail="The contact email service is not configured yet. Please use the direct email link.")
+    name=re.sub(r"[\r\n]+"," ",payload.name).strip(); subject=re.sub(r"[\r\n]+"," ",payload.subject).strip() or "Portfolio enquiry"
+    mail=EmailMessage();mail["Subject"]=f"[THE BLACKBOX] {subject}";mail["From"]=SMTP_FROM;mail["To"]=CONTACT_TO_EMAIL;mail["Reply-To"]=email;mail.set_content(f"New portfolio enquiry\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{payload.message.strip()}")
+    ack=EmailMessage();ack["Subject"]="Your message reached Olamide";ack["From"]=SMTP_FROM;ack["To"]=email;ack.set_content(f"Hello {name},\n\nThank you for reaching out through THE BLACKBOX. Your message has been received. I will review it and get back to you as soon as I can.\n\nOlamide Joseph\njosephola577@gmail.com")
+    try:
+        with smtplib.SMTP(SMTP_HOST,SMTP_PORT,timeout=15) as server:
+            if SMTP_USE_TLS: server.starttls()
+            server.login(SMTP_USERNAME,SMTP_PASSWORD);server.send_message(mail);server.send_message(ack)
+    except Exception as error: raise HTTPException(status_code=502,detail="Email delivery failed. Please use the direct email link instead.") from error
+    return {"ok":True,"message":"Your message has been sent."}
+
+
 # --------------------------------------------------
 # 3. PORTFOLIO DATA
 # Keep personal facts separate from external research.
@@ -116,7 +161,7 @@ PORTFOLIO = {
         "First-place winner of the ACS150 LinkedIn Challenge",
     ],
     "leadership": [
-        "SPE Student Membership Chairperson",
+        "ALP Team Lead, Society of Petroleum Engineers, University of Uyo Student Chapter",
     ],
     "projects": [
         {
