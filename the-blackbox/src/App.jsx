@@ -568,6 +568,61 @@ function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
 
 const projectCaseStudies = {"SOLARIS 3D":["The Solar System is often presented as static facts. The challenge was to make it spatial and explorable without letting the interface overwhelm the information.","Build around a navigable 3D scene, then connect planet selection to concise information and simulation controls.",["Use Three.js and WebGL for the spatial scene.","Tie planetary information to the selected body.","Expose camera and simulation controls.","Treat the interface as an exploration tool, not decoration."],"This project brought together scene composition, camera interaction, animation timing and interface state. It reinforced the need to keep 3D interaction understandable on smaller screens.","The next pass is performance profiling across devices, keyboard-accessible scene controls and clearer loading states."],"Edit Scout AI":["Video editors can spend significant time searching for opportunities that may not fit their skills or interests. The product explores more focused discovery.","Shape a web interface around opportunity discovery and an information hierarchy that helps users scan, understand and compare opportunities. AI-assisted discovery is part of the product direction.",["Prioritise readable opportunity information.","Keep discovery focused rather than adding dashboard complexity.","Use a responsive React interface."],"The work explores the relationship between product clarity and AI-assisted workflows. The interface should make the system understandable before asking users to trust its automation.","Document matching logic, data sources and evaluation so the AI-assisted part is transparent."],"OTOBONG":["A fashion brand needs a digital presence that feels recognisable and intentional rather than like a generic catalogue.","Develop a brand-led web experience using a restrained visual system, expressive typography and deliberate motion.",["Let brand identity guide the interface.","Use typography and spacing to create editorial rhythm.","Keep the experience responsive."],"This project translates a visual identity into a working interface and highlights how typography, composition and interaction contribute to brand perception.","Document the design system and test the shopping or enquiry journey end to end."],"Mark Box":["Fresh-food sourcing can feel fragmented when service information and the path from need to supply are unclear.","Explore a straightforward sourcing interface that makes the service easier to understand and keeps product presentation clear.",["Prioritise service clarity over clutter.","Use a direct information hierarchy.","Keep the concept adaptable to mobile."],"The exploration demonstrates how a clear interface can make a practical service easier to approach, even before the full operational workflow is implemented.","Validate the sourcing flow with users and define the operational steps behind requests and fulfilment."],"Birthday Wishlist":["Collecting gift ideas, contributions and personal messages across separate conversations can make a celebration harder to coordinate.","Bring wishlist items, contribution ideas and a message wall into one personalised experience.",["Keep the experience personal, not like a generic store.","Separate gift ideas, contributions and messages.","Design for mobile."],"The project explores how interaction details can make a personal web experience feel thoughtful. It remains in progress.","Complete and test contribution and message flows, then review privacy and sharing controls."],"WhatsApp Status Web":["The project explores a more direct browser-based workflow around WhatsApp status content.","Focus on a simple web interface and clear interaction patterns.",["Keep the primary workflow visible.","Use straightforward browser interactions.","Prioritise responsive layout."],"This is a practical exercise in translating a narrow use case into a focused web interface.","Document supported workflows and browser limitations, then test on mobile and desktop."],"Signal / Noise":["Research material can become difficult to use when useful information is scattered across sources and formats.","Explore a focused workspace that turns source material into structured outputs, with AI-assisted synthesis as a product direction.",["Keep source material traceable.","Separate inputs from generated summaries.","Centre the workflow on clarity and structure."],"Useful AI research tools need more than a chat box: source traceability, uncertainty and structured outputs matter.","Prototype a narrow research workflow and evaluate source-grounded summaries."]};
 
+function ContactPage({ onBack }) {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
+  const [status, setStatus] = useState("idle");
+  const [feedback, setFeedback] = useState("");
+
+  async function submitContact(event) {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setFeedback("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || "The message could not be sent. Please try again later.");
+      setStatus("success");
+      setFeedback("Your message has been sent. Thank you for reaching out.");
+      setForm({ name: "", email: "", subject: "", message: "", website: "" });
+    } catch (error) {
+      setStatus("error");
+      setFeedback(API_BASE_URL ? error.message : "The contact form is ready, but its email service has not been connected to the live website yet.");
+    }
+  }
+
+  return (
+    <section className="contact-page page-wrap">
+      <div className="archive-topline">
+        <button className="archive-back" onClick={onBack}><ArrowLeft size={15} /> BACK TO CONTACT</button>
+        <span>DIRECT CHANNEL / 001</span><span>THE BLACKBOX</span>
+      </div>
+      <div className="contact-page-heading">
+        <SectionLabel number="08">OPEN A CONVERSATION</SectionLabel>
+        <h1>LET'S TALK<br /><span>ABOUT IT.</span></h1>
+        <p>Have an opportunity, a collaboration, a question or an idea? Leave the details below. Your message will come directly to my inbox.</p>
+      </div>
+      <form className="contact-form contact-page-form" onSubmit={submitContact}>
+        <div className="contact-form-heading"><span>MESSAGE COMPOSER / 001</span><span>ALL FIELDS REQUIRED</span></div>
+        <div className="contact-form-row">
+          <label>YOUR NAME<input required minLength={2} maxLength={80} autoComplete="name" value={form.name} onChange={event => setForm({...form,name:event.target.value})} placeholder="How should I address you?" /></label>
+          <label>YOUR EMAIL<input required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={event => setForm({...form,email:event.target.value})} placeholder="you@example.com" /></label>
+        </div>
+        <label>SUBJECT<input required maxLength={120} value={form.subject} onChange={event => setForm({...form,subject:event.target.value})} placeholder="What would you like to discuss?" /></label>
+        <label>YOUR MESSAGE<textarea required minLength={10} maxLength={4000} rows={7} value={form.message} onChange={event => setForm({...form,message:event.target.value})} placeholder="Write your message here..." /></label>
+        <label className="contact-honeypot" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={event => setForm({...form,website:event.target.value})} /></label>
+        <div className="contact-form-bottom"><button className="button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "SENDING..." : "SEND MESSAGE"} <Send size={15}/></button><span>YOUR DETAILS ARE USED ONLY TO RESPOND TO THIS ENQUIRY.</span></div>
+        {feedback && <p className={`contact-feedback ${status}`} role="status" aria-live="polite">{feedback}</p>}
+      </form>
+      <div className="contact-page-foot"><span>RESPONSE CHANNEL / JOSEPHOLA577@GMAIL.COM</span><span>THANK YOU FOR REACHING OUT.</span></div>
+    </section>
+  );
+}
+
 function ProjectDetail({ project, onBack, reduceMotion }) {
   const study = projectCaseStudies[project.title] || [];
   return (
@@ -613,7 +668,7 @@ export default function App() {
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalOutput, setTerminalOutput] = useState("SYSTEM READY. TYPE “HELP” TO EXPLORE.");
   const reduceMotion = useReducedMotion();
-  useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":"THE BLACKBOX — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
+  useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":activeView==="contact"?"Contact — Olamide Joseph":"THE BLACKBOX — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
     const previous = document.body.style.overflow;
@@ -644,7 +699,7 @@ export default function App() {
 
   const navigate = useCallback((href) => {
     setMobileMenuOpen(false);
-    if (href === "#work") {
+    if (href === "#contact-form") { setSelectedProject(null); setActiveView("contact"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }\n    if (href === "#work") {
       setSelectedProject(null);
       setActiveView("work");
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -766,7 +821,7 @@ export default function App() {
       </AnimatePresence>
 
       <main id="top">
-        {activeView === "work" ? (selectedProject ? <ProjectDetail project={selectedProject} onBack={() => setSelectedProject(null)} reduceMotion={reduceMotion} /> : <WorkArchive projects={projects} onSelect={setSelectedProject} onHome={() => navigate("#top")} reduceMotion={reduceMotion} />) : (
+        {activeView === "contact" ? <ContactPage onBack={() => navigate("#contact")} /> : activeView === "work" ? (selectedProject ? <ProjectDetail project={selectedProject} onBack={() => setSelectedProject(null)} reduceMotion={reduceMotion} /> : <WorkArchive projects={projects} onSelect={setSelectedProject} onHome={() => navigate("#top")} reduceMotion={reduceMotion} />) : (
         <>
         <section className="hero-section page-wrap">
           <div className="hero-topline"><span><span className="status-dot" /> INDEPENDENT DIGITAL SYSTEMS</span><span>PORTFOLIO / 2026</span></div>
@@ -890,7 +945,7 @@ export default function App() {
 
         <section id="contact" className="contact-section page-wrap">
           <SectionLabel number="07">END OF TRANSMISSION?</SectionLabel>
-          <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a><a className="contact-email-box" href="mailto:josephola577@gmail.com"><span className="contact-email-label">EMAIL / DIRECT ENQUIRIES</span><strong>josephola577@gmail.com</strong><span className="contact-email-action">START AN EMAIL ↗</span></a></div></div>
+          <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a><a className="contact-email-box" href="#contact-form" onClick={(event) => { event.preventDefault(); navigate("#contact-form"); }}><span className="contact-email-label">EMAIL / DIRECT ENQUIRIES</span><strong>josephola577@gmail.com</strong><span className="contact-email-action">START AN EMAIL ↗</span></a></div></div>
           
           <div className="contact-stamp"><span>OPEN TO OPPORTUNITIES</span><Zap size={15} /><span>LET THE WORK SPEAK</span></div>
         </section>
