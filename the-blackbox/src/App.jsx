@@ -1,6 +1,16 @@
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+
+const MarkdownRenderer = lazy(async () => {
+  const [markdownModule, gfmModule] = await Promise.all([
+    import("react-markdown"),
+    import("remark-gfm"),
+  ]);
+  const Markdown = markdownModule.default;
+  const remarkGfmPlugin = gfmModule.default;
+  return {
+    default: ({ children }) => <Markdown remarkPlugins={[remarkGfmPlugin]}>{children}</Markdown>,
+  };
+});
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -447,7 +457,7 @@ function AIOverlay({ mode, onClose }) {
                     <p>{message.text}</p>
                   ) : (
                     <div className="markdown-content">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown>
+                      <Suspense fallback={<p className="markdown-loading">FORMATTING RESPONSE...</p>}><MarkdownRenderer>{message.text}</MarkdownRenderer></Suspense>
                       {message.sources?.length > 0 && (
                         <div className="chat-sources">
                           <strong>SOURCES</strong>
