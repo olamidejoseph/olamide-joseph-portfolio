@@ -556,6 +556,26 @@ export default function App() {
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalOutput, setTerminalOutput] = useState("SYSTEM READY. TYPE “HELP” TO EXPLORE.");
   const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeButton = document.querySelector(".menu-close");
+    closeButton?.focus();
+    function trapFocus(event) {
+      if (event.key !== "Tab") return;
+      const items = [...document.querySelectorAll("#portfolio-menu button, #portfolio-menu a")];
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    }
+    document.addEventListener("keydown", trapFocus);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", trapFocus);
+      document.querySelector(".menu-trigger")?.focus();
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -640,17 +660,50 @@ export default function App() {
           <span className="brand-word">OLAMIDE<span>JOSEPH</span></span>
           <span className="brand-version">/ 001</span>
         </a>
-        <nav className={`desktop-nav ${mobileMenuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
-          {navItems.map((item, index) => <a key={item.href} href={item.href} onClick={(event) => { event.preventDefault(); navigate(item.href); }}><span>0{index + 1}</span>{item.label}</a>)}
-        </nav>
         <div className="header-actions">
           <button className="command-trigger" onClick={() => setPaletteOpen(true)} aria-label="Open command palette"><Command size={14} /><span>COMMAND</span><kbd>⌘ K</kbd></button>
           <button className="theme-toggle" onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <button className="mobile-menu-button" onClick={() => setMobileMenuOpen((current) => !current)} aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}>{mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}</button>
+          <button className="mobile-menu-button menu-trigger" aria-expanded={mobileMenuOpen} aria-controls="portfolio-menu" onClick={() => setMobileMenuOpen((current) => !current)} aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}>{mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </header>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="portfolio-menu"
+            className="fullscreen-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Portfolio navigation"
+            initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="menu-inner">
+              <div className="menu-kicker"><span><span className="status-dot" /> OLAMIDE JOSEPH / NAVIGATION</span><button className="menu-close" onClick={() => setMobileMenuOpen(false)} aria-label="Close navigation"><X size={22} /></button></div>
+              <div className="menu-layout">
+                <div className="menu-intro"><span>WELCOME</span><p>Explore the portfolio.</p></div>
+                <nav className="menu-links" aria-label="Main navigation">
+                  {[{ label: "Home", href: "#top" }, ...navItems].map((item, index) => (
+                    <motion.a key={item.href} href={item.href}
+                      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.08 + index * 0.045 }}
+                      onClick={(event) => { event.preventDefault(); navigate(item.href); }}>
+                      <span className="menu-number">{String(index + 1).padStart(2, "0")}</span>
+                      <span>{item.label}</span><ArrowUpRight className="menu-arrow" size={25} />
+                    </motion.a>
+                  ))}
+                </nav>
+              </div>
+              <div className="menu-footer"><span>PORTFOLIO / 2026</span><span>SELECT A DESTINATION ↗</span></div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main id="top">
         {activeView === "work" ? (selectedProject ? <ProjectDetail project={selectedProject} onBack={() => setSelectedProject(null)} reduceMotion={reduceMotion} /> : <WorkArchive projects={projects} onSelect={setSelectedProject} onHome={() => navigate("#top")} reduceMotion={reduceMotion} />) : (
