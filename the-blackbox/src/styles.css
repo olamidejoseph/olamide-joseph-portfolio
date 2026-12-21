@@ -795,3 +795,14 @@ body { background: var(--bg); color: var(--text); transition: background .25s ea
 .site-header { transition: border-color .25s ease, background .25s ease; }
 .desktop-nav a, .button-primary, .button-text, .theme-toggle, .command-trigger { outline-offset: 4px; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
+
+/* Keep the mark and personal wordmark together, including on narrow screens. */
+.site-header .brand { display: inline-flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; min-width: 0; flex-shrink: 0; }
+.site-header .brand-mark { flex: 0 0 22px; }
+.site-header .brand-word { display: inline-flex; align-items: baseline; white-space: nowrap; }
+@media (max-width: 700px) {
+  .site-header .brand { gap: 8px; }
+  .site-header .brand-mark { width: 18px; height: 18px; flex-basis: 18px; }
+  .site-header .brand-mark span { width: 6px; height: 6px; }
+  .site-header .brand-word { font-size: 12px; }
+}
