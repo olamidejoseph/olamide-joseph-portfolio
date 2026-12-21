@@ -43,6 +43,42 @@ function getInitialTheme() {
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
+
+function AmbientField() {
+  const particles = Array.from({ length: 34 }, (_, index) => ({
+    id: index,
+    x: (index * 37 + 11) % 100,
+    y: (index * 61 + 7) % 100,
+    delay: -((index * 1.7) % 18),
+    duration: 13 + ((index * 7) % 15),
+    size: index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+  }));
+
+  return (
+    <div className="ambient-field" aria-hidden="true">
+      <div className="ambient-glow ambient-glow-one" />
+      <div className="ambient-glow ambient-glow-two" />
+      <div className="ambient-grid" />
+      <div className="ambient-particles">
+        {particles.map((particle) => (
+          <span
+            key={particle.id}
+            className={`ambient-particle ${particle.id % 5 === 0 ? "particle-bright" : ""}`}
+            style={{
+              "--particle-x": `${particle.x}%`,
+              "--particle-y": `${particle.y}%`,
+              "--particle-delay": `${particle.delay}s`,
+              "--particle-duration": `${particle.duration}s`,
+              "--particle-size": `${particle.size}px`,
+            }}
+          />
+        ))}
+      </div>
+      <div className="ambient-scanline" />
+    </div>
+  );
+}
+
 function SectionLabel({ number, children }) {
   return (
     <div className="section-label">
@@ -647,6 +683,7 @@ export default function App() {
 
   return (
     <div className={`app-shell theme-${theme}`}>
+      <AmbientField />
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
         <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home">
