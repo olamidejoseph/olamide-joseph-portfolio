@@ -699,7 +699,8 @@ export default function App() {
 
   const navigate = useCallback((href) => {
     setMobileMenuOpen(false);
-    if (href === "#contact-form") { setSelectedProject(null); setActiveView("contact"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }\n    if (href === "#work") {
+    if (href === "#contact-form") { setSelectedProject(null); setActiveView("contact"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }
+    if (href === "#work") {
       setSelectedProject(null);
       setActiveView("work");
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
