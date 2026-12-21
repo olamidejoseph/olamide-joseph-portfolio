@@ -45,7 +45,7 @@ function getInitialTheme() {
 
 
 function AmbientField() {
-  const particles = Array.from({ length: 34 }, (_, index) => ({
+  const particles = Array.from({ length: 54 }, (_, index) => ({
     id: index,
     x: (index * 37 + 11) % 100,
     y: (index * 61 + 7) % 100,
@@ -63,7 +63,7 @@ function AmbientField() {
         {particles.map((particle) => (
           <span
             key={particle.id}
-            className={`ambient-particle ${particle.id % 5 === 0 ? "particle-bright" : ""}`}
+            className={`ambient-particle ${particle.id % 4 === 0 ? "particle-bright" : ""}`}
             style={{
               "--particle-x": `${particle.x}%`,
               "--particle-y": `${particle.y}%`,
@@ -871,7 +871,7 @@ export default function App() {
         </>)}
       </main>
 
-      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}><span className="brand-mark"><span /></span><span className="brand-word">THE<span>BLACKBOX</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}>BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
+      <footer className="site-footer page-wrap"><a className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home"><span className="brand-monogram" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" focusable="false"><path d="M10 10h11v19H10z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" /><path d="M18 10h13v14c0 3.3-2.1 5-5.4 5H24" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 6h5M28 34h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg></span><span className="brand-word">OLAMIDE<span>JOSEPH</span></span></a><span>DESIGNED WITH INTENT. BUILT IN PUBLIC.</span><a href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }}>BACK TO TOP ↑</a><span>© 2026 / OJ</span></footer>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} onOpenAI={openAI} onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); setPaletteOpen(false); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
       <AIOverlay mode={aiMode} onClose={() => setAiMode(null)} />
