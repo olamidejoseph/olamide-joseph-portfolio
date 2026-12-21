@@ -806,3 +806,24 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .site-header .brand-mark span { width: 6px; height: 6px; }
   .site-header .brand-word { font-size: 12px; }
 }
+
+/* OJ personal identity: inverted ink and paper in both themes. */
+.site-header .brand-monogram {
+  width: 36px; height: 36px; flex: 0 0 36px;
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--text); color: var(--bg);
+  border: 1px solid var(--text); border-radius: 7px;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.brand-monogram svg { width: 100%; height: 100%; transition: transform .25s ease; }
+.site-header .brand:hover .brand-monogram,
+.site-header .brand:focus-visible .brand-monogram { transform: translateY(-2px); }
+.site-header .brand:hover .brand-monogram svg { transform: scale(1.08); }
+.site-header .brand-word { transition: letter-spacing .25s ease; }
+.site-header .brand:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
+@media (max-width: 700px) {
+  .site-header .brand-monogram { width: 30px; height: 30px; flex-basis: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand-monogram, .brand-monogram svg, .site-header .brand-word { transition: none; }
+}
