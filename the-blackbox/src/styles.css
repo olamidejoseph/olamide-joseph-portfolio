@@ -1171,3 +1171,30 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   z-index: 100;
   align-self: flex-start;
 }
+
+
+/* Scroll-away chrome: keep the controls and identity, remove the bar. */
+.site-header {
+  transition: background-color .32s ease, border-color .32s ease, box-shadow .32s ease;
+}
+.app-shell > header.site-header.is-scrolled {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-shell > header.site-header.is-scrolled .theme-toggle,
+.app-shell > header.site-header.is-scrolled .mobile-menu-button,
+.app-shell > header.site-header.is-scrolled .command-trigger {
+  background: color-mix(in srgb, var(--bg) 12%, transparent);
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.app-shell > header.site-header.is-scrolled .theme-toggle:hover,
+.app-shell > header.site-header.is-scrolled .mobile-menu-button:hover,
+.app-shell > header.site-header.is-scrolled .command-trigger:hover {
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
