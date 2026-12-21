@@ -2,6 +2,7 @@ export const projects = [
   {
     number: "01",
     title: "SOLARIS 3D",
+    category: "3D",
     type: "INTERACTIVE 3D EXPERIENCE",
     description: "A cinematic Solar System explorer built around spatial interaction, orbital motion and accessible planetary information.",
     overview: "SOLARIS 3D turns the Solar System into an explorable digital environment. Visitors can inspect celestial bodies, explore planetary facts and adjust the motion of the scene.",
@@ -17,6 +18,7 @@ export const projects = [
   {
     number: "02",
     title: "Edit Scout AI",
+    category: "AI",
     type: "AI-POWERED WEB APP",
     description: "An AI-assisted platform exploring how video editors can discover relevant work opportunities more efficiently.",
     overview: "Edit Scout AI explores a more focused way for video editors to discover opportunities. The product direction centres on reducing the friction between finding work and finding work that fits.",
@@ -32,6 +34,7 @@ export const projects = [
   {
     number: "03",
     title: "OTOBONG",
+    category: "BRAND",
     type: "BRAND + DIGITAL EXPERIENCE",
     description: "A fashion-focused digital identity shaped around expressive presentation, visual consistency and a distinctive online experience.",
     overview: "OTOBONG is a fashion-focused web experience with a bold visual direction. The project explores how a strong identity, considered typography and deliberate interaction can work together to create a memorable brand presence.",
@@ -47,6 +50,7 @@ export const projects = [
   {
     number: "04",
     title: "Mark Box",
+    category: "WEB",
     type: "PRODUCT EXPERIENCE",
     description: "A fresh-food sourcing concept designed around clarity, trust and a more direct path from need to supply.",
     overview: "Mark Box explores a digital sourcing experience for fresh food. Its interface direction focuses on making the service easy to understand and the journey from need to supply feel straightforward.",
@@ -62,6 +66,7 @@ export const projects = [
   {
     number: "05",
     title: "Birthday Wishlist",
+    category: "WEB",
     type: "PERSONAL WEB EXPERIENCE",
     description: "A personalised birthday experience bringing together a curated wishlist, gift ideas, contributions and a message wall.",
     overview: "Birthday Wishlist is a personal web experience designed to make celebrating someone feel more thoughtful. It brings gift ideas, experience contributions and messages into one place.",
@@ -77,6 +82,7 @@ export const projects = [
   {
     number: "06",
     title: "WhatsApp Status Web",
+    category: "WEB",
     type: "WEB APPLICATION",
     description: "A browser-based project exploring a streamlined interface for working with WhatsApp status content.",
     overview: "WhatsApp Status Web is a practical web project focused on a simple, accessible browser experience around status content.",
@@ -92,6 +98,7 @@ export const projects = [
   {
     number: "07",
     title: "Signal / Noise",
+    category: "EXPERIMENT",
     type: "AI-ASSISTED RESEARCH CONCEPT",
     description: "A focused workspace concept for turning scattered source material into structured, useful understanding.",
     overview: "Signal / Noise is an exploration of how an AI-assisted workspace could help people move from scattered information to clearer, structured understanding.",
