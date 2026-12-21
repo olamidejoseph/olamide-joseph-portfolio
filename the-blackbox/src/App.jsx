@@ -667,7 +667,14 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalOutput, setTerminalOutput] = useState("SYSTEM READY. TYPE “HELP” TO EXPLORE.");
+  const [headerScrolled, setHeaderScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 28);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
   useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":activeView==="contact"?"Contact — Olamide Joseph":"THE BLACKBOX — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
@@ -764,7 +771,7 @@ export default function App() {
       <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <AmbientField />
       <div className="noise-layer" aria-hidden="true" />
-      <header className="site-header">
+      <header className={`site-header${headerScrolled ? " is-scrolled" : ""}`}>
         <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home">
           <span className="brand-monogram" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" focusable="false">
