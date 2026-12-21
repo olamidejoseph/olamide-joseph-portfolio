@@ -629,9 +629,9 @@ export default function App() {
     <div className={`app-shell theme-${theme}`}>
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
-        <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="The Blackbox home">
+        <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home">
           <span className="brand-mark"><span /></span>
-          <span className="brand-word">THE<span>BLACKBOX</span></span>
+          <span className="brand-word">OLAMIDE<span>JOSEPH</span></span>
           <span className="brand-version">/ 001</span>
         </a>
         <nav className={`desktop-nav ${mobileMenuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
