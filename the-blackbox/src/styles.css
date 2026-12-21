@@ -880,3 +880,156 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
   .menu-close, .menu-links a, .menu-arrow { transition: none; }
 }
+
+
+/* BLACKBOX AMBIENT EXPERIENCE — a quiet, site-wide motion language. */
+.ambient-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: strict;
+  opacity: .78;
+}
+.app-shell > header,
+.app-shell > main,
+.app-shell > footer {
+  position: relative;
+  z-index: 2;
+}
+.ambient-glow {
+  position: absolute;
+  width: min(52vw, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .055;
+  background: var(--text);
+  transform: translate3d(0,0,0);
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+.ambient-glow-one { top: -25%; left: -18%; }
+.ambient-glow-two {
+  right: -22%;
+  bottom: -38%;
+  width: min(60vw, 820px);
+  opacity: .04;
+  animation-duration: 36s;
+  animation-delay: -11s;
+}
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image:
+    linear-gradient(to right, var(--text) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--text) 1px, transparent 1px);
+  background-size: 92px 92px;
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, transparent 76%);
+}
+.ambient-particles { position: absolute; inset: 0; }
+.ambient-particle {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: var(--text);
+  opacity: .24;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent);
+  animation:
+    ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
+    ambient-tone 7s steps(1, end) var(--particle-delay) infinite;
+}
+.ambient-particle.particle-bright {
+  opacity: .48;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--text) 38%, transparent);
+}
+.ambient-scanline {
+  position: absolute;
+  inset: -100% 0 auto;
+  height: 45%;
+  opacity: .12;
+  background: linear-gradient(180deg, transparent, var(--text), transparent);
+  transform: translateY(-100%);
+  animation: ambient-scan 24s linear infinite;
+}
+@keyframes ambient-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.78); }
+  25% { transform: translate3d(12px, -18px, 0) scale(1.12); }
+  50% { transform: translate3d(-8px, -32px, 0) scale(.9); }
+  75% { transform: translate3d(-17px, -12px, 0) scale(1.18); }
+}
+@keyframes ambient-tone {
+  0%, 46%, 100% { filter: brightness(1); }
+  50%, 94% { filter: brightness(.38); }
+}
+@keyframes ambient-drift {
+  from { transform: translate3d(0, 0, 0) scale(.9); }
+  to { transform: translate3d(12vw, 9vh, 0) scale(1.12); }
+}
+@keyframes ambient-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(340vh); }
+}
+
+/* A restrained response on interactive surfaces: depth, light and focus. */
+.project-card,
+.archive-card,
+.capability-card,
+.operator-card,
+.terminal-window,
+.resume-sheet,
+.hero-art {
+  position: relative;
+}
+.project-card::after,
+.archive-card-visual::after,
+.capability-card::after,
+.operator-card::after,
+.terminal-window::after,
+.resume-sheet::after,
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), color-mix(in srgb, var(--text) 8%, transparent), transparent 72%);
+  transition: opacity .35s ease;
+}
+.project-card:hover::after,
+.archive-card:hover .archive-card-visual::after,
+.capability-card:hover::after,
+.operator-card:hover::after,
+.terminal-window:hover::after,
+.resume-sheet:hover::after,
+.hero-art:hover::after { opacity: 1; }
+.capability-card { transition: border-color .3s ease, background .3s ease, transform .3s ease; }
+.capability-card:hover { border-color: var(--line-strong); background: color-mix(in srgb, var(--panel) 84%, var(--text) 3%); }
+.project-visual, .art-grid, .operator-initials { isolation: isolate; }
+.status-dot, .art-live i, .ai-connection-dot {
+  animation: ambient-status-pulse 3.8s ease-in-out infinite;
+}
+@keyframes ambient-status-pulse {
+  0%, 100% { opacity: .65; box-shadow: 0 0 0 0 color-mix(in srgb, var(--text) 0%, transparent); }
+  50% { opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--text) 10%, transparent); }
+}
+@media (max-width: 700px) {
+  .ambient-field { opacity: .56; }
+  .ambient-grid { background-size: 72px 72px; opacity: .08; }
+  .ambient-glow { filter: blur(65px); }
+  .ambient-scanline { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow, .ambient-particle, .ambient-scanline,
+  .status-dot, .art-live i, .ai-connection-dot { animation: none !important; }
+  .ambient-field { opacity: .28; }
+  .project-card::after, .archive-card-visual::after, .capability-card::after,
+  .operator-card::after, .terminal-window::after, .resume-sheet::after, .hero-art::after {
+    transition: none;
+  }
+}
