@@ -38,6 +38,17 @@ jobs:
         working-directory: the-blackbox
         run: npm ci
 
+      - name: Set up Python for CV generation
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate downloadable CV PDF
+        working-directory: the-blackbox
+        run: |
+          python -m pip install --disable-pip-version-check reportlab
+          python scripts/generate_cv.py
+
       - name: Build frontend
         working-directory: the-blackbox
         run: npm run build
