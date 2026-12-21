@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const MarkdownRenderer = lazy(async () => {
   const [markdownModule, gfmModule] = await Promise.all([
@@ -87,6 +87,80 @@ function AmbientField() {
       <div className="ambient-scanline" />
     </div>
   );
+}
+
+function InteractionLayer() {
+  const cursorRef = useRef(null);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer) return undefined;
+
+    const cursor = cursorRef.current;
+    const move = (event) => {
+      if (cursor) {
+        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+        const target = event.target instanceof Element ? event.target : null;
+        const interactive = target?.closest("a, button, input, textarea, select, [role='button']");
+        cursor.classList.toggle("is-hovering", Boolean(interactive));
+        cursor.dataset.label = interactive ? "OPEN" : "MOVE";
+      }
+      const target = event.target instanceof Element ? event.target : null;
+      const magnetic = target?.closest(".button-primary, .button-text, .theme-toggle, .command-trigger, .mobile-menu-button");
+      if (magnetic) {
+        const rect = magnetic.getBoundingClientRect();
+        const dx = (event.clientX - rect.left - rect.width / 2) * 0.12;
+        const dy = (event.clientY - rect.top - rect.height / 2) * 0.16;
+        magnetic.style.setProperty("--mag-x", `${dx}px`);
+        magnetic.style.setProperty("--mag-y", `${dy}px`);
+        magnetic.classList.add("is-magnetic");
+      }
+      document.querySelectorAll(".is-magnetic").forEach((element) => {
+        if (element !== magnetic) {
+          element.style.setProperty("--mag-x", "0px");
+          element.style.setProperty("--mag-y", "0px");
+          element.classList.remove("is-magnetic");
+        }
+      });
+    };
+    const resetMagnet = (event) => {
+      const target = event.target instanceof Element ? event.target.closest(".is-magnetic") : null;
+      if (target) {
+        target.style.setProperty("--mag-x", "0px");
+        target.style.setProperty("--mag-y", "0px");
+        target.classList.remove("is-magnetic");
+      }
+    };
+    const click = () => {
+      cursor?.classList.remove("is-clicking");
+      requestAnimationFrame(() => cursor?.classList.add("is-clicking"));
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+
+    document.querySelectorAll("main section, .archive-card, .capability-card, .engineering-panel, .case-study-block").forEach((element) => {
+      element.classList.add("motion-reveal");
+      observer.observe(element);
+    });
+
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerout", resetMagnet);
+    document.addEventListener("pointerdown", click);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerout", resetMagnet);
+      document.removeEventListener("pointerdown", click);
+    };
+  }, []);
+
+  return <div ref={cursorRef} className="blackbox-cursor" aria-hidden="true"><span /></div>;
 }
 
 function SectionLabel({ number, children }) {
@@ -793,6 +867,7 @@ export default function App() {
     <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <AmbientField />
+      <InteractionLayer />
       <div className="noise-layer" aria-hidden="true" />
       <header className={`site-header${headerScrolled ? " is-scrolled" : ""}`}>
         <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("#top"); }} aria-label="Olamide Joseph home">
