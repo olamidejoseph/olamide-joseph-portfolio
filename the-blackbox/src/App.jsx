@@ -682,7 +682,7 @@ export default function App() {
   }
 
   return (
-    <div className={`app-shell theme-${theme}`}>
+    <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <AmbientField />
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
