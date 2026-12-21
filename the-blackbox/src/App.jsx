@@ -131,9 +131,12 @@ function InteractionLayer() {
         target.classList.remove("is-magnetic");
       }
     };
+    let clickTimer;
     const click = () => {
       cursor?.classList.remove("is-clicking");
       requestAnimationFrame(() => cursor?.classList.add("is-clicking"));
+      window.clearTimeout(clickTimer);
+      clickTimer = window.setTimeout(() => cursor?.classList.remove("is-clicking"), 190);
     };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -154,6 +157,7 @@ function InteractionLayer() {
     document.addEventListener("pointerdown", click);
     return () => {
       observer.disconnect();
+      window.clearTimeout(clickTimer);
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerout", resetMagnet);
       document.removeEventListener("pointerdown", click);
