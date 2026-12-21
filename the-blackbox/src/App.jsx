@@ -519,7 +519,12 @@ function AIOverlay({ mode, onClose }) {
 }
 
 
+function ContactForm(){const [form,setForm]=useState({name:"",email:"",subject:"",message:"",website:""});const [status,setStatus]=useState("idle");const [feedback,setFeedback]=useState("");async function submitContact(event){event.preventDefault();if(status==="sending")return;setStatus("sending");setFeedback("");try{const response=await fetch(`${API_BASE_URL}/api/contact`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.detail||"Message could not be sent. Please use the email link instead.");setStatus("success");setFeedback("MESSAGE SENT. A confirmation has been sent to your email.");setForm({name:"",email:"",subject:"",message:"",website:""});}catch(error){setStatus("error");setFeedback(error.message);}}return <form className="contact-form" onSubmit={submitContact} aria-label="Send a message"><div className="contact-form-heading"><span>DIRECT MESSAGE / 001</span><span>PRIVATE ENQUIRY</span></div><div className="contact-form-row"><label>YOUR NAME<input name="name" autoComplete="name" required maxLength={80} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>EMAIL ADDRESS<input name="email" type="email" autoComplete="email" required maxLength={254} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label></div><label>SUBJECT<input name="subject" maxLength={120} value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} placeholder="What would you like to discuss?"/></label><label>MESSAGE<textarea name="message" required minLength={10} maxLength={4000} rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell me a little about it..."/></label><label className="contact-honeypot" aria-hidden="true">Leave empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></label><div className="contact-form-bottom"><button className="button-primary" type="submit" disabled={status==="sending"}>{status==="sending"?"SENDING...":"SEND MESSAGE"} <Send size={15}/></button><span>YOUR DETAILS ARE USED ONLY TO RESPOND TO THIS MESSAGE.</span></div>{feedback&&<p className={`contact-feedback ${status}`} role="status" aria-live="polite">{feedback}</p>}</form>;}
+
 function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
+  const [activeFilter, setActiveFilter] = useState("ALL");
+  const filters = ["ALL", "WEB", "AI", "3D", "BRAND", "EXPERIMENT"];
+  const visibleProjects = activeFilter === "ALL" ? projects : projects.filter((project) => project.category === activeFilter);
   return (
     <section className="work-archive page-wrap" aria-labelledby="work-archive-title">
       <div className="archive-topline">
@@ -534,9 +539,10 @@ function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
           <div className="archive-count"><strong>{String(projects.length).padStart(2,"0")}</strong><span>PROJECTS<br />IN THE INDEX</span></div>
         </div>
       </div>
-      <div className="archive-divider"><span>PROJECT INDEX</span><span>SELECT A PROJECT TO EXPLORE ↘</span></div>
-      <div className="archive-grid">
-        {projects.map((project) => (
+      <div className="archive-divider"><span>PROJECT INDEX / {String(visibleProjects.length).padStart(2, "0")} SHOWN</span><span>SELECT A PROJECT TO EXPLORE ↘</span></div>
+      <div className="archive-filters" role="group" aria-label="Filter projects by category">{filters.map((filter) => <button type="button" key={filter} className={activeFilter===filter?"archive-filter active":"archive-filter"} aria-pressed={activeFilter===filter} onClick={()=>setActiveFilter(filter)}>{filter}<span>{filter==="ALL"?projects.length:projects.filter(p=>p.category===filter).length}</span></button>)}</div>
+      <div className="archive-grid" aria-live="polite">
+        {visibleProjects.map((project) => (
           <motion.button type="button" className={`archive-card archive-card--${project.visual}`} key={project.number} onClick={() => onSelect(project)} whileHover={reduceMotion ? undefined : { y: -7 }} whileTap={{ scale: .99 }} transition={{ duration: .22 }}>
             <div className="archive-card-visual"><ProjectVisual kind={project.visual} /><span className="archive-card-open"><ArrowUpRight size={19} /></span></div>
             <div className="archive-card-meta"><span>{project.number} / {project.type}</span><span className="project-status"><i /> {project.status}</span></div>
@@ -546,12 +552,16 @@ function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
           </motion.button>
         ))}
       </div>
+      {visibleProjects.length===0&&<p className="archive-empty">NO PROJECTS IN THIS CATEGORY YET.</p>}
       <div className="archive-endnote"><span>THE INDEX IS NEVER REALLY CLOSED.</span><span>MORE WORK / IN PROGRESS ↗</span></div>
     </section>
   );
 }
 
+const projectCaseStudies = {"SOLARIS 3D":["The Solar System is often presented as static facts. The challenge was to make it spatial and explorable without letting the interface overwhelm the information.","Build around a navigable 3D scene, then connect planet selection to concise information and simulation controls.",["Use Three.js and WebGL for the spatial scene.","Tie planetary information to the selected body.","Expose camera and simulation controls.","Treat the interface as an exploration tool, not decoration."],"This project brought together scene composition, camera interaction, animation timing and interface state. It reinforced the need to keep 3D interaction understandable on smaller screens.","The next pass is performance profiling across devices, keyboard-accessible scene controls and clearer loading states."],"Edit Scout AI":["Video editors can spend significant time searching for opportunities that may not fit their skills or interests. The product explores more focused discovery.","Shape a web interface around opportunity discovery and an information hierarchy that helps users scan, understand and compare opportunities. AI-assisted discovery is part of the product direction.",["Prioritise readable opportunity information.","Keep discovery focused rather than adding dashboard complexity.","Use a responsive React interface."],"The work explores the relationship between product clarity and AI-assisted workflows. The interface should make the system understandable before asking users to trust its automation.","Document matching logic, data sources and evaluation so the AI-assisted part is transparent."],"OTOBONG":["A fashion brand needs a digital presence that feels recognisable and intentional rather than like a generic catalogue.","Develop a brand-led web experience using a restrained visual system, expressive typography and deliberate motion.",["Let brand identity guide the interface.","Use typography and spacing to create editorial rhythm.","Keep the experience responsive."],"This project translates a visual identity into a working interface and highlights how typography, composition and interaction contribute to brand perception.","Document the design system and test the shopping or enquiry journey end to end."],"Mark Box":["Fresh-food sourcing can feel fragmented when service information and the path from need to supply are unclear.","Explore a straightforward sourcing interface that makes the service easier to understand and keeps product presentation clear.",["Prioritise service clarity over clutter.","Use a direct information hierarchy.","Keep the concept adaptable to mobile."],"The exploration demonstrates how a clear interface can make a practical service easier to approach, even before the full operational workflow is implemented.","Validate the sourcing flow with users and define the operational steps behind requests and fulfilment."],"Birthday Wishlist":["Collecting gift ideas, contributions and personal messages across separate conversations can make a celebration harder to coordinate.","Bring wishlist items, contribution ideas and a message wall into one personalised experience.",["Keep the experience personal, not like a generic store.","Separate gift ideas, contributions and messages.","Design for mobile."],"The project explores how interaction details can make a personal web experience feel thoughtful. It remains in progress.","Complete and test contribution and message flows, then review privacy and sharing controls."],"WhatsApp Status Web":["The project explores a more direct browser-based workflow around WhatsApp status content.","Focus on a simple web interface and clear interaction patterns.",["Keep the primary workflow visible.","Use straightforward browser interactions.","Prioritise responsive layout."],"This is a practical exercise in translating a narrow use case into a focused web interface.","Document supported workflows and browser limitations, then test on mobile and desktop."],"Signal / Noise":["Research material can become difficult to use when useful information is scattered across sources and formats.","Explore a focused workspace that turns source material into structured outputs, with AI-assisted synthesis as a product direction.",["Keep source material traceable.","Separate inputs from generated summaries.","Centre the workflow on clarity and structure."],"Useful AI research tools need more than a chat box: source traceability, uncertainty and structured outputs matter.","Prototype a narrow research workflow and evaluate source-grounded summaries."]};
+
 function ProjectDetail({ project, onBack, reduceMotion }) {
+  const study = projectCaseStudies[project.title] || [];
   return (
     <section className="project-detail page-wrap">
       <div className="archive-topline">
@@ -577,6 +587,9 @@ function ProjectDetail({ project, onBack, reduceMotion }) {
         </aside>
       </div>
       <div className="detail-focus"><p className="eyebrow">02 / AREAS OF FOCUS</p><div>{(project.focus || []).map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={15} /></div>)}</div></div>
+      <div className="case-study-grid"><article className="case-study-block"><p className="eyebrow">03 / THE CHALLENGE</p><h2>WHAT NEEDED<br/><span>TO BE SOLVED.</span></h2><p>{study[0]}</p></article><article className="case-study-block"><p className="eyebrow">04 / APPROACH</p><h2>HOW I<br/><span>APPROACHED IT.</span></h2><p>{study[1]}</p></article></div>
+      <div className="case-study-decisions"><p className="eyebrow">05 / DESIGN & ENGINEERING DECISIONS</p><div>{(study[2]||[]).map((item,index)=><div key={item}><span>0{index+1}</span><p>{item}</p></div>)}</div></div>
+      <div className="case-study-grid case-study-grid--closing"><article className="case-study-block"><p className="eyebrow">06 / WHAT I LEARNED</p><p>{study[3]}</p></article><article className="case-study-block"><p className="eyebrow">07 / NEXT ITERATION</p><p>{study[4]}</p></article></div>
       <div className="detail-next"><span>END OF PROJECT FILE / {project.number}</span><button onClick={onBack}>RETURN TO THE INDEX <ArrowRight size={15} /></button></div>
     </section>
   );
@@ -592,6 +605,7 @@ export default function App() {
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalOutput, setTerminalOutput] = useState("SYSTEM READY. TYPE “HELP” TO EXPLORE.");
   const reduceMotion = useReducedMotion();
+  useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":"THE BLACKBOX — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
     const previous = document.body.style.overflow;
@@ -683,6 +697,7 @@ export default function App() {
 
   return (
     <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
+      <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <AmbientField />
       <div className="noise-layer" aria-hidden="true" />
       <header className="site-header">
@@ -811,6 +826,8 @@ export default function App() {
           </div>
         </section>
 
+        <section id="engineering" className="engineering-section"><div className="page-wrap"><div className="section-heading-row engineering-heading"><div><SectionLabel number="04">UNDER THE INTERFACE</SectionLabel><h2>BUILT WITH<br/><span>INTENTION.</span></h2></div><p className="section-intro">A practical view of the tools, architecture and implementation behind this portfolio — with working features separated from planned modules.</p></div><div className="engineering-grid"><article className="engineering-panel"><p className="eyebrow">FRONTEND / IMPLEMENTED</p><h3>The experience layer</h3><p>React and Vite power the interface, with responsive styling, Motion for interaction, and a component-led structure for the portfolio, archive and project case studies.</p><div className="engineering-tags"><span>REACT 18</span><span>VITE 6</span><span>JAVASCRIPT</span><span>TAILWIND CSS</span><span>MOTION</span></div></article><article className="engineering-panel"><p className="eyebrow">BACKEND / IMPLEMENTED LOCALLY</p><h3>The service layer</h3><p>FastAPI exposes the portfolio API and AI endpoints. Gemini handles generated responses, Tavily supports optional web research, and SQLite stores conversation and research memory.</p><div className="engineering-tags"><span>PYTHON</span><span>FASTAPI</span><span>GEMINI</span><span>TAVILY</span><span>SQLITE</span></div></article><article className="engineering-panel engineering-panel--wide"><div><p className="eyebrow">CURRENT DELIVERY STATUS</p><h3>Transparent by design.</h3><p>The frontend is built for static hosting on GitHub Pages. The FastAPI service still needs a separately hosted runtime and private environment variables before public AI chat, web research, persistent memory and contact email delivery can operate online.</p></div><div className="engineering-status-list"><span><i className="status-live"/> FRONTEND / BUILDABLE</span><span><i className="status-local"/> API / LOCAL IMPLEMENTATION</span><span><i className="status-pending"/> PUBLIC BACKEND / PENDING</span><span><i/> AI LAB + BUILDER / PLANNED</span></div></article></div></div></section>
+
         <section id="about" className="about-section page-wrap">
           <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">I study Petroleum Engineering while building a parallel practice in frontend development. I enjoy shaping interfaces, testing ideas and understanding how systems work beneath the surface. My interests move between engineering, software, research and visual storytelling — connected by a habit of learning by building.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
           <div className="about-right">
@@ -829,7 +846,7 @@ export default function App() {
         <section id="cv" className="cv-section page-wrap">
           <div className="section-heading-row cv-heading">
             <div><SectionLabel number="05">THE CREDENTIALS</SectionLabel><h2>THE WORK.<br /><span>ON PAPER.</span></h2></div>
-            <div className="cv-heading-side"><p className="section-intro">A concise record of my frontend skills, selected projects, education, and leadership. Open it, review it, or print it as a PDF.</p><button className="button-primary cv-print-button" onClick={() => window.print()}>PRINT / SAVE AS PDF <ArrowUpRight size={16} /></button></div>
+            <div className="cv-heading-side"><p className="section-intro">A concise record of my frontend skills, selected projects, education, and leadership. Download the PDF or review the full profile below.</p><div className="cv-actions"><a className="button-primary" href={`${import.meta.env.BASE_URL}cv.pdf`} download="Olamide-Joseph-CV.pdf">DOWNLOAD CV PDF <ArrowDownRight size={16}/></a><button className="button-text cv-print-button" onClick={() => window.print()}>PRINT / SAVE AS PDF <ArrowUpRight size={16}/></button></div></div>
           </div>
           <article className="resume-sheet">
             <div className="resume-topline"><span>THE BLACKBOX / OPERATOR FILE</span><span>CV — 001 / 2026</span></div>
@@ -866,6 +883,7 @@ export default function App() {
         <section id="contact" className="contact-section page-wrap">
           <SectionLabel number="07">END OF TRANSMISSION?</SectionLabel>
           <div className="contact-main"><h2>LET'S MAKE<br /><span>SOMETHING</span><br />MATTER.</h2><div className="contact-side"><p>Have a role, a collaboration, or a problem worth solving? Start a conversation.</p><a className="button-primary" href="https://www.linkedin.com/in/olamide-joseph-smspe-smacs-b74991346/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/olamidejoseph/" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB / OLAMIDEJOSEPH</a><a className="contact-email-box" href="mailto:josephola577@gmail.com"><span className="contact-email-label">EMAIL / DIRECT ENQUIRIES</span><strong>josephola577@gmail.com</strong><span className="contact-email-action">START AN EMAIL ↗</span></a></div></div>
+          <ContactForm />
           <div className="contact-stamp"><span>OPEN TO OPPORTUNITIES</span><Zap size={15} /><span>LET THE WORK SPEAK</span></div>
         </section>
         </>)}
