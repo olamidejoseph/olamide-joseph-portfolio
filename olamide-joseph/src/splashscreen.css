@@ -250,3 +250,40 @@
     animation-delay: 0ms !important;
   }
 }
+
+
+/* Splash typography: give every line its own breathing room across screens. */
+.unseen-typography {
+  font-size: clamp(104px, 14.8vw, 230px);
+  line-height: .96;
+  letter-spacing: -.075em;
+  gap: .035em;
+}
+.unseen-line--two { font-size: .82em; letter-spacing: -.085em; }
+.unseen-line--three { font-size: .88em; }
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .unseen-typography {
+    font-size: clamp(104px, 14.2vw, 168px);
+    line-height: .98;
+    gap: .045em;
+  }
+  .unseen-line--two { font-size: .79em; }
+  .unseen-line--three { font-size: .86em; }
+}
+
+@media (max-width: 700px) {
+  .unseen-typography {
+    width: 100%;
+    font-size: clamp(48px, 13.2vw, 94px);
+    line-height: 1;
+    letter-spacing: -.075em;
+    gap: .055em;
+  }
+  .unseen-line--two { font-size: .78em; letter-spacing: -.085em; }
+  .unseen-line--three { font-size: .84em; }
+}
+
+@media (max-width: 380px) {
+  .unseen-typography { font-size: 12.8vw; }
+}
