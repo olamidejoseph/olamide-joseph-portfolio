@@ -1031,6 +1031,11 @@ export default function App() {
           <div className="hero-topline"><span><span className="status-dot" /> INDEPENDENT DIGITAL SYSTEMS</span><span>PORTFOLIO / 2026</span></div>
           <div className="hero-grid">
             <div className="hero-copy">
+              <motion.div className="hero-presence" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+                <span className="presence-indicator" aria-hidden="true"><i /></span>
+                <span className="presence-copy"><strong>ONLINE</strong><span>OPEN TO CONNECT</span></span>
+                <span className="presence-signal" aria-hidden="true"><i /><i /><i /></span>
+              </motion.div>
               <motion.p className="eyebrow hero-eyebrow" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>PETROLEUM ENGINEERING × FRONTEND DEVELOPMENT</motion.p>
               <motion.h1 initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08 }}>
                 THINK<br /><span className="outline-type">BEYOND</span><br />THE <span className="italic-type">BOX.</span>
