@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: the-blackbox-api
+    name: olamide-joseph-api
     runtime: python
     plan: free
-    rootDir: the-blackbox
+    rootDir: olamide-joseph
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health

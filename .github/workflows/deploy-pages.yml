@@ -1,10 +1,10 @@
-name: Deploy THE BLACKBOX to GitHub Pages
+name: Deploy Olamide Joseph to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - "the-blackbox/**"
+      - "olamide-joseph/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -32,10 +32,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: the-blackbox/package-lock.json
+          cache-dependency-path: olamide-joseph/package-lock.json
 
       - name: Install dependencies
-        working-directory: the-blackbox
+        working-directory: olamide-joseph
         run: npm ci
 
       - name: Set up Python for CV generation
@@ -44,13 +44,13 @@ jobs:
           python-version: "3.12"
 
       - name: Generate downloadable CV PDF
-        working-directory: the-blackbox
+        working-directory: olamide-joseph
         run: |
           python -m pip install --disable-pip-version-check reportlab
           python scripts/generate_cv.py
 
       - name: Build frontend
-        working-directory: the-blackbox
+        working-directory: olamide-joseph
         run: npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
@@ -58,7 +58,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: the-blackbox/dist
+          path: olamide-joseph/dist
 
   deploy:
     environment:

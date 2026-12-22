@@ -21,11 +21,11 @@ export default function SplashScreen({ children }) {
         <div
           className={`unseen-screen ${leaving ? "unseen-screen--leaving" : ""}`}
           role="status"
-          aria-label="Entering The Blackbox"
+          aria-label="Entering Olamide Joseph"
         >
           <div className="unseen-grain" aria-hidden="true" />
           <header className="unseen-topline">
-            <span className="unseen-brand"><i /> THE BLACKBOX</span>
+            <span className="unseen-brand"><i /> OLAMIDE JOSEPH</span>
             <span className="unseen-edition">AN EXPLORATION OF WHAT LIES BENEATH</span>
             <span className="unseen-serial">EST. 001</span>
           </header>

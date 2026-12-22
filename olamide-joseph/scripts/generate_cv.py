@@ -53,7 +53,7 @@ story.append(Paragraph("<b>University of Uyo, Akwa Ibom State, Nigeria</b> — B
 story.append(Paragraph("<b>Certification:</b> PY50 Frontend Web Development.", styles["CVBody"]))
 story.append(Paragraph("<b>Achievement:</b> First-place winner, ACS150 LinkedIn Challenge.", styles["CVBody"]))
 story.append(Paragraph("<b>Leadership:</b> ALP Team Lead, Society of Petroleum Engineers, University of Uyo Student Chapter.", styles["CVBody"]))
-story.extend([Spacer(1, 2 * mm), Paragraph("Portfolio: olamidejoseph.github.io/the-blackbox-phase-1/  ·  References available on request", styles["CVFoot"])])
+story.extend([Spacer(1, 2 * mm), Paragraph("Portfolio: olamidejoseph.github.io/olamide-joseph/  ·  References available on request", styles["CVFoot"])])
 
 document = SimpleDocTemplate(str(OUTPUT), pagesize=A4, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=11 * mm, bottomMargin=10 * mm, title="Olamide Joseph Oluwadamilare — CV", author="Olamide Joseph Oluwadamilare")
 document.build(story)

@@ -415,7 +415,7 @@ function CommandPalette({ open, onClose, onNavigate, onOpenAI, onOpenProject }) 
               ))}
               {filtered.length === 0 && <p className="palette-empty">No matching commands. Try “work”, “AI”, or “contact”.</p>}
             </div>
-            <div className="palette-footer"><span>THE BLACKBOX</span><span>BUILT TO BE EXPLORED</span></div>
+            <div className="palette-footer"><span>OLAMIDE JOSEPH</span><span>BUILT TO BE EXPLORED</span></div>
           </motion.div>
         </motion.div>
       )}
@@ -594,7 +594,7 @@ function AIOverlay({ mode, onClose }) {
 
             <div className="drawer-heading">
               <div className="drawer-symbol"><Sparkles size={23} /></div>
-              <p className="eyebrow">BLACKBOX INTELLIGENCE</p>
+              <p className="eyebrow">OLAMIDE JOSEPH INTELLIGENCE</p>
               <h2>{title}</h2>
               <p>{subtitle}</p>
             </div>
@@ -663,7 +663,7 @@ function AIOverlay({ mode, onClose }) {
                           ))}
                         </div>
                       )}
-                      {message.memorySaved && <p className="chat-memory-note">RESEARCH SAVED TO BLACKBOX MEMORY</p>}
+                      {message.memorySaved && <p className="chat-memory-note">RESEARCH SAVED TO PORTFOLIO MEMORY</p>}
                     </div>
                   )}
                 </div>
@@ -671,7 +671,7 @@ function AIOverlay({ mode, onClose }) {
 
               {isLoading && (
                 <div className="chat-message system">
-                  <span>BLACKBOX</span>
+                  <span>OJ</span>
                   <p>{researchEnabled ? "Searching sources and analysing your question..." : "Thinking through your question..."}</p>
                 </div>
               )}
@@ -732,7 +732,7 @@ function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
     <section className="work-archive page-wrap" aria-labelledby="work-archive-title">
       <div className="archive-topline">
         <button className="archive-back" onClick={onHome}><ArrowLeft size={15} /> BACK TO HOME</button>
-        <span>THE BLACKBOX / WORK INDEX</span><span>2026 — SELECTED BUILDS</span>
+        <span>OLAMIDE JOSEPH / WORK INDEX</span><span>2026 — SELECTED BUILDS</span>
       </div>
       <div className="archive-intro">
         <p className="eyebrow"><span className="status-dot" /> SELECTED WORK / 001—007</p>
@@ -794,7 +794,7 @@ function ContactPage({ onBack }) {
     <section className="contact-page page-wrap">
       <div className="archive-topline">
         <button className="archive-back" onClick={onBack}><ArrowLeft size={15} /> BACK TO CONTACT</button>
-        <span>DIRECT CHANNEL / 001</span><span>THE BLACKBOX</span>
+        <span>DIRECT CHANNEL / 001</span><span>OLAMIDE JOSEPH</span>
       </div>
       <div className="contact-page-heading">
         <SectionLabel number="08">OPEN A CONVERSATION</SectionLabel>
@@ -829,7 +829,7 @@ function ProjectDetail({ project, onBack, reduceMotion }) {
       <motion.div className="detail-heading" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
         <p className="eyebrow">{project.type} / {project.status}</p><h1>{project.title}</h1><p className="detail-lede">{project.description}</p>
       </motion.div>
-      <div className="detail-visual"><ProjectVisual kind={project.visual} /><span className="detail-visual-index">THE BLACKBOX / PROJECT {project.number}</span></div>
+      <div className="detail-visual"><ProjectVisual kind={project.visual} /><span className="detail-visual-index">OLAMIDE JOSEPH / PROJECT {project.number}</span></div>
       <div className="detail-content-grid">
         <div className="detail-main-copy">
           <p className="eyebrow">01 / OVERVIEW</p><h2>THE IDEA<br /><span>IN CONTEXT.</span></h2>
@@ -870,7 +870,7 @@ export default function App() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
-  useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":activeView==="contact"?"Contact — Olamide Joseph":"THE BLACKBOX — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
+  useEffect(() => { const title=selectedProject?`${selectedProject.title} — Olamide Joseph`:activeView==="work"?"Selected Work — Olamide Joseph":activeView==="contact"?"Contact — Olamide Joseph":"OLAMIDE JOSEPH — Olamide Joseph";const description=selectedProject?.description||"Olamide Joseph — frontend developer and petroleum engineering student building digital products, interfaces and AI-assisted systems.";document.title=title;document.querySelector('meta[name="description"]')?.setAttribute("content",description);document.querySelector('meta[property="og:title"]')?.setAttribute("content",title);document.querySelector('meta[property="og:description"]')?.setAttribute("content",description);},[activeView,selectedProject]);
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
     const previous = document.body.style.overflow;
@@ -944,7 +944,7 @@ export default function App() {
       about: "A petroleum engineering student and frontend developer exploring interfaces, systems, and AI-assisted tools.",
       work: "OPENING THE WORK INDEX. SEVEN PROJECT FILES ARE AVAILABLE TO EXPLORE.",
       projects: "OPENING THE WORK INDEX. SELECT A PROJECT TO READ ITS CASE FILE.",
-      home: "RETURNING TO THE BLACKBOX HOME PAGE.",
+      home: "RETURNING TO OLAMIDE JOSEPH HOME PAGE.",
       system: "FRONTEND: REACT + VITE / STYLING: TAILWIND CSS / MOTION: MOTION FOR REACT / BACKEND: FASTAPI (HOSTING PENDING) / AI: GEMINI / WEB RESEARCH: TAVILY / MEMORY: SQLITE",
       ai: "PORTFOLIO INTELLIGENCE USES FASTAPI + GEMINI. THE BACKEND IS NOT HOSTED YET, SO AI CHAT, TAVILY RESEARCH AND SQLITE MEMORY ARE CURRENTLY OFFLINE.",
       lab: "THE AI LAB MODULE IS QUEUED FOR PHASE 4.",
@@ -1045,7 +1045,7 @@ export default function App() {
               </div>
             </div>
             <motion.div className="hero-art" data-cursor-label="EXPERIENCE" initial={reduceMotion ? false : { opacity: 0, scale: 0.92, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.18 }}>
-              <div className="art-topline"><span>FIG. 001 / BLACKBOX</span><span>INTERACTIVE ENVIRONMENT</span></div>
+              <div className="art-topline"><span>FIG. 001 / OJ</span><span>INTERACTIVE ENVIRONMENT</span></div>
               <div className="art-grid">
                 <div className="art-cross cross-one" /><div className="art-cross cross-two" />
                 <div className="art-orbit orbit-large" /><div className="art-orbit orbit-medium" /><div className="art-orbit orbit-small" />
@@ -1120,7 +1120,7 @@ export default function App() {
             <div className="cv-heading-side"><p className="section-intro">A concise record of my frontend skills, selected projects, education, and leadership. Download the PDF or review the full profile below.</p><div className="cv-actions"><a className="button-primary" href={`${import.meta.env.BASE_URL}cv.pdf`} download="Olamide-Joseph-CV.pdf">DOWNLOAD CV PDF <ArrowDownRight size={16}/></a><button className="button-text cv-print-button" onClick={() => window.print()}>PRINT / SAVE AS PDF <ArrowUpRight size={16}/></button></div></div>
           </div>
           <article className="resume-sheet">
-            <div className="resume-topline"><span>THE BLACKBOX / OPERATOR FILE</span><span>CV — 001 / 2026</span></div>
+            <div className="resume-topline"><span>OLAMIDE JOSEPH / OPERATOR FILE</span><span>CV — 001 / 2026</span></div>
             <header className="resume-header">
               <div><p className="eyebrow">FRONTEND DEVELOPER / REACT.JS / JAVASCRIPT / TAILWIND CSS</p><h3>OLAMIDE JOSEPH<br /><span>OLUWADAMILARE</span></h3></div>
               <div className="resume-contact"><a href="tel:+2348149148942">+234 814 914 8942</a><a href="mailto:josephola577@gmail.com">josephola577@gmail.com</a><span>Nigeria</span></div>
@@ -1138,13 +1138,13 @@ export default function App() {
 
         <section className="terminal-section">
           <div className="page-wrap">
-            <div className="terminal-heading"><SectionLabel number="06">DIRECT ACCESS</SectionLabel><span><Terminal size={15} /> BLACKBOX CLI</span></div>
+            <div className="terminal-heading"><SectionLabel number="06">DIRECT ACCESS</SectionLabel><span><Terminal size={15} /> OJ CLI</span></div>
             <div className="terminal-window">
-              <div className="terminal-bar"><div><i /><i /><i /></div><span>visitor@blackbox:~</span><span>INTERACTIVE TERMINAL / 001</span></div>
+              <div className="terminal-bar"><div><i /><i /><i /></div><span>visitor@olamidejoseph:~</span><span>INTERACTIVE TERMINAL / 001</span></div>
               <div className="terminal-content">
-                <p className="terminal-welcome">WELCOME TO THE BLACKBOX INTERFACE.</p>
+                <p className="terminal-welcome">WELCOME TO OLAMIDE JOSEPH INTERFACE.</p>
                 <p className="terminal-output">{terminalOutput}</p>
-                <form className="terminal-form" onSubmit={runTerminal}><span>visitor@blackbox <b>~</b> $</span><input value={terminalInput} onChange={(event) => setTerminalInput(event.target.value)} placeholder="type a command..." aria-label="Terminal command" autoComplete="off" /><button type="submit" aria-label="Run command"><ArrowRight size={16} /></button></form>
+                <form className="terminal-form" onSubmit={runTerminal}><span>visitor@olamidejoseph <b>~</b> $</span><input value={terminalInput} onChange={(event) => setTerminalInput(event.target.value)} placeholder="type a command..." aria-label="Terminal command" autoComplete="off" /><button type="submit" aria-label="Run command"><ArrowRight size={16} /></button></form>
                 <div className="terminal-hint">TRY: HELP · ABOUT · WORK · SYSTEM · AI · LAB · BUILD · CONTACT</div>
               </div>
             </div>

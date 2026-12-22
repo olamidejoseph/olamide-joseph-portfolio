@@ -1,4 +1,4 @@
-# THE BLACKBOX
+# OLAMIDE JOSEPH
 
 An experimental, monochrome portfolio combining a personal project archive with an AI-assisted intelligence layer.
 
@@ -38,7 +38,7 @@ An experimental, monochrome portfolio combining a personal project archive with 
 
 ## Run locally
 
-Open the `the-blackbox` project folder in VS Code.
+Open the `olamide-joseph` project folder in VS Code.
 
 ### 1. Frontend
 
@@ -105,12 +105,12 @@ The GitHub Pages deployment workflow rebuilds the frontend whenever files in thi
 The repository includes a GitHub Pages workflow for the React frontend and a Render Blueprint for the FastAPI backend.
 
 1. In GitHub, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected.
-2. In Render, create a new Blueprint from this repository and select `the-blackbox/render.yaml`.
+2. In Render, create a new Blueprint from this repository and select `olamide-joseph/render.yaml`.
 3. In the Render service environment, add the real `GEMINI_API_KEY` and `TAVILY_API_KEY` values. These must be entered privately in Render; never commit them.
 4. Copy the Render API service URL, then add a GitHub Actions repository variable named `VITE_API_BASE_URL` with that URL (for example, `https://your-api-service.onrender.com`).
-5. Re-run the **Deploy THE BLACKBOX to GitHub Pages** workflow.
+5. Re-run the **Deploy OLAMIDE JOSEPH to GitHub Pages** workflow.
 
-The frontend URL will be `https://olamidejoseph.github.io/the-blackbox-phase-1/`. The Pages build also generates and publishes `/cv.pdf` from the maintained CV source script. The AI features become available only after the separate backend service is deployed and its provider keys are configured.
+The frontend URL will be `https://olamidejoseph.github.io/olamide-joseph/`. The Pages build also generates and publishes `/cv.pdf` from the maintained CV source script. The AI features become available only after the separate backend service is deployed and its provider keys are configured.
 
 GitHub Pages serves static files only; it does not run Python/FastAPI. The default Render Blueprint does not transfer keys from your computer's ignored `backend/.env` file. Add them manually to the Render environment settings.
 

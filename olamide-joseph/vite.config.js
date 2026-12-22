@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
 
 export default defineConfig({
-  base: isGitHubActions ? "/the-blackbox-phase-1/" : "/",
+  base: isGitHubActions ? `/${(process.env.GITHUB_REPOSITORY || "olamidejoseph/olamide-joseph").split("/")[1]}/` : "/",
   plugins: [react()],
   server: {
     proxy: {

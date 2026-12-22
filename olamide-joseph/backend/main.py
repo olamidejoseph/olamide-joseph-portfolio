@@ -51,7 +51,7 @@ CORS_ORIGINS = [
 DB_PATH = BASE_DIR / "blackbox_memory.db"
 
 app = FastAPI(
-    title="THE BLACKBOX API",
+    title="OLAMIDE JOSEPH API",
     description=(
         "A portfolio assistant with generative AI, "
         "live web research and persistent knowledge."
@@ -113,8 +113,8 @@ def send_contact_message(payload: ContactRequest, request: Request):
     if len(_contact_attempts)>1000: _contact_attempts.clear()
     if not all([SMTP_HOST,SMTP_USERNAME,SMTP_PASSWORD,SMTP_FROM,CONTACT_TO_EMAIL]): raise HTTPException(status_code=503,detail="The contact email service is not configured yet. Please use the direct email link.")
     name=re.sub(r"[\r\n]+"," ",payload.name).strip(); subject=re.sub(r"[\r\n]+"," ",payload.subject).strip() or "Portfolio enquiry"
-    mail=EmailMessage();mail["Subject"]=f"[THE BLACKBOX] {subject}";mail["From"]=SMTP_FROM;mail["To"]=CONTACT_TO_EMAIL;mail["Reply-To"]=email;mail.set_content(f"New portfolio enquiry\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{payload.message.strip()}")
-    ack=EmailMessage();ack["Subject"]="Your message reached Olamide";ack["From"]=SMTP_FROM;ack["To"]=email;ack.set_content(f"Hello {name},\n\nThank you for reaching out through THE BLACKBOX. Your message has been received. I will review it and get back to you as soon as I can.\n\nOlamide Joseph\njosephola577@gmail.com")
+    mail=EmailMessage();mail["Subject"]=f"[OLAMIDE JOSEPH] {subject}";mail["From"]=SMTP_FROM;mail["To"]=CONTACT_TO_EMAIL;mail["Reply-To"]=email;mail.set_content(f"New portfolio enquiry\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{payload.message.strip()}")
+    ack=EmailMessage();ack["Subject"]="Your message reached Olamide";ack["From"]=SMTP_FROM;ack["To"]=email;ack.set_content(f"Hello {name},\n\nThank you for reaching out through OLAMIDE JOSEPH. Your message has been received. I will review it and get back to you as soon as I can.\n\nOlamide Joseph\njosephola577@gmail.com")
     try:
         with smtplib.SMTP(SMTP_HOST,SMTP_PORT,timeout=15) as server:
             if SMTP_USE_TLS: server.starttls()
@@ -552,7 +552,7 @@ def retrieve_saved_research(
 # --------------------------------------------------
 
 SYSTEM_INSTRUCTIONS = """
-You are THE BLACKBOX, a helpful and thoughtful AI assistant.
+You are OLAMIDE JOSEPH, a helpful and thoughtful AI assistant.
 
 Your responsibilities:
 1. Answer general questions naturally and clearly.
@@ -870,7 +870,7 @@ def get_conversation(session_id: str):
 @app.get("/")
 def home():
     return {
-        "project": "THE BLACKBOX",
+        "project": "OLAMIDE JOSEPH",
         "status": "online",
         "version": "1.0.0",
     }

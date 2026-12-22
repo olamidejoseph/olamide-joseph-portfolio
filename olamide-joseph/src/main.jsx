@@ -15,18 +15,18 @@ class AppErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error) {
-    console.error("THE BLACKBOX failed to render:", error);
+    console.error("OLAMIDE JOSEPH failed to render:", error);
   }
 
   render() {
     if (this.state.hasError) {
       return (
         <main className="app-error-fallback" role="alert">
-          <p className="eyebrow">THE BLACKBOX / SYSTEM NOTICE</p>
+          <p className="eyebrow">OLAMIDE JOSEPH / SYSTEM NOTICE</p>
           <h1>Something interrupted the experience.</h1>
           <p>The page could not finish loading. Please reload and try again.</p>
           <button type="button" onClick={() => window.location.reload()}>
-            RELOAD THE BLACKBOX
+            RELOAD OLAMIDE JOSEPH
           </button>
         </main>
       );
