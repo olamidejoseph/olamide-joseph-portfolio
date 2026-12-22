@@ -49,6 +49,15 @@ const navItems = [
   { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },
 ];
+const menuDestinations = [
+  { label: "Home", href: "#top", code: "00 / ENTRY", index: "00", angle: 0, title: "Start at the source.", description: "Return to the opening experience and the ideas behind this portfolio.", signal: "ORIGIN / INTRODUCTION" },
+  { label: "Work", href: "#work", code: "01 / BUILDS", index: "01", angle: 60, title: "Explore what has been built.", description: "Move through selected projects, experiments and the thinking behind each build.", signal: "PROJECTS / CASE FILES" },
+  { label: "System", href: "#system", code: "02 / NETWORK", index: "02", angle: 120, title: "See how the pieces connect.", description: "Explore the disciplines, engineering sandbox, telemetry and working notes.", signal: "DISCIPLINES / INTERACTION" },
+  { label: "About", href: "#about", code: "03 / PROFILE", index: "03", angle: 180, title: "Meet the mind behind it.", description: "A little context on the person, interests and approach shaping the work.", signal: "BACKGROUND / APPROACH" },
+  { label: "CV", href: "#cv", code: "04 / DOCUMENT", index: "04", angle: 240, title: "Review the experience.", description: "Open the professional profile, skills and downloadable CV.", signal: "PROFILE / RESUME" },
+  { label: "Contact", href: "#contact", code: "05 / CONNECT", index: "05", angle: 300, title: "Start a conversation.", description: "Reach out about opportunities, collaborations or something worth building.", signal: "CONTACT / COLLABORATION" },
+];
+
 
 function getInitialTheme() {
   if (typeof window === "undefined") return "dark";
@@ -1212,6 +1221,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [aiMode, setAiMode] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuFocus, setMenuFocus] = useState(menuDestinations[0]);
   const [activeView, setActiveView] = useState("home");
   const [selectedProject, setSelectedProject] = useState(null);
   const [terminalInput, setTerminalInput] = useState("");
@@ -1358,15 +1368,45 @@ export default function App() {
             <div className="menu-inner">
               <div className="menu-kicker"><span><span className="status-dot" /> OLAMIDE JOSEPH / NAVIGATION</span><button className="menu-close" onClick={() => setMobileMenuOpen(false)} aria-label="Close navigation"><X size={22} /></button></div>
               <div className="menu-layout">
-                <div className="menu-intro"><span>WELCOME</span><p>Explore the portfolio.</p></div>
+                <aside className="menu-aside">
+                  <div className="menu-intro"><span>CHOOSE YOUR DIRECTION</span><p>Every route opens<br />a different side.</p></div>
+                  <motion.div className="menu-instrument" key={menuFocus.href} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28 }}>
+                    <div className="menu-instrument-top"><span>DESTINATION PREVIEW</span><span>{menuFocus.code}</span></div>
+                    <div className="menu-instrument-body">
+                      <div className="menu-dial" style={{ "--menu-angle": menuFocus.angle + "deg" }} aria-hidden="true">
+                        <div className="menu-dial-orbit"><i /><i /><i /><i /></div>
+                        <div className="menu-dial-core"><strong>{menuFocus.index}</strong><small>ROUTE</small></div>
+                        <span className="menu-dial-needle" />
+                      </div>
+                      <div className="menu-instrument-copy">
+                        <span className="menu-instrument-signal"><i /> {menuFocus.signal}</span>
+                        <h2>{menuFocus.title}</h2>
+                        <p>{menuFocus.description}</p>
+                      </div>
+                    </div>
+                    <div className="menu-instrument-foot"><span>HOVER OR FOCUS A ROUTE</span><span>OJ / 001</span></div>
+                  </motion.div>
+                  <div className="menu-shortcuts" aria-label="Quick destinations">
+                    <span>QUICK JUMPS</span>
+                    {menuDestinations.filter((item) => ["Work", "System", "Contact"].includes(item.label)).map((item) => (
+                      <button type="button" key={item.href} onMouseEnter={() => setMenuFocus(item)} onFocus={() => setMenuFocus(item)} onClick={() => navigate(item.href)}>
+                        {item.label}<ArrowUpRight size={13} />
+                      </button>
+                    ))}
+                  </div>
+                </aside>
                 <nav className="menu-links" aria-label="Main navigation">
-                  {[{ label: "Home", href: "#top" }, ...navItems].map((item, index) => (
+                  {menuDestinations.map((item, index) => (
                     <motion.a key={item.href} href={item.href}
+                      aria-current={menuFocus.href === item.href ? "true" : undefined}
+                      className={menuFocus.href === item.href ? "is-focused" : ""}
                       initial={reduceMotion ? false : { opacity: 0, y: 22 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.08 + index * 0.045 }}
-                      onClick={(event) => { event.preventDefault(); navigate(item.href); }}>
-                      <span className="menu-number">{String(index + 1).padStart(2, "0")}</span>
+                      onMouseEnter={() => setMenuFocus(item)}
+                      onFocus={() => setMenuFocus(item)}
+                      onClick={(event) => { event.preventDefault(); setMenuFocus(item); navigate(item.href); }}>
+                      <span className="menu-number">{item.index}</span>
                       <span>{item.label}</span><ArrowUpRight className="menu-arrow" size={25} />
                     </motion.a>
                   ))}
