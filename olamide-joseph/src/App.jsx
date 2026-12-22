@@ -1055,6 +1055,80 @@ function ProjectDetail({ project, onBack, reduceMotion }) {
   );
 }
 
+
+function LiveSystemTelemetry() {
+  const [elapsed, setElapsed] = useState(0);
+  const [scrollDepth, setScrollDepth] = useState(0);
+  const [viewport, setViewport] = useState({ width: 0, height: 0 });
+  const [activeSection, setActiveSection] = useState("HOME");
+  const [clock, setClock] = useState(() => new Date());
+  const startedAt = useRef(Date.now());
+
+  useEffect(() => {
+    const update = () => {
+      const root = document.documentElement;
+      const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+      setScrollDepth(Math.min(100, Math.round((window.scrollY / maxScroll) * 100)));
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+      const sections = [...document.querySelectorAll("main section[id], main section")];
+      const current = sections.reduce((best, section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= window.innerHeight * 0.42 && rect.bottom > 0 ? section : best;
+      }, null);
+      setActiveSection((current?.id || "HOME").replace(/-/g, " ").toUpperCase());
+    };
+    const tick = () => {
+      setElapsed(Math.floor((Date.now() - startedAt.current) / 1000));
+      setClock(new Date());
+    };
+    update();
+    tick();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    const timer = window.setInterval(tick, 1000);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  const formatUptime = (seconds) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return [hours, minutes, secs].map((value) => String(value).padStart(2, "0")).join(":");
+  };
+  const time = clock.toLocaleTimeString("en-GB", { hour12: false });
+
+  return (
+    <section id="telemetry" className="telemetry-section page-wrap" aria-labelledby="telemetry-title">
+      <div className="telemetry-heading">
+        <div><SectionLabel number="06">LIVE SYSTEM TELEMETRY</SectionLabel><h2 id="telemetry-title">THE SYSTEM<br/><span>AS IT RUNS.</span></h2></div>
+        <p>A live readout of this browser session and an honest snapshot of the portfolio build. Local signals update as you explore; service states are labelled plainly rather than dressed up as live infrastructure.</p>
+      </div>
+      <div className="telemetry-console">
+        <div className="telemetry-console-head"><span><i className="telemetry-live-dot"/> SESSION MONITOR / LOCAL</span><span>READ ONLY · NO TRACKING</span></div>
+        <div className="telemetry-grid">
+          <article className="telemetry-metric"><span>SESSION UPTIME</span><strong>{formatUptime(elapsed)}</strong><small>TIME SINCE THIS PAGE MOUNTED</small></article>
+          <article className="telemetry-metric"><span>LOCAL CLOCK</span><strong>{time}</strong><small>DEVICE TIME · 24 HOUR</small></article>
+          <article className="telemetry-metric"><span>SCROLL DEPTH</span><strong>{scrollDepth}<i>%</i></strong><div className="telemetry-meter"><i style={{ width: scrollDepth + "%" }}/></div></article>
+          <article className="telemetry-metric"><span>VIEWPORT</span><strong>{viewport.width}<i> × </i>{viewport.height}</strong><small>LIVE WINDOW DIMENSIONS</small></article>
+        </div>
+        <div className="telemetry-session-line"><span>ACTIVE ZONE</span><strong>{activeSection}</strong><span>SESSION STATE</span><strong><i className="telemetry-live-dot"/> ACTIVE</strong></div>
+      </div>
+      <div className="telemetry-status-head"><span>PLATFORM STATUS / VERIFIED SNAPSHOT</span><span>22 DEC 2026</span></div>
+      <div className="telemetry-status-grid">
+        <article className="telemetry-status-card"><div><span>01 / CLIENT</span><i className="telemetry-state telemetry-state-live"/></div><h3>Frontend</h3><strong>DEPLOYED</strong><p>React + Vite portfolio delivered through GitHub Pages.</p></article>
+        <article className="telemetry-status-card"><div><span>02 / SERVICE</span><i className="telemetry-state telemetry-state-pending"/></div><h3>Public API</h3><strong>NOT CONNECTED</strong><p>FastAPI exists in the project, but a public hosted runtime is not yet configured.</p></article>
+        <article className="telemetry-status-card"><div><span>03 / INTELLIGENCE</span><i className="telemetry-state telemetry-state-pending"/></div><h3>AI services</h3><strong>LOCAL ONLY</strong><p>AI chat, web research and persistent memory are not presented as publicly online.</p></article>
+        <article className="telemetry-status-card"><div><span>04 / EXPERIENCE</span><i className="telemetry-state telemetry-state-live"/></div><h3>Interactive layers</h3><strong>IN THE FRONTEND</strong><p>System Map, Project Anatomy and Engineering Lab run in the deployed interface.</p></article>
+      </div>
+      <div className="telemetry-footnote"><span>LIVE = THIS BROWSER SESSION / STATUS = LAST VERIFIED PROJECT STATE</span><span>NO FAKE VISITOR COUNTS. NO INVENTED SERVER METRICS.</span></div>
+    </section>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -1311,6 +1385,8 @@ export default function App() {
         <section id="engineering" className="engineering-section"><div className="page-wrap"><div className="section-heading-row engineering-heading"><div><SectionLabel number="04">UNDER THE INTERFACE</SectionLabel><h2>BUILT WITH<br/><span>INTENTION.</span></h2></div><p className="section-intro">A practical view of the tools, architecture and implementation behind this portfolio — with working features separated from planned modules.</p></div><div className="engineering-grid"><article className="engineering-panel"><p className="eyebrow">FRONTEND / IMPLEMENTED</p><h3>The experience layer</h3><p>React and Vite power the interface, with responsive styling, Motion for interaction, and a component-led structure for the portfolio, archive and project case studies.</p><div className="engineering-tags"><span>REACT 18</span><span>VITE 6</span><span>JAVASCRIPT</span><span>TAILWIND CSS</span><span>MOTION</span></div></article><article className="engineering-panel"><p className="eyebrow">BACKEND / IMPLEMENTED LOCALLY</p><h3>The service layer</h3><p>FastAPI exposes the portfolio API and AI endpoints. Gemini handles generated responses, Tavily supports optional web research, and SQLite stores conversation and research memory.</p><div className="engineering-tags"><span>PYTHON</span><span>FASTAPI</span><span>GEMINI</span><span>TAVILY</span><span>SQLITE</span></div></article><article className="engineering-panel engineering-panel--wide"><div><p className="eyebrow">CURRENT DELIVERY STATUS</p><h3>Transparent by design.</h3><p>The frontend is built for static hosting on GitHub Pages. The FastAPI service still needs a separately hosted runtime and private environment variables before public AI chat, web research, persistent memory and contact email delivery can operate online.</p></div><div className="engineering-status-list"><span><i className="status-live"/> FRONTEND / BUILDABLE</span><span><i className="status-local"/> API / LOCAL IMPLEMENTATION</span><span><i className="status-pending"/> PUBLIC BACKEND / PENDING</span><span><i/> AI LAB + BUILDER / PLANNED</span></div></article></div></div></section>
 
         <EngineeringLab />
+
+        <LiveSystemTelemetry />
 
         <section id="about" className="about-section page-wrap">
           <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">I study Petroleum Engineering while building a parallel practice in frontend development. I enjoy shaping interfaces, testing ideas and understanding how systems work beneath the surface. My interests move between engineering, software, research and visual storytelling — connected by a habit of learning by building.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
