@@ -334,6 +334,60 @@ function InteractiveWorkbench({ onOpenProject }) {
   );
 }
 
+
+const systemNodes = [
+  { id: "engineering", number: "01", label: "PETROLEUM ENGINEERING", short: "ENGINEERING", x: 18, y: 25, description: "Understanding what happens beneath the surface — from reservoir behaviour to the systems that bring hydrocarbons to the surface.", disciplines: ["Production systems", "Reservoir fundamentals", "Artificial lift", "Process thinking"], related: ["SOLARIS 3D"] },
+  { id: "frontend", number: "02", label: "FRONTEND SYSTEMS", short: "FRONTEND", x: 78, y: 24, description: "Turning ideas into interfaces people can understand, navigate and use. A practice built around structure, interaction and visual clarity.", disciplines: ["React", "JavaScript", "Interface architecture", "Motion design"], related: ["Edit Scout AI", "OTOBONG", "Mark Box"] },
+  { id: "python", number: "03", label: "PYTHON + AI", short: "PYTHON / AI", x: 23, y: 78, description: "Exploring the logic behind useful tools — APIs, automation and AI-assisted workflows that connect information to action.", disciplines: ["Python", "FastAPI", "Automation", "AI experiments"], related: ["Signal / Noise", "Edit Scout AI"] },
+  { id: "media", number: "04", label: "VISUAL STORYTELLING", short: "MEDIA", x: 76, y: 78, description: "Using photography, videography and editing to shape how a story is seen, understood and remembered.", disciplines: ["Photography", "Videography", "Mobile editing", "Visual communication"], related: ["OTOBONG"] },
+];
+
+function SystemMap({ onOpenProject }) {
+  const [selectedId, setSelectedId] = useState("frontend");
+  const selected = systemNodes.find((node) => node.id === selectedId) || systemNodes[0];
+  const relatedProjects = selected.related.map((name) => projects.find((project) => project.title === name)).filter(Boolean);
+
+  return (
+    <section className="system-map-section page-wrap" aria-labelledby="system-map-title">
+      <div className="system-map-heading">
+        <div><SectionLabel number="03">CONNECTED DISCIPLINES</SectionLabel><h2 id="system-map-title">ONE MIND.<br /><span>MULTIPLE SYSTEMS.</span></h2></div>
+        <p>Explore the disciplines shaping the work. Each node opens a different part of the system — the interests, tools and projects connected to it.</p>
+      </div>
+      <div className="system-map-layout">
+        <div className="system-map-canvas" aria-label="Interactive map of connected disciplines">
+          <div className="system-map-grid" />
+          <svg className="system-map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M18 25 C32 28 37 42 50 50" />
+            <path d="M78 24 C65 28 62 41 50 50" />
+            <path d="M23 78 C34 70 39 60 50 50" />
+            <path d="M76 78 C65 70 61 60 50 50" />
+            <circle cx="50" cy="50" r="1.2" />
+          </svg>
+          <div className="system-map-core"><span>OJ</span><small>SYSTEM CORE</small></div>
+          {systemNodes.map((node) => (
+            <button key={node.id} type="button" className={selectedId === node.id ? "system-map-node is-selected" : "system-map-node"} style={{ "--node-x": node.x + "%", "--node-y": node.y + "%" }} onClick={() => setSelectedId(node.id)} aria-pressed={selectedId === node.id}>
+              <span className="system-node-pulse" /><span className="system-node-number">{node.number}</span><strong>{node.short}</strong><i />
+            </button>
+          ))}
+          <div className="system-map-coordinate system-map-coordinate-a">DISCIPLINE NETWORK / 001</div>
+          <div className="system-map-coordinate system-map-coordinate-b">SELECT A NODE TO TRACE CONNECTIONS</div>
+        </div>
+        <aside className="system-map-inspector" aria-live="polite">
+          <div className="system-inspector-top"><span>NODE INSPECTOR / {selected.number}</span><span><i /> ACTIVE</span></div>
+          <p className="eyebrow">{selected.label}</p>
+          <h3>{selected.short}<span>.</span></h3>
+          <p className="system-inspector-description">{selected.description}</p>
+          <div className="system-inspector-disciplines"><span>AREAS OF EXPLORATION</span><div>{selected.disciplines.map((item) => <i key={item}>{item}</i>)}</div></div>
+          <div className="system-inspector-projects"><span>CONNECTED BUILDS</span>
+            {relatedProjects.length ? relatedProjects.map((project) => <button key={project.title} type="button" onClick={() => onOpenProject(project)}><span>{project.title}</span><ArrowUpRight size={14} /></button>) : <small>Projects will appear here as this area develops.</small>}
+          </div>
+        </aside>
+      </div>
+      <div className="system-map-footnote"><span>04 NODES / 01 CONNECTED PRACTICE</span><span>CLICK A NODE TO INSPECT ↗</span></div>
+    </section>
+  );
+}
+
 function ProjectVisual({ kind }) {
   if (kind === "signal") {
     return (
@@ -1109,6 +1163,8 @@ export default function App() {
         <MotionMarquee />
 
         <InteractiveWorkbench onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
+
+        <SystemMap onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
 
         <section className="manifesto-section">
           <div className="page-wrap manifesto-grid">
