@@ -1362,9 +1362,9 @@ export default function App() {
               <nav className="menu-links" aria-label="Main navigation">
                 {[{ label: "Home", href: "#top" }, ...navItems].map((item, index) => (
                   <motion.a key={item.href} href={item.href}
-                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.32, delay: reduceMotion ? 0 : 0.05 + index * 0.045 }}
+                    initial={reduceMotion ? false : { opacity: 0, x: -56 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.48, delay: reduceMotion ? 0 : 0.08 + index * 0.12, ease: [0.22, 1, 0.36, 1] }}
                     onClick={(event) => { event.preventDefault(); navigate(item.href); }}>
                     <span className="menu-number">{String(index).padStart(2, "0")}</span>
                     <span>{item.label}</span><ArrowUpRight className="menu-arrow" size={25} />
