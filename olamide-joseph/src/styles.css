@@ -1462,3 +1462,98 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-copy h1, .hero-copy h1 .outline-type, .hero-copy h1 .italic-type { transition: none; }
   .ambient-field::after { display: none; }
 }
+
+
+/* Live presence — a small system signal in the opening frame. */
+.hero-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  margin: 0 0 25px 5px;
+  padding: 7px 11px 7px 9px;
+  border: 1px solid color-mix(in srgb, #65d68a 30%, var(--line));
+  background: color-mix(in srgb, #65d68a 5%, var(--panel));
+  box-shadow: 0 0 28px color-mix(in srgb, #65d68a 7%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.hero-presence::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, color-mix(in srgb, #8cf2a9 9%, transparent) 48%, transparent 76%);
+  transform: translateX(-110%);
+  animation: presence-sweep 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.presence-indicator {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: #65e58c;
+  box-shadow: 0 0 7px #65e58c, 0 0 17px #65e58c, 0 0 28px color-mix(in srgb, #65e58c 55%, transparent);
+}
+.presence-indicator::before,
+.presence-indicator::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, #65e58c 70%, transparent);
+  border-radius: 50%;
+  animation: presence-ping 2.4s ease-out infinite;
+}
+.presence-indicator::after { animation-delay: 1.2s; }
+.presence-indicator i { display: block; width: 100%; height: 100%; border-radius: inherit; background: #65e58c; }
+.presence-copy { display: grid; gap: 3px; line-height: 1; }
+.presence-copy strong {
+  color: #83e9a0;
+  font: 600 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .16em;
+}
+.presence-copy span {
+  color: var(--muted);
+  font: 7px 'IBM Plex Mono', monospace;
+  letter-spacing: .1em;
+}
+.presence-signal {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 13px;
+  margin-left: 5px;
+  padding-left: 10px;
+  border-left: 1px solid color-mix(in srgb, #65d68a 25%, var(--line));
+}
+.presence-signal i {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: #65e58c;
+  opacity: .8;
+  animation: presence-equalizer .9s ease-in-out infinite alternate;
+}
+.presence-signal i:nth-child(1) { height: 5px; }
+.presence-signal i:nth-child(2) { height: 11px; animation-delay: .25s; }
+.presence-signal i:nth-child(3) { height: 7px; animation-delay: .48s; }
+@keyframes presence-ping {
+  0% { transform: scale(.55); opacity: .8; }
+  100% { transform: scale(2.25); opacity: 0; }
+}
+@keyframes presence-equalizer {
+  from { transform: scaleY(.42); opacity: .45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes presence-sweep {
+  0%, 65%, 100% { transform: translateX(-110%); }
+  82% { transform: translateX(110%); }
+}
+@media (max-width: 600px) {
+  .hero-presence { margin-bottom: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-presence::after, .presence-indicator::before, .presence-indicator::after,
+  .presence-signal i { animation: none !important; }
+}
