@@ -294,6 +294,46 @@ function MotionMarquee({ reverse = false, secondary = false }) {
   );
 }
 
+function InteractiveWorkbench({ onOpenProject }) {
+  const featured = projects.slice(0, 5);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = featured[activeIndex];
+
+  return (
+    <section className="workbench-section page-wrap" aria-labelledby="workbench-title">
+      <div className="workbench-heading">
+        <div><SectionLabel number="02">LIVE BUILD INDEX</SectionLabel><h2 id="workbench-title">SELECT A BUILD.<br /><span>INSPECT THE THINKING.</span></h2></div>
+        <p>Not a flat list of links. A small window into the work. Switch between projects to explore each build's direction, tools and current state.</p>
+      </div>
+      <div className="workbench-shell">
+        <div className="workbench-rail" role="tablist" aria-label="Featured project previews">
+          <div className="workbench-rail-label"><span>PROJECT SIGNALS</span><span>0{activeIndex + 1} / 0{featured.length}</span></div>
+          {featured.map((project, index) => (
+            <button type="button" role="tab" aria-selected={activeIndex === index} className={activeIndex === index ? "workbench-tab is-active" : "workbench-tab"} key={project.number} onClick={() => setActiveIndex(index)}>
+              <span className="workbench-tab-number">{project.number}</span><span className="workbench-tab-copy"><strong>{project.title}</strong><small>{project.type}</small></span><ArrowUpRight size={15} />
+            </button>
+          ))}
+          <div className="workbench-rail-foot"><i /> SELECT A SIGNAL TO LOAD PREVIEW</div>
+        </div>
+        <div className="workbench-preview" role="tabpanel" aria-label={active.title + " preview"}>
+          <div className="workbench-preview-top"><span>LIVE PREVIEW / {active.number}</span><span className="workbench-preview-state"><i /> {active.status}</span></div>
+          <motion.div className="workbench-visual-frame" key={active.number} initial={{ opacity: .3, scale: .975, filter: "blur(5px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ duration: .42, ease: [.2,.8,.2,1] }}>
+            <ProjectVisual kind={active.visual} />
+            <div className="workbench-scanline" />
+            <div className="workbench-coordinate">OJ / BUILD ARCHIVE<br />{active.year} — {active.category}</div>
+          </motion.div>
+          <div className="workbench-details">
+            <div><p className="eyebrow">{active.type}</p><h3>{active.title}</h3><p>{active.description}</p></div>
+            <div className="workbench-stack"><span>STACK / TOOLS</span><div>{active.stack.map(item => <i key={item}>{item}</i>)}</div></div>
+          </div>
+          <div className="workbench-actions"><button type="button" className="button-text" onClick={() => onOpenProject(active)}>INSPECT CASE STUDY <ArrowUpRight size={15} /></button><a className="workbench-external" href={active.link || "#work"} target="_blank" rel="noreferrer">{active.linkLabel || "PROJECT DETAILS"} <ArrowUpRight size={14} /></a></div>
+        </div>
+      </div>
+      <div className="workbench-footnote"><span>INTERACTIVE PROJECT PREVIEW</span><span>CHANGE THE SIGNAL. EXPLORE THE BUILD. ↗</span></div>
+    </section>
+  );
+}
+
 function ProjectVisual({ kind }) {
   if (kind === "signal") {
     return (
@@ -1067,6 +1107,8 @@ export default function App() {
         </section>
 
         <MotionMarquee />
+
+        <InteractiveWorkbench onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
 
         <section className="manifesto-section">
           <div className="page-wrap manifesto-grid">
