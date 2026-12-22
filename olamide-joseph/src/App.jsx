@@ -912,6 +912,45 @@ function ContactPage({ onBack }) {
   );
 }
 
+
+function ProjectAnatomy({ project, study, reduceMotion }) {
+  const [activeLayer, setActiveLayer] = useState(0);
+  const layers = [
+    { id: "intent", number: "01", label: "INTENT", title: "The problem space", detail: study[0] || project.description, meta: "WHY THIS EXISTS", icon: "01" },
+    { id: "experience", number: "02", label: "EXPERIENCE", title: "The user-facing idea", detail: project.overview || project.description, meta: "WHAT THE USER ENCOUNTERS", icon: "02" },
+    { id: "build", number: "03", label: "BUILD", title: "Tools and implementation", detail: `The current build is described by this stack: ${project.stack.join(" · ")}. ${study[1] || project.contribution || ""}`, meta: "HOW IT IS BEING BUILT", icon: "03" },
+    { id: "decisions", number: "04", label: "DECISIONS", title: "Trade-offs and choices", detail: (study[2] || []).join(" "), meta: "WHAT SHAPED THE BUILD", icon: "04" },
+    { id: "evolution", number: "05", label: "EVOLUTION", title: "What comes next", detail: study[4] || "The next iteration will be shaped by testing and further development.", meta: "WHERE IT CAN GO", icon: "05" },
+  ];
+  const active = layers[activeLayer];
+  return (
+    <section className="project-anatomy" aria-labelledby="project-anatomy-title">
+      <div className="anatomy-heading">
+        <div><p className="eyebrow">PROJECT ANATOMY / INTERACTIVE BREAKDOWN</p><h2 id="project-anatomy-title">LOOK INSIDE<br/><span>THE BUILD.</span></h2></div>
+        <p>A closer look at the thinking behind this project — from the original problem to the choices that shape the current build. Select a stage to inspect it.</p>
+      </div>
+      <div className="anatomy-shell">
+        <div className="anatomy-sequence" role="tablist" aria-label="Project anatomy stages">
+          {layers.map((layer, index) => (
+            <button key={layer.id} type="button" role="tab" aria-selected={activeLayer === index} className={activeLayer === index ? "anatomy-stage is-active" : "anatomy-stage"} onClick={() => setActiveLayer(index)}>
+              <span className="anatomy-stage-number">{layer.number}</span><strong>{layer.label}</strong><i aria-hidden="true"/>{index < layers.length - 1 && <span className="anatomy-connector" aria-hidden="true"/>}
+            </button>
+          ))}
+        </div>
+        <div className="anatomy-inspector" role="tabpanel" aria-live="polite">
+          <div className="anatomy-inspector-top"><span>INSPECTING / {active.number}</span><span>{project.number} — {project.title.toUpperCase()}</span></div>
+          <div className="anatomy-inspector-body">
+            <motion.div className="anatomy-index-mark" key={active.id} initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28 }}>{active.number}</motion.div>
+            <div><p className="eyebrow">{active.meta}</p><h3 key={active.title}>{active.title}</h3><p>{active.detail}</p></div>
+          </div>
+          <div className="anatomy-inspector-foot"><span>PROJECT STACK</span><div>{project.stack.map(item => <i key={item}>{item}</i>)}</div></div>
+        </div>
+      </div>
+      <div className="anatomy-footnote"><span>05 STAGES / ONE PROJECT</span><span>SELECT A STAGE TO TRACE THE THINKING ↗</span></div>
+    </section>
+  );
+}
+
 function ProjectDetail({ project, onBack, reduceMotion }) {
   const study = projectCaseStudies[project.title] || [];
   return (
@@ -939,6 +978,7 @@ function ProjectDetail({ project, onBack, reduceMotion }) {
         </aside>
       </div>
       <div className="detail-focus"><p className="eyebrow">02 / AREAS OF FOCUS</p><div>{(project.focus || []).map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={15} /></div>)}</div></div>
+      <ProjectAnatomy project={project} study={study} reduceMotion={reduceMotion} />
       <div className="case-study-grid"><article className="case-study-block"><p className="eyebrow">03 / THE CHALLENGE</p><h2>WHAT NEEDED<br/><span>TO BE SOLVED.</span></h2><p>{study[0]}</p></article><article className="case-study-block"><p className="eyebrow">04 / APPROACH</p><h2>HOW I<br/><span>APPROACHED IT.</span></h2><p>{study[1]}</p></article></div>
       <div className="case-study-decisions"><p className="eyebrow">05 / DESIGN & ENGINEERING DECISIONS</p><div>{(study[2]||[]).map((item,index)=><div key={item}><span>0{index+1}</span><p>{item}</p></div>)}</div></div>
       <div className="case-study-grid case-study-grid--closing"><article className="case-study-block"><p className="eyebrow">06 / WHAT I LEARNED</p><p>{study[3]}</p></article><article className="case-study-block"><p className="eyebrow">07 / NEXT ITERATION</p><p>{study[4]}</p></article></div>
