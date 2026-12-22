@@ -12,6 +12,7 @@ const MarkdownRenderer = lazy(async () => {
   };
 });
 import {
+  Activity,
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
@@ -20,10 +21,13 @@ import {
   Check,
   Command,
   Cpu,
+  Factory,
+  Gauge,
   Github,
   Layers3,
   Menu,
   Moon,
+  RotateCcw,
   ScanLine,
   Search,
   Send,
