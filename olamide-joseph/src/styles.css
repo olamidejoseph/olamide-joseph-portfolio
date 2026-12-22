@@ -1748,3 +1748,73 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(prefers-reduced-motion:reduce) {
  .anatomy-stage { transition:none !important; }
 }
+
+
+/* Interactive production engineering sandbox */
+.engineering-lab-section { padding-top:clamp(72px,9vw,116px); padding-bottom:clamp(68px,9vw,110px); }
+.engineering-lab-heading { display:grid; grid-template-columns:1.1fr .7fr; gap:9%; align-items:end; margin-bottom:30px; }
+.engineering-lab-heading h2 { margin:17px 0 0; font:700 clamp(38px,5.2vw,68px)/.94 'Space Grotesk',sans-serif; letter-spacing:-.075em; }
+.engineering-lab-heading h2 span { color:var(--muted); }
+.engineering-lab-heading > p { max-width:420px; margin:0 0 4px; color:var(--muted); font-size:11px; line-height:1.9; }
+.well-lab-shell { display:grid; grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr); border:1px solid var(--line-strong); background:var(--panel); box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 4%,transparent); }
+.well-lab-controls { padding:20px 22px; border-right:1px solid var(--line); }
+.well-lab-topline,.well-schematic-title { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.1em; }
+.well-control { display:block; margin-top:24px; }
+.well-control > span { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.well-control strong { color:var(--text-soft); font:500 10px 'Space Grotesk',sans-serif; }
+.well-control b { color:var(--text); font:600 12px 'IBM Plex Mono',monospace; }
+.well-control b i { color:var(--muted); font-size:8px; font-style:normal; }
+.well-control input { display:block; width:100%; height:4px; margin:15px 0 8px; accent-color:var(--text); cursor:pointer; }
+.well-control small { display:flex; justify-content:space-between; color:var(--muted); font:7px 'IBM Plex Mono',monospace; }
+.well-control input:focus-visible { outline:2px solid var(--text); outline-offset:5px; }
+.well-lab-reset { display:flex; align-items:center; gap:8px; margin-top:26px; padding:9px 0; border:0; border-top:1px solid var(--line); background:none; color:var(--muted); font:8px 'IBM Plex Mono',monospace; cursor:pointer; }
+.well-lab-reset:hover { color:var(--text); }
+.well-lab-output { min-width:0; padding:20px 22px 18px; }
+.well-lab-topline > span:last-child { display:flex; align-items:center; gap:7px; }
+.well-live-dot { width:6px; height:6px; border-radius:50%; background:#75a987; box-shadow:0 0 10px #75a98788; }
+.well-output-metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:29px 0 27px; }
+.well-output-metrics > div { padding:15px; border:1px solid var(--line); }
+.well-output-metrics span { display:block; color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.08em; }
+.well-output-metrics strong { display:block; margin-top:9px; color:var(--text); font:600 clamp(29px,4vw,43px)/1 'Space Grotesk',sans-serif; letter-spacing:-.06em; }
+.well-output-metrics strong small { margin-left:5px; color:var(--muted); font:8px 'IBM Plex Mono',monospace; letter-spacing:0; }
+.well-chart-labels,.well-chart-axis { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font:7px 'IBM Plex Mono',monospace; }
+.well-bars { display:flex; align-items:end; gap:5px; height:105px; margin-top:12px; padding:12px 10px 0; border-bottom:1px solid var(--line-strong); background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,var(--line) 26px); }
+.well-bars span { flex:1; height:calc(var(--bar-height) * 100%); min-width:3px; background:color-mix(in srgb,var(--text) 45%,transparent); transform-origin:bottom; animation:well-bar-in .5s both; transition:height .35s ease,background .25s; }
+.well-bars span:nth-child(3n) { background:color-mix(in srgb,var(--text) 75%,transparent); }
+@keyframes well-bar-in { from { transform:scaleY(.2); opacity:.3; } to { transform:scaleY(1); opacity:1; } }
+.well-chart-axis { padding-top:8px; }
+.well-response-note { display:flex; align-items:start; gap:10px; margin-top:22px; padding:12px; border:1px solid var(--line); }
+.well-response-indicator { flex:0 0 6px; width:6px; height:6px; margin-top:5px; border-radius:50%; background:var(--text-soft); }
+.well-response-note p { margin:0; color:var(--text-soft); font-size:9px; line-height:1.7; }
+.well-lab-schematic { grid-column:1/-1; padding:19px 22px 22px; border-top:1px solid var(--line); }
+.well-flow-path { display:flex; align-items:center; margin-top:20px; }
+.well-flow-node { display:flex; flex:0 1 150px; flex-direction:column; align-items:center; gap:7px; min-width:0; text-align:center; }
+.well-node-icon { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line-strong); border-radius:50%; color:var(--text-soft); background:var(--panel); }
+.well-flow-node strong { color:var(--text-soft); font:600 8px 'IBM Plex Mono',monospace; letter-spacing:.05em; }
+.well-flow-node small { color:var(--muted); font:7px 'IBM Plex Mono',monospace; }
+.well-flow-link { position:relative; flex:1; height:1px; min-width:12px; background:var(--line-strong); }
+.well-flow-link i { position:absolute; top:-2px; left:0; width:5px; height:5px; border-radius:50%; background:var(--text-soft); animation:well-flow 2s linear infinite; }
+@keyframes well-flow { from { left:0; opacity:.25; } to { left:100%; opacity:1; } }
+.well-lab-disclaimer { max-width:850px; margin:15px 0 0; color:var(--muted); font:7px/1.8 'IBM Plex Mono',monospace; letter-spacing:.025em; }
+@media(max-width:760px) {
+ .engineering-lab-heading { grid-template-columns:1fr; gap:15px; }
+ .engineering-lab-heading > p { max-width:560px; }
+ .well-lab-shell { grid-template-columns:1fr; }
+ .well-lab-controls { border-right:0; border-bottom:1px solid var(--line); }
+ .well-lab-schematic { padding:16px 12px; }
+}
+@media(max-width:480px) {
+ .well-lab-controls,.well-lab-output { padding:16px; }
+ .well-flow-node { flex-basis:65px; gap:5px; }
+ .well-node-icon { width:31px; height:31px; }
+ .well-node-icon svg { width:14px; height:14px; }
+ .well-flow-node strong { font-size:6px; }
+ .well-flow-node small { font-size:6px; }
+ .well-flow-link { min-width:5px; }
+ .well-chart-labels,.well-chart-axis { font-size:6px; }
+ .well-bars { gap:3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .well-flow-link i { animation:none; left:50%; }
+ .well-bars span { animation:none; transition:none; }
+}
