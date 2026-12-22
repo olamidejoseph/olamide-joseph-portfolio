@@ -1696,3 +1696,55 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .system-map-lines path,.system-map-node.is-selected .system-node-pulse { animation: none !important; }
   .system-map-node,.system-inspector-projects button { transition: none !important; }
 }
+
+
+/* Project Anatomy — an interactive, honest breakdown of each build. */
+.project-anatomy { padding: clamp(58px,8vw,104px) 0; border-top: 1px solid var(--line); }
+.anatomy-heading { display:grid; grid-template-columns:1.1fr .7fr; gap:9%; align-items:end; margin-bottom:30px; }
+.anatomy-heading h2 { margin:17px 0 0; font:700 clamp(36px,5vw,64px)/.95 'Space Grotesk',sans-serif; letter-spacing:-.075em; }
+.anatomy-heading h2 span { color:var(--muted); }
+.anatomy-heading > p { max-width:390px; margin:0 0 4px; color:var(--muted); font-size:11px; line-height:1.9; }
+.anatomy-shell { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr); border:1px solid var(--line-strong); background:var(--panel); box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 4%,transparent); }
+.anatomy-sequence { display:flex; flex-direction:column; padding:15px; border-right:1px solid var(--line); }
+.anatomy-stage { position:relative; display:grid; grid-template-columns:34px 1fr 9px; align-items:center; gap:11px; min-height:59px; padding:10px 12px; border:1px solid transparent; background:transparent; color:var(--muted); text-align:left; cursor:pointer; transition:background .25s,border-color .25s,color .25s,transform .25s; }
+.anatomy-stage:hover,.anatomy-stage.is-active { color:var(--text); border-color:var(--line-strong); background:color-mix(in srgb,var(--text) 4%,transparent); }
+.anatomy-stage.is-active { transform:translateX(4px); }
+.anatomy-stage-number { color:var(--muted); font:9px 'IBM Plex Mono',monospace; }
+.anatomy-stage strong { font:600 9px 'IBM Plex Mono',monospace; letter-spacing:.1em; }
+.anatomy-stage > i { width:6px; height:6px; border-top:1px solid currentColor; border-right:1px solid currentColor; transform:rotate(45deg); opacity:.55; }
+.anatomy-stage.is-active > i { opacity:1; }
+.anatomy-connector { position:absolute; left:28px; bottom:-17px; width:1px; height:17px; background:var(--line-strong); pointer-events:none; }
+.anatomy-inspector { display:flex; flex-direction:column; min-width:0; padding:19px 22px; }
+.anatomy-inspector-top { display:flex; justify-content:space-between; gap:12px; padding-bottom:13px; border-bottom:1px solid var(--line); color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.08em; }
+.anatomy-inspector-body { display:grid; grid-template-columns:65px 1fr; gap:18px; align-items:start; min-height:200px; padding:30px 0 25px; }
+.anatomy-index-mark { color:color-mix(in srgb,var(--text) 17%,transparent); font:700 48px/.9 'Space Grotesk',sans-serif; letter-spacing:-.09em; }
+.anatomy-inspector-body .eyebrow { margin:3px 0 10px; }
+.anatomy-inspector-body h3 { margin:0 0 12px; font:600 clamp(20px,2.8vw,29px)/1.05 'Space Grotesk',sans-serif; letter-spacing:-.055em; }
+.anatomy-inspector-body > div:last-child > p:last-child { max-width:520px; margin:0; color:var(--muted); font-size:11px; line-height:1.9; }
+.anatomy-inspector-foot { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px; padding-top:15px; border-top:1px solid var(--line); }
+.anatomy-inspector-foot > span { color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.1em; }
+.anatomy-inspector-foot > div { display:flex; flex-wrap:wrap; gap:5px; }
+.anatomy-inspector-foot i { padding:5px 7px; border:1px solid var(--line); color:var(--text-soft); font:normal 7px 'IBM Plex Mono',monospace; }
+.anatomy-footnote { display:flex; justify-content:space-between; gap:12px; padding-top:13px; color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.09em; }
+.anatomy-stage:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+@media(max-width:760px) {
+ .anatomy-heading { grid-template-columns:1fr; gap:15px; }
+ .anatomy-heading > p { max-width:520px; }
+ .anatomy-shell { grid-template-columns:1fr; }
+ .anatomy-sequence { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; padding:9px; border-right:0; border-bottom:1px solid var(--line); }
+ .anatomy-stage { display:flex; flex-direction:column; justify-content:center; gap:7px; min-height:65px; padding:8px 3px; text-align:center; }
+ .anatomy-stage.is-active { transform:translateY(-2px); }
+ .anatomy-stage strong { font-size:7px; }
+ .anatomy-stage > i,.anatomy-connector { display:none; }
+ .anatomy-inspector-body { min-height:0; }
+}
+@media(max-width:480px) {
+ .anatomy-inspector { padding:15px; }
+ .anatomy-inspector-top { font-size:6px; }
+ .anatomy-inspector-body { grid-template-columns:42px 1fr; gap:12px; padding:22px 0; }
+ .anatomy-index-mark { font-size:34px; }
+ .anatomy-footnote { flex-direction:column; line-height:1.6; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .anatomy-stage { transition:none !important; }
+}
