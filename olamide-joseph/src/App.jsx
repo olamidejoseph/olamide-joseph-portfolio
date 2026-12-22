@@ -388,6 +388,70 @@ function SystemMap({ onOpenProject }) {
   );
 }
 
+
+function EngineeringLab() {
+  const [pressure, setPressure] = useState(280);
+  const [waterCut, setWaterCut] = useState(28);
+  const [choke, setChoke] = useState(65);
+  const [lift, setLift] = useState(20);
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  // Deliberately simplified teaching index — not a calibrated well model.
+  const pressureFactor = pressure / 400;
+  const waterFactor = 1 - waterCut / 140;
+  const chokeFactor = choke / 100;
+  const liftFactor = 1 + lift / 200;
+  const liquidIndex = Math.round(clamp(pressureFactor * waterFactor * chokeFactor * liftFactor * 100, 0, 140));
+  const oilIndex = Math.round(liquidIndex * (1 - waterCut / 100));
+  const bars = [0.28,0.35,0.31,0.44,0.48,0.42,0.56,0.61,0.53,0.69,0.73,0.66,0.82,0.88,0.76,0.94].map((base,index)=>clamp(base * (liquidIndex/75),.06,1));
+  const reset = () => { setPressure(280); setWaterCut(28); setChoke(65); setLift(20); };
+  return (
+    <section id="engineering-lab" className="engineering-lab-section page-wrap" aria-labelledby="engineering-lab-title">
+      <div className="engineering-lab-heading">
+        <div><SectionLabel number="05">PRODUCTION ENGINEERING / SANDBOX</SectionLabel><h2 id="engineering-lab-title">TUNE THE WELL.<br/><span>READ THE RESPONSE.</span></h2></div>
+        <p>Change a few operating assumptions and watch a simplified production response update. This is a learning sandbox for cause-and-effect — not a field prediction or a substitute for nodal analysis.</p>
+      </div>
+      <div className="well-lab-shell">
+        <div className="well-lab-controls">
+          <div className="well-lab-topline"><span>INPUT PARAMETERS</span><span>MODEL / 001</span></div>
+          <label className="well-control"><span><strong>Reservoir pressure</strong><b>{pressure} <i>bar</i></b></span><input type="range" min="80" max="400" step="10" value={pressure} onChange={event=>setPressure(Number(event.target.value))}/><small>80 bar <span>400 bar</span></small></label>
+          <label className="well-control"><span><strong>Water cut</strong><b>{waterCut}<i>%</i></b></span><input type="range" min="0" max="90" step="1" value={waterCut} onChange={event=>setWaterCut(Number(event.target.value))}/><small>0% <span>90%</span></small></label>
+          <label className="well-control"><span><strong>Choke opening</strong><b>{choke}<i>%</i></b></span><input type="range" min="10" max="100" step="1" value={choke} onChange={event=>setChoke(Number(event.target.value))}/><small>10% <span>100%</span></small></label>
+          <label className="well-control"><span><strong>Lift assistance</strong><b>{lift}<i>%</i></b></span><input type="range" min="0" max="100" step="1" value={lift} onChange={event=>setLift(Number(event.target.value))}/><small>0% <span>100%</span></small></label>
+          <button type="button" className="well-lab-reset" onClick={reset}><RotateCcw size={13}/> RESET PARAMETERS</button>
+        </div>
+        <div className="well-lab-output">
+          <div className="well-lab-topline"><span>LIVE RESPONSE / RELATIVE INDEX</span><span><i className="well-live-dot"/> SIMULATED</span></div>
+          <div className="well-output-metrics">
+            <div><span>LIQUID RATE INDEX</span><strong>{liquidIndex}<small>/ 140</small></strong></div>
+            <div><span>OIL RATE INDEX</span><strong>{oilIndex}<small>/ 140</small></strong></div>
+          </div>
+          <div className="well-chart-wrap">
+            <div className="well-chart-labels"><span>RELATIVE RESPONSE PROFILE</span><span>ILLUSTRATIVE / NO UNITS</span></div>
+            <div className="well-bars" role="img" aria-label={`Illustrative response profile with liquid rate index ${liquidIndex} and oil rate index ${oilIndex}`}>
+              {bars.map((height,index)=><span key={index} style={{"--bar-height":height}}/>)}
+            </div>
+            <div className="well-chart-axis"><span>LOWER RESPONSE</span><span>HIGHER RESPONSE</span></div>
+          </div>
+          <div className="well-response-note"><span className="well-response-indicator"/><p>{waterCut > 60 ? "High water cut is reducing the oil share of the produced liquid." : pressure < 160 ? "Lower reservoir pressure is limiting the available production energy in this simplified model." : choke < 35 ? "The restricted choke is limiting the modelled flow response." : lift > 65 ? "Higher lift assistance is increasing the modelled response in this scenario." : "Adjust one input at a time to see how operating assumptions interact."}</p></div>
+        </div>
+        <div className="well-lab-schematic">
+          <div className="well-schematic-title"><span>PRODUCTION PATH / CONCEPTUAL</span><span>FLOW DIRECTION →</span></div>
+          <div className="well-flow-path">
+            <div className="well-flow-node"><span className="well-node-icon"><Layers3 size={17}/></span><strong>RESERVOIR</strong><small>{pressure} bar</small></div>
+            <div className="well-flow-link"><i/></div>
+            <div className="well-flow-node"><span className="well-node-icon"><Activity size={17}/></span><strong>WELLBORE</strong><small>INFLOW</small></div>
+            <div className="well-flow-link"><i/></div>
+            <div className="well-flow-node"><span className="well-node-icon"><Gauge size={17}/></span><strong>CHOKE</strong><small>{choke}% OPEN</small></div>
+            <div className="well-flow-link"><i/></div>
+            <div className="well-flow-node"><span className="well-node-icon"><Factory size={17}/></span><strong>FACILITIES</strong><small>SEPARATION</small></div>
+          </div>
+        </div>
+      </div>
+      <p className="well-lab-disclaimer">MODEL NOTE / NORMALISED TEACHING INDEX ONLY. The response formula is intentionally simplified; it excludes fluid properties, PVT, IPR/VLP curves, tubing geometry, pressure losses, lift method behaviour and facility constraints. Do not use these values for operational decisions.</p>
+    </section>
+  );
+}
+
 function ProjectVisual({ kind }) {
   if (kind === "signal") {
     return (
@@ -1241,6 +1305,8 @@ export default function App() {
         </section>
 
         <section id="engineering" className="engineering-section"><div className="page-wrap"><div className="section-heading-row engineering-heading"><div><SectionLabel number="04">UNDER THE INTERFACE</SectionLabel><h2>BUILT WITH<br/><span>INTENTION.</span></h2></div><p className="section-intro">A practical view of the tools, architecture and implementation behind this portfolio — with working features separated from planned modules.</p></div><div className="engineering-grid"><article className="engineering-panel"><p className="eyebrow">FRONTEND / IMPLEMENTED</p><h3>The experience layer</h3><p>React and Vite power the interface, with responsive styling, Motion for interaction, and a component-led structure for the portfolio, archive and project case studies.</p><div className="engineering-tags"><span>REACT 18</span><span>VITE 6</span><span>JAVASCRIPT</span><span>TAILWIND CSS</span><span>MOTION</span></div></article><article className="engineering-panel"><p className="eyebrow">BACKEND / IMPLEMENTED LOCALLY</p><h3>The service layer</h3><p>FastAPI exposes the portfolio API and AI endpoints. Gemini handles generated responses, Tavily supports optional web research, and SQLite stores conversation and research memory.</p><div className="engineering-tags"><span>PYTHON</span><span>FASTAPI</span><span>GEMINI</span><span>TAVILY</span><span>SQLITE</span></div></article><article className="engineering-panel engineering-panel--wide"><div><p className="eyebrow">CURRENT DELIVERY STATUS</p><h3>Transparent by design.</h3><p>The frontend is built for static hosting on GitHub Pages. The FastAPI service still needs a separately hosted runtime and private environment variables before public AI chat, web research, persistent memory and contact email delivery can operate online.</p></div><div className="engineering-status-list"><span><i className="status-live"/> FRONTEND / BUILDABLE</span><span><i className="status-local"/> API / LOCAL IMPLEMENTATION</span><span><i className="status-pending"/> PUBLIC BACKEND / PENDING</span><span><i/> AI LAB + BUILDER / PLANNED</span></div></article></div></div></section>
+
+        <EngineeringLab />
 
         <section id="about" className="about-section page-wrap">
           <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">I study Petroleum Engineering while building a parallel practice in frontend development. I enjoy shaping interfaces, testing ideas and understanding how systems work beneath the surface. My interests move between engineering, software, research and visual storytelling — connected by a habit of learning by building.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
