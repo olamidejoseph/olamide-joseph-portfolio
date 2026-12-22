@@ -1946,7 +1946,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Navigation refinement — a clean, full-height menu with quiet ambient detail. */
+/* Navigation refinement — larger typography, tighter rhythm, quiet ambient detail. */
 .fullscreen-menu {
   isolation:isolate;
   background:var(--bg);
@@ -1980,21 +1980,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
   flex-direction:column;
   justify-content:center;
   border-top:1px solid var(--line-strong);
-  padding:clamp(18px,3vh,36px) 0;
+  padding:clamp(12px,2vh,22px) 0;
 }
 .menu-links a {
-  flex:1;
-  min-height:clamp(58px,10vh,104px);
+  flex:0 0 auto;
+  min-height:clamp(66px,8.8vh,94px);
   display:grid;
   grid-template-columns:clamp(34px,5vw,64px) minmax(0,1fr) 34px;
   align-items:center;
   gap:clamp(10px,2vw,22px);
-  padding:clamp(8px,1.6vh,18px) 0;
+  padding:4px 0;
   border-bottom:1px solid var(--line);
   color:var(--text);
   text-decoration:none;
-  font:600 clamp(42px,7.5vw,104px)/.92 'Space Grotesk',sans-serif;
-  letter-spacing:-.075em;
+  font:600 clamp(54px,8.5vw,116px)/.88 'Space Grotesk',sans-serif;
+  letter-spacing:-.078em;
   transition:color .22s ease,padding .22s ease,background .22s ease;
 }
 .menu-links a:hover,.menu-links a:focus-visible {
@@ -2015,25 +2015,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .menu-footer { width:min(100%,1180px); margin:0 auto; }
 @media(max-width:760px) {
-  .menu-inner { padding:18px 22px 20px; }
-  .menu-links { padding:16px 0; }
+  .menu-inner { padding:16px 22px 18px; }
+  .menu-links { padding:10px 0; }
   .menu-links a {
-    min-height:clamp(58px,11.5vh,88px);
+    min-height:clamp(64px,8.5vh,78px);
     grid-template-columns:28px minmax(0,1fr) 24px;
-    font-size:clamp(38px,10.5vw,64px);
-    padding:10px 0;
+    font-size:clamp(46px,11.5vw,70px);
+    padding:3px 0;
   }
   .menu-footer { font-size:7px; }
 }
 @media(max-width:420px) {
-  .menu-inner { padding:15px 17px 18px; }
+  .menu-inner { padding:14px 17px 16px; }
   .menu-kicker,.menu-footer { font-size:6px; }
   .menu-links a {
-    min-height:clamp(54px,11vh,76px);
+    min-height:clamp(58px,8vh,68px);
     grid-template-columns:23px minmax(0,1fr) 21px;
     gap:8px;
-    font-size:clamp(35px,10vw,46px);
-    padding:8px 0;
+    font-size:clamp(42px,11vw,50px);
+    padding:2px 0;
   }
   .menu-number { font-size:7px; }
 }
