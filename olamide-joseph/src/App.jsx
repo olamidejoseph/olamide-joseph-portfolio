@@ -530,31 +530,64 @@ function ProjectVisual({ kind }) {
 
 function CommandPalette({ open, onClose, onNavigate, onOpenAI, onOpenProject }) {
   const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const actions = [
-      ...navItems.map((item) => ({ label: `Go to ${item.label}`, detail: item.href, action: () => onNavigate(item.href) })),
-      { label: "Open Portfolio AI", detail: "Ask the system", action: () => onOpenAI("ask") },
-      { label: "Open AI Lab", detail: "Experiments", action: () => onOpenAI("lab") },
-      { label: "Open AI Builder", detail: "Prototype", action: () => onOpenAI("build") },
-      ...projects.map((project) => ({ label: `Open ${project.title}`, detail: `PROJECT / ${project.type}`, action: () => onOpenProject(project) })),
-      { label: "View GitHub", detail: "External link", action: () => window.open("https://github.com/olamidejoseph/", "_blank", "noopener,noreferrer") },
-    ];
-    return actions.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query.toLowerCase()));
-  }, [query, onNavigate, onOpenAI, onOpenProject]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const actions = useMemo(() => [
+    ...navItems.map((item) => ({ label: `Go to ${item.label}`, detail: item.href, category: "NAVIGATION", keywords: item.label, action: () => onNavigate(item.href) })),
+    { label: "Open System Map", detail: "Connected disciplines", category: "EXPLORE", keywords: "network nodes disciplines", action: () => onNavigate("#system") },
+    { label: "Open Engineering Lab", detail: "Production sandbox", category: "EXPLORE", keywords: "well production pressure simulation", action: () => onNavigate("#engineering-lab") },
+    { label: "Open Live Telemetry", detail: "Browser session signals", category: "EXPLORE", keywords: "status metrics uptime", action: () => onNavigate("#telemetry") },
+    { label: "Open Field Notes", detail: "Working journal", category: "EXPLORE", keywords: "journal writing notes", action: () => onNavigate("#field-notes") },
+    { label: "Ask Portfolio Intelligence", detail: "AI conversation", category: "INTELLIGENCE", keywords: "AI ask assistant", action: () => onOpenAI("ask") },
+    { label: "Open AI Lab", detail: "Experiments", category: "INTELLIGENCE", keywords: "AI experiments", action: () => onOpenAI("lab") },
+    { label: "Open AI Builder", detail: "Prototype module", category: "INTELLIGENCE", keywords: "AI prototype build", action: () => onOpenAI("build") },
+    ...projects.map((project) => ({ label: `Open ${project.title}`, detail: `PROJECT / ${project.type}`, category: "PROJECTS", keywords: project.type, action: () => onOpenProject(project) })),
+    { label: "View GitHub", detail: "External profile", category: "EXTERNAL", keywords: "code repository", action: () => window.open("https://github.com/olamidejoseph/", "_blank", "noopener,noreferrer") },
+  ], [onNavigate, onOpenAI, onOpenProject]);
+  const filtered = useMemo(() => actions.filter((item) => `${item.label} ${item.detail} ${item.category} ${item.keywords}`.toLowerCase().includes(query.trim().toLowerCase())), [actions, query]);
 
   useEffect(() => {
-    if (!open) setQuery("");
+    if (!open) {
+      setQuery("");
+      setSelectedIndex(0);
+    }
   }, [open]);
+
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [query]);
+
+  useEffect(() => {
+    setSelectedIndex((current) => Math.min(current, Math.max(0, filtered.length - 1)));
+  }, [filtered.length]);
+
+  const execute = (item) => {
+    if (!item) return;
+    item.action();
+    onClose();
+  };
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setSelectedIndex((current) => filtered.length ? (current + 1) % filtered.length : 0);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setSelectedIndex((current) => filtered.length ? (current - 1 + filtered.length) % filtered.length : 0);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      execute(filtered[selectedIndex]);
+    }
+  };
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div className="palette-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
           <motion.div
-            className="command-palette"
+            className="command-palette command-palette--command-center"
             role="dialog"
             aria-modal="true"
-            aria-label="Command palette"
+            aria-label="Command interface"
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -563,28 +596,38 @@ function CommandPalette({ open, onClose, onNavigate, onOpenAI, onOpenProject }) 
           >
             <div className="palette-search">
               <Search size={18} />
-              <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Where do you want to go?" aria-label="Search commands" />
-              <button className="keycap" onClick={onClose} aria-label="Close command palette">ESC</button>
+              <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={handleSearchKeyDown} placeholder="Search projects, sections, and actions..." aria-label="Search commands" aria-controls="command-results" aria-activedescendant={filtered[selectedIndex] ? `command-option-${selectedIndex}` : undefined} />
+              <button type="button" className="keycap" onClick={onClose} aria-label="Close command interface">ESC</button>
             </div>
-            <div className="palette-caption">QUICK ACTIONS <span>↑ ↓ TO EXPLORE</span></div>
-            <div className="palette-results">
-              {filtered.map((item) => (
-                <button key={item.label} className="palette-item" onClick={() => { item.action(); onClose(); }}>
+            <div className="command-center-context"><span><i /> COMMAND INTERFACE / READY</span><span>{String(filtered.length).padStart(2, "0")} MATCHES</span></div>
+            <div className="palette-caption"><span>{query ? "SEARCH RESULTS" : "AVAILABLE COMMANDS"}</span><span>↑ ↓ SELECT&nbsp;&nbsp; ↵ RUN</span></div>
+            <div className="palette-results command-results" id="command-results" role="listbox" aria-label="Available commands">
+              {filtered.map((item, index) => (
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={selectedIndex === index}
+                  id={`command-option-${index}`}
+                  key={item.label}
+                  className={selectedIndex === index ? "palette-item is-active" : "palette-item"}
+                  onMouseEnter={() => setSelectedIndex(index)}
+                  onClick={() => execute(item)}
+                >
                   <span className="palette-item-icon"><ArrowUpRight size={15} /></span>
-                  <span>{item.label}</span>
+                  <span className="palette-item-copy"><strong>{item.label}</strong><small>{item.category}</small></span>
                   <span className="palette-item-detail">{item.detail}</span>
+                  <span className="palette-item-enter">↵</span>
                 </button>
               ))}
-              {filtered.length === 0 && <p className="palette-empty">No matching commands. Try “work”, “AI”, or “contact”.</p>}
+              {filtered.length === 0 && <p className="palette-empty">No matching command. Try “engineering”, “work”, “AI”, or a project name.</p>}
             </div>
-            <div className="palette-footer"><span>OLAMIDE JOSEPH</span><span>BUILT TO BE EXPLORED</span></div>
+            <div className="palette-footer"><span>OLAMIDE JOSEPH / OJ-001</span><span>ESC CLOSES · CTRL K REOPENS</span></div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
-
 
 function AIOverlay({ mode, onClose }) {
   const [question, setQuestion] = useState("");
