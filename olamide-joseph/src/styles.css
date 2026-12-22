@@ -1914,3 +1914,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(prefers-reduced-motion:reduce) {
  .field-note-card,.field-notes-toolbar button { transition:none; }
 }
+
+
+/* Feature 06 — command interface / keyboard-first navigation. */
+.command-palette--command-center { width:min(680px,100%); overflow:hidden; border-radius:3px; }
+.command-center-context { display:flex; justify-content:space-between; gap:12px; padding:10px 16px 2px; color:var(--muted); font:7px 'IBM Plex Mono',monospace; letter-spacing:.1em; }
+.command-center-context > span:first-child { display:flex; align-items:center; gap:8px; }
+.command-center-context i { width:6px; height:6px; border-radius:50%; background:#75a987; box-shadow:0 0 9px #75a98777; }
+.command-results { max-height:min(54vh,470px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.command-results .palette-item { min-height:48px; border:1px solid transparent; transition:background .16s,border-color .16s,transform .16s; }
+.command-results .palette-item:hover,.command-results .palette-item.is-active { border-color:var(--line); background:var(--panel); transform:translateX(2px); }
+.palette-item-copy { display:flex; min-width:0; flex:1; flex-direction:column; gap:4px; }
+.palette-item-copy strong { overflow:hidden; color:var(--text); font-size:11px; font-weight:550; text-overflow:ellipsis; white-space:nowrap; }
+.palette-item-copy small { color:var(--muted); font:6px 'IBM Plex Mono',monospace; letter-spacing:.09em; }
+.command-results .palette-item-detail { max-width:34%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.palette-item-enter { display:grid; place-items:center; width:19px; height:19px; border:1px solid var(--line); color:var(--muted); font:9px 'IBM Plex Mono',monospace; opacity:0; transition:opacity .16s; }
+.palette-item.is-active .palette-item-enter { opacity:1; }
+.command-palette--command-center .palette-footer { font-size:7px; letter-spacing:.06em; }
+.command-palette--command-center button:focus-visible { outline:2px solid var(--text); outline-offset:-2px; }
+@media(max-width:600px) {
+ .palette-backdrop { padding:9vh 10px 16px; }
+ .command-palette--command-center { max-height:82vh; }
+ .command-results { max-height:58vh; }
+ .command-results .palette-item { gap:8px; padding:10px 6px; }
+ .command-results .palette-item-detail { display:none; }
+ .command-center-context,.command-palette--command-center .palette-footer { font-size:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .command-results .palette-item,.palette-item-enter { transition:none; }
+ .command-results .palette-item:hover,.command-results .palette-item.is-active { transform:none; }
+}
