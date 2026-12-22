@@ -1129,6 +1129,41 @@ function LiveSystemTelemetry() {
   );
 }
 
+
+const FIELD_NOTES = [
+  { id:"01", category:"BUILD LOG", filter:"software", title:"A portfolio should behave like a system.", date:"FIELD NOTE / 01", excerpt:"The shift was from presenting projects as static tiles to connecting the work: a System Map, project case files and an interactive engineering sandbox. Each layer should explain something, not just decorate the page.", tags:["React","Interaction design","Systems thinking"] },
+  { id:"02", category:"ENGINEERING", filter:"engineering", title:"Make the production system easier to reason about.", date:"FIELD NOTE / 02", excerpt:"A simplified well-response sandbox became a way to explore how pressure, water cut, choke opening and lift assistance can influence a production index. The important lesson is to show assumptions and limits alongside the model.", tags:["Production engineering","Well performance","Learning model"] },
+  { id:"03", category:"PROCESS", filter:"process", title:"Build. Verify. Then move.", date:"FIELD NOTE / 03", excerpt:"The work is being delivered in deliberate stages. Each feature gets its own implementation, production build and deployment check before the next one begins. A green workflow is evidence; an untested claim is not.", tags:["GitHub","CI/CD","Iteration"] },
+  { id:"04", category:"LEARNING", filter:"engineering", title:"Keep the engineering and software worlds connected.", date:"FIELD NOTE / 04", excerpt:"Petroleum Engineering and frontend development are different disciplines, but both reward curiosity about what happens beneath the surface. The aim is to keep learning by building, testing and explaining ideas clearly.", tags:["Petroleum engineering","Frontend","Research"] },
+  { id:"05", category:"FIELD EXPOSURE", filter:"engineering", title:"A closer look at equipment and testing.", date:"FIELD NOTE / 05", excerpt:"The Hydroserve excursion in Port Harcourt offered exposure to equipment and laboratory work, including blowout preventers and slurry testing. Seeing engineering practice beyond lecture notes makes the theory more concrete.", tags:["Hydroserve","BOP","Lab exposure"] },
+];
+function FieldNotes() {
+  const [filter, setFilter] = useState("all");
+  const filters = [{label:"ALL NOTES",value:"all"},{label:"SOFTWARE",value:"software"},{label:"ENGINEERING",value:"engineering"},{label:"PROCESS",value:"process"}];
+  const visible = FIELD_NOTES.filter((note) => filter === "all" || note.filter === filter);
+  return (
+    <section id="field-notes" className="field-notes-section page-wrap" aria-labelledby="field-notes-title">
+      <div className="field-notes-heading">
+        <div><SectionLabel number="07">FIELD NOTES / WORKING JOURNAL</SectionLabel><h2 id="field-notes-title">THOUGHTS FROM<br/><span>THE WORKBENCH.</span></h2></div>
+        <p>Short records of things explored, built and learned across engineering and software. Not a highlight reel — a working log of the thinking behind the work.</p>
+      </div>
+      <div className="field-notes-toolbar"><span>INDEX / {String(visible.length).padStart(2,"0")} ENTRIES</span><div role="group" aria-label="Filter field notes">{filters.map((item)=><button key={item.value} type="button" className={filter===item.value?"is-active":""} aria-pressed={filter===item.value} onClick={()=>setFilter(item.value)}>{item.label}</button>)}</div></div>
+      <div className="field-notes-grid">
+        {visible.map((note)=>(
+          <article className="field-note-card" key={note.id}>
+            <div className="field-note-meta"><span>{note.date}</span><span>{note.category}</span></div>
+            <div className="field-note-number">{note.id}<span> / OJ</span></div>
+            <h3>{note.title}</h3>
+            <p>{note.excerpt}</p>
+            <div className="field-note-tags">{note.tags.map((tag)=><span key={tag}>{tag}</span>)}</div>
+          </article>
+        ))}
+      </div>
+      <div className="field-notes-footer"><span>NOTES ARE ADDED AS THE WORK EVOLVES.</span><span>OBSERVE / BUILD / DOCUMENT / REPEAT</span></div>
+    </section>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -1387,6 +1422,8 @@ export default function App() {
         <EngineeringLab />
 
         <LiveSystemTelemetry />
+
+        <FieldNotes />
 
         <section id="about" className="about-section page-wrap">
           <div className="about-left"><SectionLabel number="04">THE OPERATOR</SectionLabel><h2>BUILT BY<br /><span>CURIOSITY.</span></h2><p className="about-statement">I study Petroleum Engineering while building a parallel practice in frontend development. I enjoy shaping interfaces, testing ideas and understanding how systems work beneath the surface. My interests move between engineering, software, research and visual storytelling — connected by a habit of learning by building.</p><div className="about-note"><span>NO SHORTCUTS.</span><span>NO STATIC THINKING.</span><span>JUST THE WORK.</span></div></div>
