@@ -53,6 +53,12 @@ export default function SplashScreen({ children }) {
               <span>LOOK BEYOND THE OBVIOUS</span>
               <span className="unseen-caption-number">001 — 026</span>
             </div>
+
+            <div className="unseen-progress" aria-hidden="true">
+              <span className="unseen-progress-label">INITIALIZING EXPERIENCE</span>
+              <span className="unseen-progress-track"><i /></span>
+              <span className="unseen-progress-value">001 / 100</span>
+            </div>
           </main>
 
           <footer className="unseen-bottomline">
