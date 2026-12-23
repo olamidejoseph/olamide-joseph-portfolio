@@ -332,7 +332,7 @@ function InteractiveWorkbench({ onOpenProject }) {
             <div><p className="eyebrow">{active.type}</p><h3>{active.title}</h3><p>{active.description}</p></div>
             <div className="workbench-stack"><span>STACK / TOOLS</span><div>{active.stack.map(item => <i key={item}>{item}</i>)}</div></div>
           </div>
-          <div className="workbench-actions"><button type="button" className="button-text" onClick={() => onOpenProject(active)}>INSPECT CASE STUDY <ArrowUpRight size={15} /></button><a className="workbench-external" href={active.link || "#work"} target="_blank" rel="noreferrer">{active.linkLabel || "PROJECT DETAILS"} <ArrowUpRight size={14} /></a></div>
+          <div className="workbench-actions"><button type="button" className="button-text" onClick={() => onOpenProject(active)}>INSPECT CASE STUDY <ArrowUpRight size={15} /></button>{active.liveUrl ? <a className="workbench-external" href={active.liveUrl} target="_blank" rel="noopener noreferrer">OPEN LIVE WEBSITE <ArrowUpRight size={14} /></a> : <span className="workbench-unpublished">LIVE WEBSITE NOT PUBLISHED</span>}</div>
         </div>
       </div>
       <div className="workbench-footnote"><span>INTERACTIVE PROJECT PREVIEW</span><span>CHANGE THE SIGNAL. EXPLORE THE BUILD. ↗</span></div>
@@ -953,13 +953,16 @@ function WorkArchive({ projects, onSelect, onHome, reduceMotion }) {
       <div className="archive-filters" role="group" aria-label="Filter projects by category">{filters.map((filter) => <button type="button" key={filter} className={activeFilter===filter?"archive-filter active":"archive-filter"} aria-pressed={activeFilter===filter} onClick={()=>setActiveFilter(filter)}>{filter}<span>{filter==="ALL"?projects.length:projects.filter(p=>p.category===filter).length}</span></button>)}</div>
       <div className="archive-grid" aria-live="polite">
         {visibleProjects.map((project) => (
-          <motion.button type="button" className={`archive-card archive-card--${project.visual}`} key={project.number} onClick={() => onSelect(project)} whileHover={reduceMotion ? undefined : { y: -7 }} whileTap={{ scale: .99 }} transition={{ duration: .22 }}>
-            <div className="archive-card-visual"><ProjectVisual kind={project.visual} /><span className="archive-card-open"><ArrowUpRight size={19} /></span></div>
-            <div className="archive-card-meta"><span>{project.number} / {project.type}</span><span className="project-status"><i /> {project.status}</span></div>
-            <div className="archive-card-title"><h2>{project.title}</h2><span>VIEW CASE <ArrowUpRight size={13} /></span></div>
-            <p>{project.description}</p>
-            <div className="project-stack">{project.stack.slice(0,4).map((item) => <span key={item}>{item}</span>)}</div>
-          </motion.button>
+          <motion.div className="archive-card-wrap" key={project.number} whileHover={reduceMotion ? undefined : { y: -7 }} transition={{ duration: .22 }}>
+            <button type="button" className={`archive-card archive-card--${project.visual}`} onClick={() => onSelect(project)}>
+              <div className="archive-card-visual"><ProjectVisual kind={project.visual} /><span className="archive-card-open"><ArrowUpRight size={19} /></span></div>
+              <div className="archive-card-meta"><span>{project.number} / {project.type}</span><span className="project-status"><i /> {project.status}</span></div>
+              <div className="archive-card-title"><h2>{project.title}</h2><span>VIEW CASE <ArrowUpRight size={13} /></span></div>
+              <p>{project.description}</p>
+              <div className="project-stack">{project.stack.slice(0,4).map((item) => <span key={item}>{item}</span>)}</div>
+            </button>
+            {project.liveUrl ? <a className="archive-card-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">OPEN LIVE WEBSITE <ArrowUpRight size={14} /></a> : <span className="archive-card-unpublished">LIVE WEBSITE NOT PUBLISHED</span>}
+          </motion.div>
         ))}
       </div>
       {visibleProjects.length===0&&<p className="archive-empty">NO PROJECTS IN THIS CATEGORY YET.</p>}
@@ -1087,7 +1090,10 @@ function ProjectDetail({ project, onBack, reduceMotion }) {
           <div className="detail-fact"><span>DISCIPLINE</span><strong>{project.type}</strong></div>
           <div className="detail-fact"><span>YEAR</span><strong>{project.year || "2026"}</strong></div>
           <div className="detail-fact"><span>TOOLS / STACK</span><div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div>
-          {project.link && <a className="button-primary detail-visit" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel || "OPEN PROJECT"} <ArrowUpRight size={16} /></a>}
+          <div className="detail-project-links">
+            {project.liveUrl ? <a className="button-primary detail-visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer">OPEN LIVE WEBSITE <ArrowUpRight size={16} /></a> : <span className="detail-unpublished">LIVE WEBSITE NOT PUBLISHED</span>}
+            {project.sourceUrl && <a className="detail-source-link" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">{project.sourceLabel || "VIEW SOURCE CODE"} <ArrowUpRight size={14} /></a>}
+          </div>
         </aside>
       </div>
       <div className="detail-focus"><p className="eyebrow">02 / AREAS OF FOCUS</p><div>{(project.focus || []).map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={15} /></div>)}</div></div>
