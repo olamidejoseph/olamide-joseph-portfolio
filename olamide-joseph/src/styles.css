@@ -105,7 +105,7 @@ body { background: var(--bg); color: var(--text); transition: background .25s ea
 .cube-front { width: 64px; height: 64px; top: 25px; left: 5px; background: var(--contrast); }
 .cube-side { width: 32px; height: 64px; top: 9px; left: 69px; transform: skewY(-45deg); transform-origin: left; background: var(--panel-2); }
 .cube-top { width: 64px; height: 32px; top: -7px; left: 21px; transform: skewX(-45deg); background: var(--panel); }
-.art-center-label { position: absolute; z-index: 4; font: 9px 'IBM Plex Mono', monospace; color: var(--contrast-text); mix-blend-mode: difference; top: 51%; left: 48%; }
+.art-center-label { position: absolute; z-index: 4; font: 600 9px 'IBM Plex Mono', monospace; color: var(--contrast-text); mix-blend-mode: normal; top: 51%; left: 48%; text-shadow: 0 1px 2px rgba(0,0,0,.18); pointer-events: none; }
 .art-coordinate { position: absolute; font: 8px/1.7 'IBM Plex Mono', monospace; color: var(--muted); }
 .coord-one { top: 12%; right: 9%; }.coord-two { bottom: 10%; left: 8%; }
 .art-corner { position: absolute; width: 17px; height: 17px; border-color: var(--muted); border-style: solid; }
