@@ -1,3 +1,4 @@
+// Add a liveUrl to each project when its public website is deployed.
 export const projects = [
   {
     number: "01",
@@ -12,8 +13,9 @@ export const projects = [
     status: "SOURCE AVAILABLE",
     visual: "solaris",
     year: "2026",
-    link: "https://github.com/olamidejoseph/solaris-3d-project/tree/main/solaris-3d",
-    linkLabel: "VIEW SOURCE CODE",
+    liveUrl: "https://solaris-3d-smoky.vercel.app",
+    sourceUrl: "https://github.com/olamidejoseph/solaris-3d-project/tree/main/solaris-3d",
+    sourceLabel: "VIEW SOURCE CODE",
   },
   {
     number: "02",
@@ -28,8 +30,7 @@ export const projects = [
     status: "LIVE PROJECT",
     visual: "scout",
     year: "2026",
-    link: "https://edit-scout-ai.vercel.app/",
-    linkLabel: "OPEN LIVE PROJECT",
+    liveUrl: "https://edit-scout-ai.vercel.app",
   },
   {
     number: "03",
@@ -44,8 +45,7 @@ export const projects = [
     status: "LIVE PROJECT",
     visual: "otobong",
     year: "2026",
-    link: "https://otobong.vercel.app/",
-    linkLabel: "OPEN LIVE PROJECT",
+    liveUrl: "https://otobong.pxxl.click",
   },
   {
     number: "04",
@@ -60,8 +60,7 @@ export const projects = [
     status: "DESIGN EXPLORATION",
     visual: "mark",
     year: "2026",
-    link: "https://mark-box.vercel.app/",
-    linkLabel: "OPEN PROJECT",
+    liveUrl: "https://mark-box.vercel.app",
   },
   {
     number: "05",
@@ -76,8 +75,7 @@ export const projects = [
     status: "IN PROGRESS",
     visual: "wishlist",
     year: "2026",
-    link: "https://wishlist-omega-six.vercel.app/",
-    linkLabel: "OPEN LIVE PROJECT",
+    liveUrl: "https://wishlist-omega-six.vercel.app",
   },
   {
     number: "06",
@@ -92,8 +90,7 @@ export const projects = [
     status: "LIVE PROJECT",
     visual: "signal",
     year: "2026",
-    link: "https://whatsapp-status-web-ola.vercel.app/",
-    linkLabel: "OPEN LIVE PROJECT",
+    liveUrl: "https://whatsapp-status-web.vercel.app",
   },
   {
     number: "07",
@@ -106,6 +103,7 @@ export const projects = [
     focus: ["Information synthesis", "Research workflows", "Structured outputs"],
     stack: ["React", "Python", "LLM API"],
     status: "CONCEPT IN PROGRESS",
+    liveUrl: null,
     visual: "signal",
     year: "2026",
   },
