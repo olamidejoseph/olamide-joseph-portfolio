@@ -743,7 +743,11 @@ body { background: var(--bg); color: var(--text); transition: background .25s ea
 .detail-fact { padding: 17px 0; border-bottom: 1px solid var(--line); }
 .detail-fact > strong { display: block; margin-top: 9px; font: 500 12px 'IBM Plex Mono', monospace; line-height: 1.6; }
 .detail-fact .project-stack { margin-top: 12px; }
-.detail-visit { width: 100%; justify-content: space-between; margin-top: 22px; }
+.detail-project-links { display: grid; gap: 13px; margin-top: 22px; }
+.detail-visit { width: 100%; justify-content: space-between; margin-top: 0; }
+.detail-source-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 9px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .08em; text-decoration: none; transition: color .2s ease; }
+.detail-source-link:hover { color: var(--text); }
+.detail-unpublished { color: var(--muted); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .08em; }
 .detail-focus { padding: 65px 0; }
 .detail-focus > div { border-top: 1px solid var(--line-strong); }
 .detail-focus > div > div { display: grid; grid-template-columns: 55px 1fr 20px; align-items: center; gap: 15px; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -1601,6 +1605,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .workbench-actions .button-text { display: inline-flex; align-items: center; gap: 9px; }
 .workbench-external { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .07em; text-decoration: none; transition: color .2s ease; }
 .workbench-external:hover { color: var(--text); }
+.workbench-unpublished { color: var(--muted); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .07em; }
+.archive-card-wrap { min-width: 0; }
+.archive-card-live-link, .archive-card-unpublished { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--text); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .08em; text-decoration: none; }
+.archive-card-live-link { padding-bottom: 5px; border-bottom: 1px solid var(--line-strong); transition: gap .2s ease, color .2s ease; }
+.archive-card-live-link:hover { gap: 13px; color: var(--muted); }
+.archive-card-unpublished { color: var(--muted); }
 .workbench-footnote { display: flex; justify-content: space-between; gap: 15px; padding-top: 14px; color: var(--muted); font: 8px 'IBM Plex Mono',monospace; letter-spacing: .08em; }
 .workbench-tab:focus-visible, .workbench-actions a:focus-visible, .workbench-actions button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 @media (max-width: 760px) {
