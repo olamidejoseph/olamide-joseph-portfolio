@@ -1407,6 +1407,7 @@ export default function App() {
               <div className="art-grid">
                 <div className="art-cross cross-one" /><div className="art-cross cross-two" />
                 <div className="art-orbit orbit-large" /><div className="art-orbit orbit-medium" /><div className="art-orbit orbit-small" />
+                <div className="art-spiral-ring" aria-hidden="true" />
                 <div className="art-cube"><div className="cube-face cube-front" /><div className="cube-face cube-side" /><div className="cube-face cube-top" /></div>
                 <div className="art-center-label">B / 001</div>
                 <div className="art-coordinate coord-one">01.2941° N<br />36.8219° E</div>
