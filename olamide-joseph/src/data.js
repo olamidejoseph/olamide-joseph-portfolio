@@ -135,3 +135,38 @@ export const capabilities = [
     command: "build",
   },
 ];
+
+
+/*
+ * Update these records as you add credentials.
+ * Add a credentialUrl only when a public verification or certificate URL exists.
+ */
+export const certifications = [
+  {
+    number: "01",
+    title: "Frontend Web Development",
+    issuer: "Pioneer Yourself 50 (PY50)",
+    detail: "Frontend development training",
+    year: "UPDATE YEAR",
+    credentialId: "ADD CREDENTIAL ID",
+    credentialUrl: "",
+  },
+  {
+    number: "02",
+    title: "Research Assistant Certification",
+    issuer: "Apex Knowledge Dex",
+    detail: "Research assistance",
+    year: "UPDATE YEAR",
+    credentialId: "ADD CREDENTIAL ID",
+    credentialUrl: "",
+  },
+  {
+    number: "03",
+    title: "ADD CERTIFICATION TITLE",
+    issuer: "ADD ISSUING ORGANISATION",
+    detail: "Replace this sample entry with another completed certification.",
+    year: "YEAR",
+    credentialId: "OPTIONAL CREDENTIAL ID",
+    credentialUrl: "",
+  },
+];
