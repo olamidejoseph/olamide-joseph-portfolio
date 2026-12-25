@@ -69,7 +69,7 @@ function AmbientField() {
     y: (index * 61 + 7) % 100,
     delay: -((index * 1.7) % 18),
     duration: 13 + ((index * 7) % 15),
-    size: index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+    size: index % 7 === 0 ? 5 : index % 3 === 0 ? 4 : 3,
   }));
 
   return (
