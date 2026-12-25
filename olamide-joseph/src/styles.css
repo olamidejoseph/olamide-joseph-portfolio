@@ -2134,69 +2134,42 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* DENSE AMBIENT FIELD — fill the entire viewport with visible, living particles. */
-.ambient-field { opacity: 1; }
-.ambient-particles { position: absolute; inset: 0; z-index: 2; }
-.ambient-particle {
-  display: block;
-  visibility: visible;
-  opacity: .62;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--text) 42%, transparent);
-}
-.ambient-particle.particle-bright {
-  opacity: .98;
-  box-shadow:
-    0 0 7px color-mix(in srgb, var(--text) 85%, transparent),
-    0 0 18px color-mix(in srgb, var(--text) 48%, transparent);
-}
-@media (max-width: 700px) {
-  .ambient-field { opacity: 1; }
-  .ambient-particle { opacity: .72; }
-  .ambient-particle.particle-bright { opacity: 1; }
-}
 
-
-/* BLACKBOX DENSE PARTICLE FIELD — CSS-only dots for smooth mobile rendering. */
+/* RESTORED AMBIENT PARTICLES — sparse, scattered, quiet status-light blinking. */
 .ambient-field {
-  opacity: 1;
-  contain: strict;
+  opacity: .68;
   pointer-events: none;
 }
-.ambient-glow,
-.ambient-grid,
-.ambient-scanline,
-.ambient-field::after {
-  display: none !important;
-}
-.ambient-particles {
+.ambient-glow { opacity: .035; filter: blur(76px); }
+.ambient-grid, .ambient-scanline, .ambient-field::after { display: none !important; }
+.ambient-particles { position: absolute; inset: 0; }
+.ambient-particle {
+  display: block;
   position: absolute;
-  inset: 0;
-  opacity: .72;
-  contain: strict;
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--text) 88%, transparent) 0 1.15px, transparent 1.8px),
-    radial-gradient(circle, color-mix(in srgb, var(--text) 96%, transparent) 0 1.65px, transparent 2.35px);
-  background-size: 24px 25px, 71px 67px;
-  background-position: 1px 3px, 17px 21px;
-  animation: particle-field-pulse 5.8s ease-in-out infinite;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: var(--text);
+  opacity: .24;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--text) 22%, transparent);
+  animation: ambient-status-blink 3.8s ease-in-out var(--particle-delay) infinite;
   will-change: opacity;
 }
-@keyframes particle-field-pulse {
-  0%, 100% { opacity: .58; }
-  48% { opacity: .96; }
-  62% { opacity: .72; }
+.ambient-particle.particle-bright {
+  opacity: .4;
+  box-shadow: 0 0 5px color-mix(in srgb, var(--text) 30%, transparent);
+}
+@keyframes ambient-status-blink {
+  0%, 100% { opacity: .18; }
+  50% { opacity: .52; }
 }
 @media (max-width: 700px) {
-  .ambient-particles {
-    opacity: .82;
-    background-size: 22px 24px, 63px 61px;
-    animation-duration: 6.4s;
-  }
+  .ambient-field { opacity: .62; }
+  .ambient-particle { box-shadow: 0 0 2px color-mix(in srgb, var(--text) 18%, transparent); }
+  .ambient-particle.particle-bright { opacity: .42; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ambient-particles {
-    animation: none !important;
-    opacity: .78;
-    will-change: auto;
-  }
+  .ambient-particle { animation: none !important; opacity: .28; will-change: auto; }
 }
