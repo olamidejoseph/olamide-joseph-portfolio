@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
   --visual-bg: #e9e9e6; --visual-grid: rgba(0,0,0,.08); --shadow: rgba(0,0,0,.06);
 }
 body { background: var(--bg); color: var(--text); transition: background .25s ease, color .25s ease; }
-.app-shell { min-height: 100vh; overflow: clip; background: transparent; color: var(--text); position: relative; z-index: 1; }
+.app-shell { min-height: 100vh; overflow: clip; background: transparent; color: var(--text); position: relative; z-index: 1; isolation: isolate; }
 .noise-layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"); }
 .page-wrap { width: min(1320px, calc(100% - 88px)); margin-inline: auto; }
 .site-header {
@@ -887,20 +887,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 
-/* BLACKBOX AMBIENT EXPERIENCE — a denser field of larger living light. */
-.hero-section {
-  position: relative;
-  isolation: isolate;
-}
-.hero-section > :not(.ambient-field) {
-  position: relative;
-  z-index: 1;
-}
+/* BLACKBOX AMBIENT EXPERIENCE — one continuous, viewport-fixed environment. */
 .ambient-field {
-  position: absolute;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  transform: translateX(-50%);
+  position: fixed;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
