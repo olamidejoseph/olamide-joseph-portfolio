@@ -946,9 +946,14 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   box-shadow: 0 0 7px color-mix(in srgb, var(--text) 34%, transparent);
 }
 .ambient-particle.particle-moving {
-  animation:
-    ambient-float 26s ease-in-out var(--particle-delay) infinite,
-    ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
+  /* Particle coordinates are part of the fixed wallpaper, not page motion. */
+  animation: ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
+}
+.ambient-glow,
+.ambient-glow-two {
+  /* Keep both atmospheric light sources anchored to the same viewport composition. */
+  animation: none;
+  transform: none;
 }
 .ambient-particle.particle-bright {
   opacity: .78;
