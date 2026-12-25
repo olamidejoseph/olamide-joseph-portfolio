@@ -912,7 +912,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   opacity: .065;
   background: var(--text);
   transform: translate3d(0,0,0);
-  animation: ambient-drift 34s ease-in-out infinite alternate;
+  animation: none;
 }
 .ambient-glow-one { top: -25%; left: -18%; }
 .ambient-glow-two {
@@ -920,8 +920,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   bottom: -38%;
   width: min(60vw, 820px);
   opacity: .045;
-  animation-duration: 43s;
-  animation-delay: -17s;
+  animation: none;
 }
 .ambient-grid {
   position: absolute;
@@ -944,6 +943,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: var(--text);
   opacity: .3;
   box-shadow: 0 0 7px color-mix(in srgb, var(--text) 34%, transparent);
+}
+.ambient-particle.particle-moving {
   animation:
     ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
     ambient-twinkle var(--particle-twinkle, 4s) ease-in-out var(--particle-delay) infinite;
