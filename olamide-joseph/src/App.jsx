@@ -63,9 +63,30 @@ function getInitialTheme() {
 
 
 function AmbientField() {
+  const particles = Array.from({ length: 54 }, (_, index) => ({
+    id: index,
+    x: (index * 37 + 11) % 100,
+    y: (index * 61 + 7) % 100,
+    delay: -((index * 1.7) % 18),
+    size: index % 9 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+  }));
+
   return (
     <div className="ambient-field" aria-hidden="true">
-      <div className="ambient-particles" />
+      <div className="ambient-particles">
+        {particles.map((particle) => (
+          <span
+            key={particle.id}
+            className={`ambient-particle ${particle.id % 4 === 0 ? "particle-bright" : ""}`}
+            style={{
+              "--particle-x": `${particle.x}%`,
+              "--particle-y": `${particle.y}%`,
+              "--particle-delay": `${particle.delay}s`,
+              "--particle-size": `${particle.size}px`,
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
