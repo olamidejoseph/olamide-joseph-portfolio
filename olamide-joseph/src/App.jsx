@@ -63,7 +63,7 @@ function getInitialTheme() {
 
 
 function AmbientField() {
-  const particles = Array.from({ length: 54 }, (_, index) => ({
+  const particles = Array.from({ length: 220 }, (_, index) => ({
     id: index,
     x: (index * 37 + 11) % 100,
     y: (index * 61 + 7) % 100,

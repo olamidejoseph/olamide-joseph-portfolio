@@ -2132,3 +2132,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
     radial-gradient(ellipse 38% 42% at 2% 34%,rgba(88,122,163,.035),transparent 75%),
     radial-gradient(ellipse 42% 38% at 98% 72%,rgba(158,124,91,.035),transparent 76%);
 }
+
+
+/* DENSE AMBIENT FIELD — fill the entire viewport with visible, living particles. */
+.ambient-field { opacity: 1; }
+.ambient-particles { position: absolute; inset: 0; z-index: 2; }
+.ambient-particle {
+  display: block;
+  visibility: visible;
+  opacity: .62;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--text) 42%, transparent);
+}
+.ambient-particle.particle-bright {
+  opacity: .98;
+  box-shadow:
+    0 0 7px color-mix(in srgb, var(--text) 85%, transparent),
+    0 0 18px color-mix(in srgb, var(--text) 48%, transparent);
+}
+@media (max-width: 700px) {
+  .ambient-field { opacity: 1; }
+  .ambient-particle { opacity: .72; }
+  .ambient-particle.particle-bright { opacity: 1; }
+}
