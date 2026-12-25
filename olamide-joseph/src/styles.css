@@ -2154,3 +2154,49 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .ambient-particle { opacity: .72; }
   .ambient-particle.particle-bright { opacity: 1; }
 }
+
+
+/* BLACKBOX DENSE PARTICLE FIELD — CSS-only dots for smooth mobile rendering. */
+.ambient-field {
+  opacity: 1;
+  contain: strict;
+  pointer-events: none;
+}
+.ambient-glow,
+.ambient-grid,
+.ambient-scanline,
+.ambient-field::after {
+  display: none !important;
+}
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  opacity: .72;
+  contain: strict;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--text) 88%, transparent) 0 1.15px, transparent 1.8px),
+    radial-gradient(circle, color-mix(in srgb, var(--text) 96%, transparent) 0 1.65px, transparent 2.35px);
+  background-size: 24px 25px, 71px 67px;
+  background-position: 1px 3px, 17px 21px;
+  animation: particle-field-pulse 5.8s ease-in-out infinite;
+  will-change: opacity;
+}
+@keyframes particle-field-pulse {
+  0%, 100% { opacity: .58; }
+  48% { opacity: .96; }
+  62% { opacity: .72; }
+}
+@media (max-width: 700px) {
+  .ambient-particles {
+    opacity: .82;
+    background-size: 22px 24px, 63px 61px;
+    animation-duration: 6.4s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-particles {
+    animation: none !important;
+    opacity: .78;
+    will-change: auto;
+  }
+}
