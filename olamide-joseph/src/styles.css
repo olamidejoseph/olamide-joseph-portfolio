@@ -2176,3 +2176,41 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .ambient-particle { animation: none !important; opacity: .7 !important; }
 }
+
+
+/* RESTORE THE SITE-WIDE BLINKING PARTICLE FIELD */
+.ambient-field {
+  contain: none !important;
+  opacity: 1 !important;
+}
+.ambient-particles {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  overflow: hidden !important;
+}
+.ambient-particle {
+  display: block !important;
+  visibility: visible !important;
+  background: var(--text) !important;
+  opacity: .72 !important;
+  box-shadow: 0 0 4px color-mix(in srgb, var(--text) 48%, transparent) !important;
+  animation: ambient-dot-blink-restore 2.9s ease-in-out var(--particle-delay) infinite !important;
+  will-change: opacity !important;
+}
+.ambient-particle.particle-bright {
+  opacity: .96 !important;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--text) 72%, transparent) !important;
+}
+@keyframes ambient-dot-blink-restore {
+  0%, 100% { opacity: .18; }
+  45% { opacity: .98; }
+  65% { opacity: .58; }
+}
+@media (max-width: 700px) {
+  .ambient-field { opacity: .96 !important; }
+  .ambient-particle { animation-duration: 3.4s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-particle { animation: none !important; opacity: .78 !important; }
+}

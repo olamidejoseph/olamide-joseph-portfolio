@@ -1705,3 +1705,34 @@
 @media (prefers-reduced-motion: reduce) {
   .unseen-screen::before { animation: none !important; opacity: .68 !important; }
 }
+
+
+/* RESTORE THE ROTATING + BLINKING SPLASH PARTICLE FIELD */
+.unseen-screen::before {
+  inset: -22% !important;
+  opacity: .82 !important;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.98) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.72) 0 .9px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 50%, transparent 0 35%, rgba(255,255,255,.075) 35.2%, transparent 35.55%, transparent 49%, rgba(255,255,255,.05) 49.2%, transparent 49.55%) !important;
+  background-size: 67px 67px, 109px 109px, 100% 100% !important;
+  animation: unseen-particle-rotation 58s linear infinite, unseen-dot-pulse 3.1s ease-in-out infinite alternate !important;
+  transform-origin: 50% 50% !important;
+}
+@keyframes unseen-particle-rotation {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1); }
+}
+@keyframes unseen-dot-pulse {
+  from { opacity: .42; }
+  to { opacity: .92; }
+}
+@media (max-width: 700px) {
+  .unseen-screen::before {
+    inset: -18% !important;
+    background-size: 58px 58px, 97px 97px, 100% 100% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-screen::before { animation: none !important; opacity: .76 !important; }
+}
