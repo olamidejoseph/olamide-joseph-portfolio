@@ -1354,8 +1354,8 @@ export default function App() {
 
   return (
     <>
-      <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <AmbientField />
+      <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <InteractionLayer />
       <div className="noise-layer" aria-hidden="true" />
