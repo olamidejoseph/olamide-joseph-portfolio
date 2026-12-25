@@ -895,7 +895,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   pointer-events: none;
   isolation: isolate;
   contain: strict;
-  opacity: 1;
+  opacity: .78;
 }
 .app-shell > header,
 .app-shell > main,
@@ -946,8 +946,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 .ambient-particle.particle-moving {
   animation:
-    ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
-    ambient-twinkle var(--particle-twinkle, 4s) ease-in-out var(--particle-delay) infinite;
+    ambient-float 26s ease-in-out var(--particle-delay) infinite,
+    ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
 }
 .ambient-particle.particle-bright {
   opacity: .78;
@@ -956,13 +956,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     0 0 17px color-mix(in srgb, var(--text) 48%, transparent);
 }
 .ambient-scanline {
-  position: absolute;
-  inset: -100% 0 auto;
-  height: 42%;
-  opacity: .075;
-  background: linear-gradient(180deg, transparent, var(--text), transparent);
-  transform: translateY(-100%);
-  animation: ambient-scan 32s linear infinite;
+  display: none;
 }
 @keyframes ambient-float {
   0%, 100% { transform: translate3d(0, 0, 0) scale(.82); }
