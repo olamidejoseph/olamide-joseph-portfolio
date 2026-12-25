@@ -63,12 +63,13 @@ function getInitialTheme() {
 
 
 function AmbientField() {
-  // A seeded distribution keeps the field visually stable between renders.
-  const particles = Array.from({ length: 420 }, (_, index) => {
+  // A seeded, re-mixed distribution keeps the field stable while
+  // spreading the denser particle set across fresh positions.
+  const particles = Array.from({ length: 840 }, (_, index) => {
     const seed = index + 1;
-    const randomA = (Math.sin(seed * 127.1) * 43758.5453) % 1;
-    const randomB = (Math.sin(seed * 269.5) * 19341.713) % 1;
-    const randomC = (Math.sin(seed * 419.2) * 73129.117) % 1;
+    const randomA = (Math.sin(seed * 157.7 + 31.4) * 43758.5453) % 1;
+    const randomB = (Math.sin(seed * 293.3 + 17.8) * 19341.713) % 1;
+    const randomC = (Math.sin(seed * 431.9 + 73.2) * 73129.117) % 1;
     const unit = (value) => value - Math.floor(value);
 
     return {
