@@ -63,14 +63,24 @@ function getInitialTheme() {
 
 
 function AmbientField() {
-  const particles = Array.from({ length: 34 }, (_, index) => ({
-    id: index,
-    x: (index * 37 + 11) % 100,
-    y: (index * 61 + 7) % 100,
-    delay: -((index * 1.7) % 18),
-    duration: 13 + ((index * 7) % 15),
-    size: index % 7 === 0 ? 5 : index % 3 === 0 ? 4 : 3,
-  }));
+  // A seeded distribution keeps the field visually stable between renders.
+  const particles = Array.from({ length: 210 }, (_, index) => {
+    const seed = index + 1;
+    const randomA = (Math.sin(seed * 127.1) * 43758.5453) % 1;
+    const randomB = (Math.sin(seed * 269.5) * 19341.713) % 1;
+    const randomC = (Math.sin(seed * 419.2) * 73129.117) % 1;
+    const unit = (value) => value - Math.floor(value);
+
+    return {
+      id: index,
+      x: unit(randomA) * 98 + 1,
+      y: unit(randomB) * 98 + 1,
+      delay: -(unit(randomC) * 16),
+      duration: 16 + unit(Math.sin(seed * 91.7) * 17321.9) * 26,
+      size: index % 19 === 0 ? 3 : index % 5 === 0 ? 2 : 1,
+      bright: index % 9 === 0,
+    };
+  });
 
   return (
     <div className="ambient-field" aria-hidden="true">
@@ -81,7 +91,7 @@ function AmbientField() {
         {particles.map((particle) => (
           <span
             key={particle.id}
-            className={`ambient-particle ${particle.id % 5 === 0 ? "particle-bright" : ""}`}
+            className={`ambient-particle ${particle.bright ? "particle-bright" : ""}`}
             style={{
               "--particle-x": `${particle.x}%`,
               "--particle-y": `${particle.y}%`,
@@ -96,7 +106,6 @@ function AmbientField() {
     </div>
   );
 }
-
 function InteractionLayer() {
   const cursorRef = useRef(null);
 
