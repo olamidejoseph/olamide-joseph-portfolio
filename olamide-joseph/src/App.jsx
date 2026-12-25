@@ -62,37 +62,36 @@ function getInitialTheme() {
 }
 
 
+const AMBIENT_PARTICLES = Array.from({ length: 840 }, (_, index) => {
+  const seed = index + 1;
+  const randomA = (Math.sin(seed * 157.7 + 31.4) * 43758.5453) % 1;
+  const randomB = (Math.sin(seed * 293.3 + 17.8) * 19341.713) % 1;
+  const randomC = (Math.sin(seed * 431.9 + 73.2) * 73129.117) % 1;
+  const unit = (value) => value - Math.floor(value);
+
+  return {
+    id: index,
+    x: unit(randomA) * 98 + 1,
+    y: unit(randomB) * 98 + 1,
+    delay: -(unit(randomC) * 16),
+    duration: 16 + unit(Math.sin(seed * 91.7) * 17321.9) * 26,
+    size: index % 23 === 0 ? 5 : index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+    bright: index % 7 === 0,
+    moving: index % 12 === 0,
+  };
+});
+
 function AmbientField() {
-  // A seeded, re-mixed distribution keeps the field stable while
-  // spreading the denser particle set across fresh positions.
-  const particles = Array.from({ length: 840 }, (_, index) => {
-    const seed = index + 1;
-    const randomA = (Math.sin(seed * 157.7 + 31.4) * 43758.5453) % 1;
-    const randomB = (Math.sin(seed * 293.3 + 17.8) * 19341.713) % 1;
-    const randomC = (Math.sin(seed * 431.9 + 73.2) * 73129.117) % 1;
-    const unit = (value) => value - Math.floor(value);
-
-    return {
-      id: index,
-      x: unit(randomA) * 98 + 1,
-      y: unit(randomB) * 98 + 1,
-      delay: -(unit(randomC) * 16),
-      duration: 16 + unit(Math.sin(seed * 91.7) * 17321.9) * 26,
-      size: index % 23 === 0 ? 5 : index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
-      bright: index % 7 === 0,
-    };
-  });
-
   return (
     <div className="ambient-field" aria-hidden="true">
       <div className="ambient-glow ambient-glow-one" />
       <div className="ambient-glow ambient-glow-two" />
       <div className="ambient-grid" />
       <div className="ambient-particles">
-        {particles.map((particle) => (
+        {AMBIENT_PARTICLES.map((particle) => (
           <span
             key={particle.id}
-            className={`ambient-particle ${particle.bright ? "particle-bright" : ""}`}
+            className={`ambient-particle ${particle.bright ? "particle-bright" : ""} ${particle.moving ? "particle-moving" : ""}`}
             style={{
               "--particle-x": `${particle.x}%`,
               "--particle-y": `${particle.y}%`,
@@ -251,7 +250,7 @@ function InteractionLayer() {
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress, { passive: true });
-    document.addEventListener("pointermove", move, { passive: true });
+    if (finePointer) document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("pointerdown", click);
     return () => {
@@ -261,7 +260,7 @@ function InteractionLayer() {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
-      document.removeEventListener("pointermove", move);
+      if (finePointer) document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);
       document.removeEventListener("pointerdown", click);
       resetMagnet();
@@ -1128,31 +1127,62 @@ function LiveSystemTelemetry() {
   const startedAt = useRef(Date.now());
 
   useEffect(() => {
-    const update = () => {
+    let scrollTimer = null;
+
+    const updateScrollDepth = () => {
       const root = document.documentElement;
       const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
-      setScrollDepth(Math.min(100, Math.round((window.scrollY / maxScroll) * 100)));
-      setViewport({ width: window.innerWidth, height: window.innerHeight });
-      const sections = [...document.querySelectorAll("main section[id], main section")];
-      const current = sections.reduce((best, section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= window.innerHeight * 0.42 && rect.bottom > 0 ? section : best;
-      }, null);
-      setActiveSection((current?.id || "HOME").replace(/-/g, " ").toUpperCase());
+      const nextDepth = Math.min(100, Math.round((window.scrollY / maxScroll) * 100));
+      setScrollDepth((current) => current === nextDepth ? current : nextDepth);
     };
+
+    const scheduleScrollUpdate = () => {
+      if (scrollTimer !== null) return;
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = null;
+        updateScrollDepth();
+      }, 120);
+    };
+
+    const updateViewport = () => {
+      const nextViewport = { width: window.innerWidth, height: window.innerHeight };
+      setViewport((current) =>
+        current.width === nextViewport.width && current.height === nextViewport.height
+          ? current
+          : nextViewport
+      );
+      updateScrollDepth();
+    };
+
+    const sections = document.querySelectorAll("main section[id]");
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const nextSection = (visible.target.id || "HOME").replace(/-/g, " ").toUpperCase();
+      setActiveSection((current) => current === nextSection ? current : nextSection);
+    }, { threshold: [0.1, 0.25, 0.5, 0.75], rootMargin: "-12% 0px -28% 0px" });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+    updateViewport();
+
     const tick = () => {
       setElapsed(Math.floor((Date.now() - startedAt.current) / 1000));
       setClock(new Date());
     };
-    update();
     tick();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", updateViewport, { passive: true });
     const timer = window.setInterval(tick, 1000);
+
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", scheduleScrollUpdate);
+      window.removeEventListener("resize", updateViewport);
       window.clearInterval(timer);
+      if (scrollTimer !== null) window.clearTimeout(scrollTimer);
+      sectionObserver.disconnect();
     };
   }, []);
 
@@ -1191,7 +1221,6 @@ function LiveSystemTelemetry() {
     </section>
   );
 }
-
 
 const FIELD_NOTES = [
   { id:"01", category:"BUILD LOG", filter:"software", title:"A portfolio should behave like a system.", date:"FIELD NOTE / 01", excerpt:"The shift was from presenting projects as static tiles to connecting the work: a System Map, project case files and an interactive engineering sandbox. Each layer should explain something, not just decorate the page.", tags:["React","Interaction design","Systems thinking"] },
