@@ -2244,3 +2244,38 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .status-dot, .art-live i, .ai-connection-dot { animation: none !important; }
   .ambient-field { opacity: .28; }
 }
+
+
+/* AMBIENT VISIBILITY FIX — keep the field clearly visible on mobile and
+   devices that request reduced motion. Motion may stop; the particles remain. */
+.ambient-field {
+  opacity: .88 !important;
+  contain: layout style !important;
+}
+.ambient-particle {
+  opacity: .58 !important;
+  background: var(--text) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bg) 22%, transparent),
+    0 0 8px color-mix(in srgb, var(--text) 28%, transparent) !important;
+}
+.ambient-particle.particle-bright {
+  opacity: .92 !important;
+  box-shadow:
+    0 0 2px color-mix(in srgb, var(--text) 75%, transparent),
+    0 0 14px color-mix(in srgb, var(--text) 58%, transparent) !important;
+}
+@media (max-width: 700px) {
+  .ambient-field { opacity: .82 !important; }
+  .ambient-particle { opacity: .66 !important; }
+  .ambient-particle.particle-bright { opacity: .96 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-field { opacity: .88 !important; }
+  .ambient-particle,
+  .ambient-particle.particle-bright {
+    animation: none !important;
+    opacity: .68 !important;
+  }
+  .ambient-particle.particle-bright { opacity: .98 !important; }
+}
