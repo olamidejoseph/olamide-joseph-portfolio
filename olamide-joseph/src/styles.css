@@ -912,7 +912,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   opacity: .065;
   background: var(--text);
   transform: translate3d(0,0,0);
-  animation: none;
+  animation: ambient-drift 28s ease-in-out infinite alternate;
 }
 .ambient-glow-one { top: -25%; left: -18%; }
 .ambient-glow-two {
@@ -920,7 +920,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   bottom: -38%;
   width: min(60vw, 820px);
   opacity: .045;
-  animation: none;
+  animation-duration: 36s;
+  animation-delay: -11s;
 }
 .ambient-grid {
   position: absolute;
@@ -945,7 +946,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   box-shadow: 0 0 7px color-mix(in srgb, var(--text) 34%, transparent);
 }
 .ambient-particle.particle-moving {
-  animation: none;
+  animation:
+    ambient-float 26s ease-in-out var(--particle-delay) infinite,
+    ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
 }
 .ambient-particle.particle-bright {
   opacity: .78;
@@ -954,7 +957,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     0 0 17px color-mix(in srgb, var(--text) 48%, transparent);
 }
 .ambient-scanline {
-  display: none;
+  position: absolute;
+  inset: -100% 0 auto;
+  height: 45%;
+  opacity: .12;
+  background: linear-gradient(180deg, transparent, var(--text), transparent);
+  transform: translateY(-100%);
+  animation: ambient-scan 24s linear infinite;
 }
 @keyframes ambient-float {
   0%, 100% { transform: translate3d(0, 0, 0) scale(.82); }
