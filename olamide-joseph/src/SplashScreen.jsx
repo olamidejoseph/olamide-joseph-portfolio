@@ -59,7 +59,13 @@ export default function SplashScreen({ children }) {
               </span>
             </div>
 
-            <div className="unseen-depth-line">THERE’S MORE BENEATH THE SURFACE.</div>
+            <div className="unseen-depth-scene" aria-label="There’s more beneath the surface">
+              <span className="unseen-drop" aria-hidden="true" />
+              <span className="unseen-impact unseen-impact--one" aria-hidden="true" />
+              <span className="unseen-impact unseen-impact--two" aria-hidden="true" />
+              <span className="unseen-impact unseen-impact--three" aria-hidden="true" />
+              <div className="unseen-depth-line">THERE’S MORE BENEATH THE SURFACE.</div>
+            </div>
 
             <div className="unseen-caption">
               <span className="unseen-caption-rule" />
