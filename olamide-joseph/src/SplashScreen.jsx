@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import "./splashscreen.css";
 
+const fallingDrops = Array.from({ length: 26 }, (_, index) => ({
+  id: index,
+  x: (index * 41 + 7) % 100,
+  delay: 0.12 + ((index * 17) % 23) / 20,
+  duration: 1.15 + ((index * 13) % 18) / 10,
+  size: index % 6 === 0 ? 5 : index % 3 === 0 ? 4 : 3,
+}));
+
 export default function SplashScreen({ children }) {
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
@@ -26,6 +34,21 @@ export default function SplashScreen({ children }) {
           aria-label="Entering Olamide Joseph"
         >
           <div className="unseen-grain" aria-hidden="true" />
+          <div className="unseen-rain" aria-hidden="true">
+            {fallingDrops.map((drop) => (
+              <span
+                className="unseen-rain-drop"
+                key={drop.id}
+                style={{
+                  "--drop-x": `${drop.x}%`,
+                  "--drop-delay": `${drop.delay}s`,
+                  "--drop-duration": `${drop.duration}s`,
+                  "--drop-size": `${drop.size}px`,
+                }}
+              />
+            ))}
+          </div>
+
           <header className="unseen-topline">
             <span className="unseen-brand"><i /> OLAMIDE JOSEPH</span>
             <span className="unseen-edition">AN EXPLORATION OF WHAT LIES BENEATH</span>
@@ -33,23 +56,6 @@ export default function SplashScreen({ children }) {
           </header>
 
           <main className="unseen-stage">
-            <div className="unseen-crystal" aria-hidden="true">
-              <span className="crystal-frame crystal-frame--outer" />
-              <span className="crystal-frame crystal-frame--middle" />
-              <span className="crystal-frame crystal-frame--inner" />
-              <span className="crystal-axis crystal-axis--horizontal" />
-              <span className="crystal-axis crystal-axis--vertical" />
-              <span className="crystal-axis crystal-axis--diagonal-a" />
-              <span className="crystal-axis crystal-axis--diagonal-b" />
-              <i className="crystal-node crystal-node--one" />
-              <i className="crystal-node crystal-node--two" />
-              <i className="crystal-node crystal-node--three" />
-              <i className="crystal-node crystal-node--four" />
-              <i className="crystal-star crystal-star--one" />
-              <i className="crystal-star crystal-star--two" />
-              <i className="crystal-star crystal-star--three" />
-              <span className="crystal-core" />
-            </div>
             <div className="unseen-index"><span>01</span> / A STUDY IN POSSIBILITY</div>
 
             <div className="unseen-typography" aria-label="Not everything is visible">
@@ -62,7 +68,7 @@ export default function SplashScreen({ children }) {
             </div>
 
             <div className="unseen-depth-scene" aria-label="There’s more beneath the surface">
-              <span className="unseen-drop" aria-hidden="true" />
+              <span className="unseen-surface" aria-hidden="true" />
               <span className="unseen-impact unseen-impact--one" aria-hidden="true" />
               <span className="unseen-impact unseen-impact--two" aria-hidden="true" />
               <span className="unseen-impact unseen-impact--three" aria-hidden="true" />
@@ -87,9 +93,6 @@ export default function SplashScreen({ children }) {
             <span className="unseen-enter">AN OPENING INTO THE UNSEEN <b>↗</b></span>
             <span>PLEASE ENTER</span>
           </footer>
-
-          <div className="unseen-curtain unseen-curtain--left" />
-          <div className="unseen-curtain unseen-curtain--right" />
         </div>
       )}
     </>
