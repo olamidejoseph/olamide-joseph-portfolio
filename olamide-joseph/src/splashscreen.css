@@ -1736,3 +1736,35 @@
 @media (prefers-reduced-motion: reduce) {
   .unseen-screen::before { animation: none !important; opacity: .76 !important; }
 }
+
+
+/* SPLASH CLEANUP — remove the particle dots and restore the crystal's motion. */
+.unseen-screen::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+}
+.unseen-crystal {
+  animation: crystal-arrive 1.5s .35s cubic-bezier(.2,.8,.2,1) forwards !important;
+  will-change: transform, opacity !important;
+}
+.crystal-frame--outer {
+  animation: crystal-rotate 48s linear infinite !important;
+}
+.crystal-frame--middle {
+  animation: crystal-counter-rotate 38s linear infinite !important;
+}
+.crystal-node,
+.crystal-star {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-crystal,
+  .crystal-frame--outer,
+  .crystal-frame--middle {
+    animation: none !important;
+  }
+  .unseen-crystal { opacity: .68 !important; }
+}
