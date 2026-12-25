@@ -1354,7 +1354,6 @@ export default function App() {
 
   return (
     <>
-      <AmbientField />
       <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <InteractionLayer />
@@ -1417,6 +1416,7 @@ export default function App() {
         {activeView === "contact" ? <ContactPage onBack={() => navigate("#contact")} /> : activeView === "work" ? (selectedProject ? <ProjectDetail project={selectedProject} onBack={() => setSelectedProject(null)} reduceMotion={reduceMotion} /> : <WorkArchive projects={projects} onSelect={setSelectedProject} onHome={() => navigate("#top")} reduceMotion={reduceMotion} />) : (
         <>
         <section className="hero-section page-wrap">
+          <AmbientField />
           <div className="hero-topline"><span><span className="status-dot" /> INDEPENDENT DIGITAL SYSTEMS</span><span>PORTFOLIO / 2026</span></div>
           <div className="hero-grid">
             <div className="hero-copy">
