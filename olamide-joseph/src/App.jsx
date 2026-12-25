@@ -64,7 +64,7 @@ function getInitialTheme() {
 
 function AmbientField() {
   // A seeded distribution keeps the field visually stable between renders.
-  const particles = Array.from({ length: 210 }, (_, index) => {
+  const particles = Array.from({ length: 420 }, (_, index) => {
     const seed = index + 1;
     const randomA = (Math.sin(seed * 127.1) * 43758.5453) % 1;
     const randomB = (Math.sin(seed * 269.5) * 19341.713) % 1;
@@ -77,8 +77,8 @@ function AmbientField() {
       y: unit(randomB) * 98 + 1,
       delay: -(unit(randomC) * 16),
       duration: 16 + unit(Math.sin(seed * 91.7) * 17321.9) * 26,
-      size: index % 19 === 0 ? 3 : index % 5 === 0 ? 2 : 1,
-      bright: index % 9 === 0,
+      size: index % 23 === 0 ? 5 : index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+      bright: index % 7 === 0,
     };
   });
 
