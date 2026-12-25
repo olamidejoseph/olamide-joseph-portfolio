@@ -894,8 +894,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   overflow: hidden;
   pointer-events: none;
   isolation: isolate;
-  contain: strict;
-  opacity: .78;
+  opacity: .88;
 }
 .app-shell > header,
 .app-shell > main,
@@ -942,15 +941,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   height: var(--particle-size);
   border-radius: 50%;
   background: var(--text);
-  opacity: .24;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent);
+  opacity: .42;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--text) 26%, transparent);
   animation:
     ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
-    ambient-tone 7s steps(1, end) var(--particle-delay) infinite;
+    ambient-tone 5.2s steps(1, end) var(--particle-delay) infinite;
 }
 .ambient-particle.particle-bright {
-  opacity: .48;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--text) 38%, transparent);
+  opacity: .82;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--text) 72%, transparent),
+    0 0 20px color-mix(in srgb, var(--text) 30%, transparent);
 }
 .ambient-scanline {
   position: absolute;
@@ -968,8 +968,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   75% { transform: translate3d(-17px, -12px, 0) scale(1.18); }
 }
 @keyframes ambient-tone {
-  0%, 46%, 100% { filter: brightness(1); }
-  50%, 94% { filter: brightness(.38); }
+  0%, 38%, 100% { filter: brightness(1); opacity: .55; }
+  42%, 62% { filter: brightness(1.8); opacity: 1; }
+  66%, 92% { filter: brightness(.65); opacity: .32; }
 }
 @keyframes ambient-drift {
   from { transform: translate3d(0, 0, 0) scale(.9); }
@@ -1039,44 +1040,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 
-/* AMBIENT EXPERIENCE — clearer first-impression presence, still restrained. */
-.ambient-field { opacity: .94; }
-.ambient-glow {
-  filter: blur(76px);
-  opacity: .105;
-}
-.ambient-glow-one { animation-duration: 19s; }
-.ambient-glow-two {
-  opacity: .075;
-  animation-duration: 24s;
-}
-.ambient-grid {
-  opacity: .16;
-  background-size: 82px 82px;
-}
-.ambient-particle {
-  opacity: .42;
-  box-shadow: 0 0 7px color-mix(in srgb, var(--text) 26%, transparent);
-  animation:
-    ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
-    ambient-tone 5.2s steps(1, end) var(--particle-delay) infinite;
-}
-.ambient-particle.particle-bright {
-  opacity: .82;
-  box-shadow:
-    0 0 8px color-mix(in srgb, var(--text) 72%, transparent),
-    0 0 20px color-mix(in srgb, var(--text) 30%, transparent);
-}
-.ambient-scanline {
-  opacity: .19;
-  height: 54%;
-  animation-duration: 17s;
-}
-@keyframes ambient-tone {
-  0%, 38%, 100% { filter: brightness(1); opacity: .55; }
-  42%, 62% { filter: brightness(1.8); opacity: 1; }
-  66%, 92% { filter: brightness(.65); opacity: .32; }
-}
 .footer-brand {
   display: inline-flex;
   align-items: center;
@@ -1096,17 +1059,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 .footer-brand .brand-word span { margin-left: 4px; }
 @media (max-width: 700px) {
-  .ambient-field { opacity: .78; }
-  .ambient-glow { filter: blur(58px); opacity: .09; }
-  .ambient-grid { opacity: .11; }
-  .ambient-particle { opacity: .48; }
-  .ambient-particle.particle-bright { opacity: .9; }
   .site-footer { flex-wrap: wrap; padding: 18px 0; }
   .footer-brand { flex: 1 1 100%; margin-bottom: 5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ambient-field { opacity: .38; }
-  .ambient-glow, .ambient-particle, .ambient-scanline { animation: none !important; }
 }
 
 
@@ -2131,151 +2085,4 @@ button, a { -webkit-tap-highlight-color: transparent; }
     radial-gradient(ellipse 72% 36% at 50% 0%,rgba(30,42,58,.035),transparent 72%),
     radial-gradient(ellipse 38% 42% at 2% 34%,rgba(88,122,163,.035),transparent 75%),
     radial-gradient(ellipse 42% 38% at 98% 72%,rgba(158,124,91,.035),transparent 76%);
-}
-
-/* BLACKBOX AMBIENT EXPERIENCE — restored original 34-particle site-wide layer. */
-.ambient-field {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-  isolation: isolate;
-  contain: strict;
-  opacity: .78;
-}
-.app-shell > header,
-.app-shell > main,
-.app-shell > footer {
-  position: relative;
-  z-index: 2;
-}
-.ambient-glow {
-  position: absolute;
-  width: min(52vw, 700px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .055;
-  background: var(--text);
-  transform: translate3d(0,0,0);
-  animation: ambient-drift 28s ease-in-out infinite alternate;
-}
-.ambient-glow-one { top: -25%; left: -18%; }
-.ambient-glow-two {
-  right: -22%;
-  bottom: -38%;
-  width: min(60vw, 820px);
-  opacity: .04;
-  animation-duration: 36s;
-  animation-delay: -11s;
-}
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  opacity: .12;
-  background-image:
-    linear-gradient(to right, var(--text) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--text) 1px, transparent 1px);
-  background-size: 92px 92px;
-  mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, transparent 76%);
-}
-.ambient-particles { position: absolute; inset: 0; }
-.ambient-particle {
-  position: absolute;
-  left: var(--particle-x);
-  top: var(--particle-y);
-  width: var(--particle-size);
-  height: var(--particle-size);
-  border-radius: 50%;
-  background: var(--text);
-  opacity: .24;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent);
-  animation:
-    ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
-    ambient-tone 7s steps(1, end) var(--particle-delay) infinite;
-}
-.ambient-particle.particle-bright {
-  opacity: .48;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--text) 38%, transparent);
-}
-.ambient-scanline {
-  position: absolute;
-  inset: -100% 0 auto;
-  height: 45%;
-  opacity: .12;
-  background: linear-gradient(180deg, transparent, var(--text), transparent);
-  transform: translateY(-100%);
-  animation: ambient-scan 24s linear infinite;
-}
-@keyframes ambient-float {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(.78); }
-  25% { transform: translate3d(12px, -18px, 0) scale(1.12); }
-  50% { transform: translate3d(-8px, -32px, 0) scale(.9); }
-  75% { transform: translate3d(-17px, -12px, 0) scale(1.18); }
-}
-@keyframes ambient-tone {
-  0%, 46%, 100% { filter: brightness(1); }
-  50%, 94% { filter: brightness(.38); }
-}
-@keyframes ambient-drift {
-  from { transform: translate3d(0, 0, 0) scale(.9); }
-  to { transform: translate3d(12vw, 9vh, 0) scale(1.12); }
-}
-@keyframes ambient-scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(340vh); }
-}
-.status-dot, .art-live i, .ai-connection-dot {
-  animation: ambient-status-pulse 3.8s ease-in-out infinite;
-}
-@keyframes ambient-status-pulse {
-  0%, 100% { opacity: .65; box-shadow: 0 0 0 0 color-mix(in srgb, var(--text) 0%, transparent); }
-  50% { opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--text) 8%, transparent); }
-}
-@media (max-width: 700px) {
-  .ambient-field { opacity: .56; }
-  .ambient-grid { background-size: 72px 72px; opacity: .08; }
-  .ambient-glow { filter: blur(65px); }
-  .ambient-scanline { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ambient-glow, .ambient-particle, .ambient-scanline,
-  .status-dot, .art-live i, .ai-connection-dot { animation: none !important; }
-  .ambient-field { opacity: .28; }
-}
-
-
-/* AMBIENT VISIBILITY FIX — keep the field clearly visible on mobile and
-   devices that request reduced motion. Motion may stop; the particles remain. */
-.ambient-field {
-  opacity: .88 !important;
-  contain: layout style !important;
-}
-.ambient-particle {
-  opacity: .58 !important;
-  background: var(--text) !important;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--bg) 22%, transparent),
-    0 0 8px color-mix(in srgb, var(--text) 28%, transparent) !important;
-}
-.ambient-particle.particle-bright {
-  opacity: .92 !important;
-  box-shadow:
-    0 0 2px color-mix(in srgb, var(--text) 75%, transparent),
-    0 0 14px color-mix(in srgb, var(--text) 58%, transparent) !important;
-}
-@media (max-width: 700px) {
-  .ambient-field { opacity: .82 !important; }
-  .ambient-particle { opacity: .66 !important; }
-  .ambient-particle.particle-bright { opacity: .96 !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ambient-field { opacity: .88 !important; }
-  .ambient-particle,
-  .ambient-particle.particle-bright {
-    animation: none !important;
-    opacity: .68 !important;
-  }
-  .ambient-particle.particle-bright { opacity: .98 !important; }
 }
