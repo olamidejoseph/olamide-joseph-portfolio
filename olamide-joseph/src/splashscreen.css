@@ -1530,3 +1530,119 @@
   }
   .unseen-site { opacity: 1 !important; }
 }
+
+
+/* MONOCHROME MOTION FIELD — luminous, layered, and alive without leaving the
+   portfolio's black-and-white identity. */
+.unseen-screen {
+  background-color: #020203 !important;
+  background-image:
+    radial-gradient(ellipse 42% 38% at 18% 22%, rgba(245,248,255,.16), transparent 72%),
+    radial-gradient(ellipse 34% 46% at 83% 30%, rgba(190,202,220,.13), transparent 70%),
+    radial-gradient(ellipse 48% 34% at 58% 88%, rgba(255,255,255,.11), transparent 72%),
+    radial-gradient(ellipse 70% 70% at 50% 50%, rgba(42,46,54,.32), transparent 76%),
+    linear-gradient(135deg, #08090b 0%, #030304 48%, #101114 100%) !important;
+  background-size: 145% 145%, 155% 155%, 160% 160%, 130% 130%, 100% 100% !important;
+  animation: unseen-arrive .65s ease both, unseen-light-drift 16s ease-in-out 1s infinite alternate !important;
+}
+.unseen-screen::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: -12% !important;
+  opacity: .72 !important;
+  pointer-events: none !important;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.78) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,255,255,.48) 0 .8px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 50%, transparent 0 34%, rgba(255,255,255,.08) 34.15%, transparent 34.5%, transparent 48%, rgba(255,255,255,.055) 48.15%, transparent 48.5%),
+    linear-gradient(118deg, transparent 34%, rgba(255,255,255,.045) 48%, transparent 58%);
+  background-size: 83px 83px, 137px 137px, 100% 100%, 100% 100%;
+  background-position: 0 0, 37px 51px, center, center;
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 12%, rgba(0,0,0,.85) 58%, transparent 92%);
+  animation: unseen-particle-drift 28s linear infinite, unseen-field-breathe 7s ease-in-out infinite alternate !important;
+  transform: none !important;
+}
+.unseen-screen::after {
+  z-index: 1 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), rgba(255,255,255,.16), transparent) !important;
+  box-shadow: 0 0 18px rgba(255,255,255,.24), 0 0 55px rgba(255,255,255,.1) !important;
+}
+.unseen-grain {
+  z-index: 1 !important;
+  opacity: .12 !important;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E") !important;
+}
+.unseen-grain::before,
+.unseen-grain::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: clamp(170px, 28vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(2px);
+}
+.unseen-grain::before {
+  top: 7%;
+  left: -9%;
+  background: radial-gradient(circle at 42% 42%, rgba(255,255,255,.2), rgba(220,228,240,.07) 28%, rgba(255,255,255,.018) 52%, transparent 70%);
+  box-shadow: inset -18px -20px 65px rgba(255,255,255,.055), 0 0 90px rgba(255,255,255,.045);
+  animation: unseen-orb-float-a 13s ease-in-out infinite alternate;
+}
+.unseen-grain::after {
+  right: -7%;
+  bottom: -16%;
+  width: clamp(210px, 34vw, 510px);
+  background: radial-gradient(circle at 48% 42%, rgba(255,255,255,.15), rgba(190,200,216,.055) 34%, rgba(255,255,255,.012) 58%, transparent 72%);
+  box-shadow: inset 16px 18px 70px rgba(255,255,255,.045), 0 0 110px rgba(255,255,255,.035);
+  animation: unseen-orb-float-b 17s ease-in-out infinite alternate;
+}
+.unseen-crystal {
+  opacity: .68 !important;
+  filter: grayscale(1) brightness(1.22) drop-shadow(0 0 34px rgba(255,255,255,.12)) !important;
+}
+.unseen-orbit,
+.unseen-crystal,
+.unseen-depth-scene {
+  will-change: transform, opacity;
+}
+@keyframes unseen-light-drift {
+  0% { background-position: 0% 15%, 100% 0%, 60% 100%, center, center; }
+  100% { background-position: 28% 55%, 65% 34%, 20% 62%, center, center; }
+}
+@keyframes unseen-particle-drift {
+  from { background-position: 0 0, 37px 51px, center, center; }
+  to { background-position: 83px 166px, -100px 188px, center, center; }
+}
+@keyframes unseen-field-breathe {
+  from { opacity: .48; }
+  to { opacity: .82; }
+}
+@keyframes unseen-orb-float-a {
+  from { transform: translate3d(0,0,0) scale(.92); }
+  to { transform: translate3d(11vw,8vh,0) scale(1.13); }
+}
+@keyframes unseen-orb-float-b {
+  from { transform: translate3d(0,0,0) scale(1.08); }
+  to { transform: translate3d(-10vw,-7vh,0) scale(.9); }
+}
+@media (max-width: 700px) {
+  .unseen-screen {
+    background-size: 180% 170%, 180% 170%, 180% 180%, 140% 140%, 100% 100% !important;
+  }
+  .unseen-screen::before { background-size: 66px 66px, 111px 111px, 100% 100%, 100% 100%; }
+  .unseen-grain::before { width: 230px; top: 12%; left: -25%; }
+  .unseen-grain::after { width: 280px; right: -22%; bottom: -5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-screen,
+  .unseen-screen::before,
+  .unseen-grain::before,
+  .unseen-grain::after {
+    animation: none !important;
+  }
+}
