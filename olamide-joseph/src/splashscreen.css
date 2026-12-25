@@ -663,3 +663,91 @@
 @media (prefers-reduced-motion: reduce) {
   .unseen-depth-line { animation: none !important; opacity: 1; transform: none; filter: none; }
 }
+
+
+/* WATER-IMPACT REVEAL — a falling point of light sends quiet ripples beneath the second thought. */
+.unseen-depth-scene {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 760px);
+  min-height: clamp(54px, 7vh, 76px);
+  margin-top: clamp(13px, 2.2vh, 24px);
+  isolation: isolate;
+}
+.unseen-depth-line {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(6px);
+  animation: unseen-depth-reveal .85s 4.38s cubic-bezier(.2,.75,.2,1) forwards;
+}
+.unseen-drop {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -23px;
+  width: 7px;
+  height: 11px;
+  border-radius: 80% 15% 70% 70%;
+  background: linear-gradient(145deg, #fff 0%, #bdbdbd 52%, #777 100%);
+  box-shadow: 0 0 16px rgba(255,255,255,.72), 0 0 36px rgba(255,255,255,.2);
+  opacity: 0;
+  transform: translate(-50%, -24px) rotate(45deg) scale(.75);
+  animation: unseen-drop-fall .72s 3.72s cubic-bezier(.48,.02,.72,.45) forwards;
+}
+.unseen-impact {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 20px;
+  width: 8px;
+  height: 3px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%) scale(.2);
+  box-shadow: 0 0 12px rgba(255,255,255,.28);
+}
+.unseen-impact--one { animation: unseen-water-ripple 1.25s 4.28s ease-out forwards; }
+.unseen-impact--two { animation: unseen-water-ripple 1.45s 4.42s ease-out forwards; }
+.unseen-impact--three { animation: unseen-water-ripple 1.65s 4.56s ease-out forwards; }
+@keyframes unseen-drop-fall {
+  0% { opacity: 0; transform: translate(-50%,-24px) rotate(45deg) scale(.75); }
+  15% { opacity: 1; }
+  78% { opacity: 1; transform: translate(-50%,13px) rotate(45deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,18px) rotate(45deg) scale(.35); }
+}
+@keyframes unseen-water-ripple {
+  0% { opacity: 0; width: 8px; height: 3px; transform: translateX(-50%) scale(.3); }
+  12% { opacity: .8; }
+  100% { opacity: 0; width: min(68vw, 510px); height: 24px; transform: translateX(-50%) scale(1); }
+}
+@media (max-width: 700px) {
+  .unseen-depth-scene {
+    min-height: 58px;
+    margin-top: 14px;
+  }
+  .unseen-depth-line {
+    max-width: 94%;
+    font-size: clamp(10px, 2.65vw, 14px);
+    letter-spacing: .045em;
+    line-height: 1.35;
+  }
+  .unseen-drop { top: -18px; }
+  .unseen-impact { top: 18px; }
+  @keyframes unseen-water-ripple {
+    0% { opacity: 0; width: 8px; height: 3px; transform: translateX(-50%) scale(.3); }
+    12% { opacity: .8; }
+    100% { opacity: 0; width: min(82vw, 360px); height: 18px; transform: translateX(-50%) scale(1); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-drop, .unseen-impact { animation: none !important; opacity: 0; }
+  .unseen-depth-line { animation: none !important; opacity: 1; transform: none; filter: none; }
+}
