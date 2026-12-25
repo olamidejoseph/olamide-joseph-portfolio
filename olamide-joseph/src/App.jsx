@@ -13,6 +13,7 @@ const MarkdownRenderer = lazy(async () => {
 });
 import {
   Activity,
+  Award,
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
@@ -38,7 +39,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { capabilities, projects } from "./data";
+import { capabilities, certifications, projects } from "./data";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
@@ -46,6 +47,7 @@ const navItems = [
   { label: "Work", href: "#work" },
   { label: "System", href: "#system" },
   { label: "About", href: "#about" },
+  { label: "Certifications", href: "#certifications" },
   { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },
 ];
@@ -1489,9 +1491,29 @@ export default function App() {
           </div>
         </section>
 
+ 
+        <section id="certifications" className="certifications-section page-wrap">
+          <div className="section-heading-row certifications-heading">
+            <div><SectionLabel number="05">CREDENTIALS / VERIFIED LEARNING</SectionLabel><h2>LEARNED.<br /><span>THEN EARNED.</span></h2></div>
+            <p className="section-intro">A growing record of certifications and structured learning. Each entry can be updated with its issue date, credential ID and verification link.</p>
+          </div>
+          <div className="certifications-grid">
+            {certifications.map((item) => (
+              <article className="certification-card" key={item.number}>
+                <div className="certification-card-top"><span>{item.number} / CREDENTIAL</span><Award size={18} strokeWidth={1.5} /></div>
+                <h3>{item.title}</h3>
+                <p className="certification-issuer">{item.issuer}</p>
+                <p className="certification-detail">{item.detail}</p>
+                <div className="certification-meta"><span>{item.year}</span><span>{item.credentialId}</span></div>
+                {item.credentialUrl ? <a className="certification-link" href={item.credentialUrl} target="_blank" rel="noopener noreferrer">VERIFY CREDENTIAL <ArrowUpRight size={14} /></a> : <span className="certification-pending">VERIFICATION LINK / OPTIONAL</span>}
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="cv" className="cv-section page-wrap">
           <div className="section-heading-row cv-heading">
-            <div><SectionLabel number="05">THE CREDENTIALS</SectionLabel><h2>THE WORK.<br /><span>ON PAPER.</span></h2></div>
+            <div><SectionLabel number="06">THE CREDENTIALS</SectionLabel><h2>THE WORK.<br /><span>ON PAPER.</span></h2></div>
             <div className="cv-heading-side"><p className="section-intro">A concise record of my frontend skills, selected projects, education, and leadership. Download the PDF or review the full profile below.</p><div className="cv-actions"><a className="button-primary" href={`${import.meta.env.BASE_URL}cv.pdf`} download="Olamide-Joseph-CV.pdf">DOWNLOAD CV PDF <ArrowDownRight size={16}/></a><button className="button-text cv-print-button" onClick={() => window.print()}>PRINT / SAVE AS PDF <ArrowUpRight size={16}/></button></div></div>
           </div>
           <article className="resume-sheet">
