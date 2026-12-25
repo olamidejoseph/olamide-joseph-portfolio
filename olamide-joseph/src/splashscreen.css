@@ -751,3 +751,128 @@
   .unseen-drop, .unseen-impact { animation: none !important; opacity: 0; }
   .unseen-depth-line { animation: none !important; opacity: 1; transform: none; filter: none; }
 }
+
+
+/* RESPONSIVE CINEMATIC IMPACT — make the second reveal an unmistakable visual beat. */
+.unseen-stage {
+  justify-content: center;
+  padding-block: clamp(12px, 2.4vh, 30px);
+}
+.unseen-index { margin-bottom: clamp(18px, 3vh, 34px); }
+.unseen-depth-scene {
+  width: min(100%, 980px);
+  min-height: clamp(116px, 18vh, 190px);
+  margin-top: clamp(16px, 2.8vh, 30px);
+  overflow: visible;
+}
+.unseen-drop {
+  width: 17px;
+  height: 27px;
+  top: -43px;
+  border-radius: 75% 15% 70% 70%;
+  box-shadow: 0 0 20px rgba(255,255,255,.95), 0 0 55px rgba(255,255,255,.48), 0 0 90px rgba(255,255,255,.2);
+}
+.unseen-drop::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 40px;
+  left: 5px;
+  bottom: 17px;
+  border-radius: 100%;
+  background: linear-gradient(to top, rgba(255,255,255,.65), transparent);
+  filter: blur(3px);
+}
+.unseen-impact {
+  top: 36px;
+  width: 14px;
+  height: 7px;
+  border-width: 2px;
+  box-shadow: 0 0 22px rgba(255,255,255,.55), inset 0 0 12px rgba(255,255,255,.24);
+}
+.unseen-impact--one { animation-duration: 1.65s; }
+.unseen-impact--two { animation-duration: 1.9s; }
+.unseen-impact--three { animation-duration: 2.15s; }
+.unseen-depth-line {
+  width: min(94%, 900px);
+  font-size: clamp(18px, 2.35vw, 34px);
+  line-height: 1.18;
+  letter-spacing: .055em;
+  font-weight: 700;
+  text-wrap: balance;
+  text-shadow: 0 0 18px rgba(255,255,255,.28), 0 0 42px rgba(255,255,255,.12);
+  animation-delay: 5.15s;
+}
+@keyframes unseen-drop-fall {
+  0% { opacity: 0; transform: translate(-50%,-48px) rotate(45deg) scale(.7); }
+  12% { opacity: 1; }
+  72% { opacity: 1; transform: translate(-50%,34px) rotate(45deg) scale(1.12); }
+  84% { opacity: 1; transform: translate(-50%,28px) rotate(45deg) scale(.9); }
+  100% { opacity: 0; transform: translate(-50%,40px) rotate(45deg) scale(.4); }
+}
+@keyframes unseen-water-ripple {
+  0% { opacity: 0; width: 10px; height: 4px; transform: translateX(-50%) scale(.2); }
+  10% { opacity: .95; }
+  38% { opacity: .72; }
+  100% { opacity: 0; width: min(76vw, 760px); height: clamp(34px, 5.8vh, 64px); transform: translateX(-50%) scale(1); }
+}
+.unseen-impact--two { animation-delay: 4.78s; }
+.unseen-impact--three { animation-delay: 4.94s; }
+.unseen-impact--one { animation-delay: 4.64s; }
+.unseen-drop { animation-delay: 3.92s; }
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .unseen-typography { font-size: clamp(92px, 12.8vw, 148px); }
+  .unseen-depth-scene { min-height: clamp(112px, 17vh, 160px); }
+  .unseen-depth-line { font-size: clamp(20px, 2.7vw, 29px); }
+}
+@media (max-width: 700px) {
+  .unseen-screen { padding: max(18px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); }
+  .unseen-stage { padding-block: 10px; }
+  .unseen-index { margin-bottom: clamp(16px, 3vh, 26px); }
+  .unseen-typography {
+    font-size: clamp(48px, 12.2vw, 86px);
+    line-height: 1.02;
+    gap: .06em;
+  }
+  .unseen-line--two { font-size: .78em; }
+  .unseen-line--three { font-size: .83em; }
+  .unseen-depth-scene {
+    width: 100%;
+    min-height: clamp(108px, 17vh, 148px);
+    margin-top: 14px;
+  }
+  .unseen-drop { top: -30px; width: 15px; height: 23px; }
+  .unseen-impact { top: 29px; }
+  .unseen-depth-line {
+    width: 100%;
+    max-width: 440px;
+    padding-inline: 4px;
+    font-size: clamp(17px, 4.5vw, 24px);
+    line-height: 1.25;
+    letter-spacing: .035em;
+  }
+  .unseen-caption { margin-top: clamp(16px, 2.8vh, 26px); }
+  @keyframes unseen-water-ripple {
+    0% { opacity: 0; width: 10px; height: 4px; transform: translateX(-50%) scale(.2); }
+    10% { opacity: .95; }
+    38% { opacity: .72; }
+    100% { opacity: 0; width: 88vw; height: 32px; transform: translateX(-50%) scale(1); }
+  }
+}
+@media (max-width: 380px) {
+  .unseen-screen { padding-inline: 13px; }
+  .unseen-typography { font-size: 11.8vw; }
+  .unseen-depth-scene { min-height: 104px; }
+  .unseen-depth-line { font-size: clamp(16px, 4.6vw, 19px); }
+}
+@media (max-height: 720px) {
+  .unseen-stage { padding-block: 4px; }
+  .unseen-index { margin-bottom: 12px; }
+  .unseen-depth-scene { min-height: 104px; margin-top: 10px; }
+  .unseen-caption { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-drop, .unseen-impact { animation: none !important; opacity: 0; }
+  .unseen-depth-line { animation: none !important; opacity: 1; transform: none; filter: none; }
+}
