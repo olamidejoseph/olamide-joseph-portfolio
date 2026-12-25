@@ -1542,3 +1542,80 @@
     transition: none;
   }
 }
+
+
+/* DOT MATRIX / EDITORIAL 3D TYPE — final splash art direction. */
+.unseen-screen::before {
+  content: "" !important; position: absolute !important; z-index: 1 !important;
+  inset: -8% !important; pointer-events: none !important; opacity: .34 !important;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.72) 1px, transparent 1.55px),
+    radial-gradient(circle, rgba(255,255,255,.38) .8px, transparent 1.4px),
+    radial-gradient(circle, rgba(255,255,255,.22) 1.15px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 50%, transparent 24%, rgba(0,0,0,.72) 100%) !important;
+  background-size: 25px 25px, 47px 47px, 89px 89px, 100% 100% !important;
+  background-position: 0 0, 13px 19px, 31px 7px, center !important;
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 0%, rgba(0,0,0,.9) 64%, transparent 100%) !important;
+  transform: none !important;
+  animation: unseen-dot-drift 32s linear infinite, unseen-dot-breathe 5s ease-in-out infinite alternate !important;
+}
+@keyframes unseen-dot-drift {
+  from { background-position: 0 0, 13px 19px, 31px 7px, center; }
+  to { background-position: 25px 25px, -34px 66px, 120px -82px, center; }
+}
+@keyframes unseen-dot-breathe { from { opacity: .23; } to { opacity: .43; } }
+
+.unseen-typography, .unseen-line, .unseen-line--one, .unseen-line--two,
+.unseen-line--three, .unseen-italic {
+  font-family: "Bowlby One SC", "Arial Black", sans-serif !important;
+  font-style: normal !important; font-weight: 400 !important; text-transform: uppercase !important;
+}
+.unseen-typography {
+  width: 100% !important; font-size: clamp(43px, 10.7vw, 176px) !important;
+  line-height: .98 !important; letter-spacing: -.045em !important; gap: .025em !important;
+  perspective: 1100px !important; filter: drop-shadow(0 22px 18px rgba(0,0,0,.58)) !important;
+}
+.unseen-line {
+  position: relative !important; color: #f7f7f5 !important; -webkit-text-fill-color: #f7f7f5 !important;
+  background: linear-gradient(180deg,#fff 0%,#eeeeeb 42%,#bdbdb9 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-stroke: .65px rgba(255,255,255,.7) !important;
+  text-shadow: 0 1px 0 #c9c9c5, 0 2px 0 #999995, 0 4px 0 #62625f,
+    0 6px 0 #363634, 0 9px 0 #171716, 0 15px 24px rgba(0,0,0,.82),
+    0 0 34px rgba(255,255,255,.10) !important;
+  transform: translateZ(0) !important;
+}
+.unseen-line--one { font-size: .72em !important; letter-spacing: .025em !important; }
+.unseen-line--two { font-size: 1em !important; letter-spacing: -.055em !important; }
+.unseen-line--three { font-size: .83em !important; letter-spacing: -.035em !important; gap: .15em !important; }
+.unseen-italic {
+  color: #fff !important; -webkit-text-fill-color: #fff !important;
+  background: linear-gradient(180deg,#fff 0%,#f0f0ed 48%,#a9a9a5 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+}
+.unseen-is {
+  font-family: "IBM Plex Mono", monospace !important; font-size: .17em !important;
+  letter-spacing: .2em !important; color: #bdbdbd !important;
+  -webkit-text-fill-color: #bdbdbd !important; text-shadow: 0 2px 8px rgba(0,0,0,.9) !important;
+}
+.unseen-period {
+  color: #fff !important; -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 4px 0 #777, 0 10px 22px rgba(0,0,0,.8) !important;
+}
+.unseen-index, .unseen-caption, .unseen-progress, .unseen-topline, .unseen-bottomline {
+  text-shadow: 0 1px 8px rgba(0,0,0,.95) !important;
+}
+@media (max-width: 700px) {
+  .unseen-screen::before {
+    opacity: .28 !important; background-size: 22px 22px, 43px 43px, 79px 79px, 100% 100% !important;
+  }
+  .unseen-typography {
+    font-size: clamp(39px, 10.2vw, 76px) !important; line-height: 1.04 !important;
+    letter-spacing: -.05em !important; gap: .055em !important;
+  }
+  .unseen-line--one { font-size: .72em !important; }
+  .unseen-line--two { font-size: .96em !important; letter-spacing: -.065em !important; }
+  .unseen-line--three { font-size: .79em !important; letter-spacing: -.045em !important; }
+}
+@media (max-width: 380px) { .unseen-typography { font-size: 9.8vw !important; } }
+@media (prefers-reduced-motion: reduce) { .unseen-screen::before { animation: none !important; } }
