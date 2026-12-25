@@ -887,14 +887,24 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 
 /* BLACKBOX AMBIENT EXPERIENCE — a denser field of larger living light. */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+}
+.hero-section > :not(.ambient-field) {
+  position: relative;
+  z-index: 1;
+}
 .ambient-field {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
   isolation: isolate;
-  contain: strict;
+  contain: layout paint style;
   opacity: .78;
 }
 .app-shell > header,
