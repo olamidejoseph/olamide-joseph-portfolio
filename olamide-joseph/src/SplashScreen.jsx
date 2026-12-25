@@ -7,7 +7,7 @@ export default function SplashScreen({ children }) {
 
   useEffect(() => {
     const leaveTimer = window.setTimeout(() => setLeaving(true), 6800);
-    const removeTimer = window.setTimeout(() => setVisible(false), 7350);
+    const removeTimer = window.setTimeout(() => setVisible(false), 8250);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
@@ -16,7 +16,9 @@ export default function SplashScreen({ children }) {
 
   return (
     <>
-      {children}
+      <div className={`unseen-site ${leaving ? "unseen-site--revealing" : ""}`}>
+        {children}
+      </div>
       {visible && (
         <div
           className={`unseen-screen ${leaving ? "unseen-screen--leaving" : ""}`}
