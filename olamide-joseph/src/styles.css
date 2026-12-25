@@ -894,6 +894,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   overflow: hidden;
   pointer-events: none;
   isolation: isolate;
+  contain: strict;
   opacity: 1;
 }
 .app-shell > header,
@@ -943,7 +944,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: var(--text);
   opacity: .3;
   box-shadow: 0 0 7px color-mix(in srgb, var(--text) 34%, transparent);
-  will-change: transform, opacity, filter;
   animation:
     ambient-float var(--particle-duration) ease-in-out var(--particle-delay) infinite,
     ambient-twinkle var(--particle-twinkle, 4s) ease-in-out var(--particle-delay) infinite;
@@ -970,12 +970,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   75% { transform: translate3d(-13px, -8px, 0) scale(1.16); }
 }
 @keyframes ambient-twinkle {
-  0%, 100% { opacity: .2; filter: brightness(.9); }
-  18% { opacity: .42; filter: brightness(1.2); }
-  34% { opacity: .88; filter: brightness(2); }
-  48% { opacity: .28; filter: brightness(1); }
-  67% { opacity: .62; filter: brightness(1.55); }
-  82% { opacity: .22; filter: brightness(.85); }
+  0%, 100% { opacity: .2; }
+  18% { opacity: .42; }
+  34% { opacity: .88; }
+  48% { opacity: .28; }
+  67% { opacity: .62; }
+  82% { opacity: .22; }
 }
 @keyframes ambient-drift {
   from { transform: translate3d(0, 0, 0) scale(.9); }
