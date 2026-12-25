@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "olamide-joseph/**"
+      - "olamidejoseph/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
