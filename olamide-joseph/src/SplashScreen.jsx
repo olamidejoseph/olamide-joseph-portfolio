@@ -6,8 +6,8 @@ export default function SplashScreen({ children }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const leaveTimer = window.setTimeout(() => setLeaving(true), 5500);
-    const removeTimer = window.setTimeout(() => setVisible(false), 6100);
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 6400);
+    const removeTimer = window.setTimeout(() => setVisible(false), 7000);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
@@ -26,7 +26,7 @@ export default function SplashScreen({ children }) {
           <div className="unseen-grain" aria-hidden="true" />
           <header className="unseen-topline">
             <span className="unseen-brand"><i /> OLAMIDE JOSEPH</span>
-            <span className="unseen-edition">BLACKBOX / SYSTEM 001</span>
+            <span className="unseen-edition">AN EXPLORATION OF WHAT LIES BENEATH</span>
             <span className="unseen-serial">EST. 001</span>
           </header>
 
@@ -48,30 +48,35 @@ export default function SplashScreen({ children }) {
               <i className="crystal-star crystal-star--three" />
               <span className="crystal-core" />
             </div>
-            <div className="unseen-index"><span>01</span> / SURFACE SCAN <i /> DEPTH UNKNOWN</div>
+            <div className="unseen-index"><span>01</span> / A STUDY IN POSSIBILITY</div>
 
-            <div className="unseen-typography" aria-label="There is more beneath the surface">
-              <span className="unseen-line unseen-line--one">THERE’S MORE</span>
-              <span className="unseen-line unseen-line--two">BENEATH</span>
-              <span className="unseen-line unseen-line--three"><span className="unseen-italic">THE SURFACE<span className="unseen-period">.</span></span></span>
+            <div className="unseen-typography" aria-label="Not everything is visible">
+              <span className="unseen-line unseen-line--one">NOT</span>
+              <span className="unseen-line unseen-line--two">EVERYTHING</span>
+              <span className="unseen-line unseen-line--three">
+                <span className="unseen-is">IS</span>
+                <span className="unseen-italic">VISIBLE<span className="unseen-period">.</span></span>
+              </span>
             </div>
+
+            <div className="unseen-depth-line">THERE’S MORE BENEATH THE SURFACE.</div>
 
             <div className="unseen-caption">
               <span className="unseen-caption-rule" />
-              <span>SURFACE IS ONLY THE INTERFACE</span>
-              <span className="unseen-caption-number">SCAN COMPLETE / 001</span>
+              <span>LOOK BEYOND THE OBVIOUS</span>
+              <span className="unseen-caption-number">001 — 026</span>
             </div>
 
             <div className="unseen-progress" aria-hidden="true">
-              <span className="unseen-progress-label">MAPPING HIDDEN LAYERS</span>
+              <span className="unseen-progress-label">INITIALIZING EXPERIENCE</span>
               <span className="unseen-progress-track"><i /></span>
               <span className="unseen-progress-value">001 / 100</span>
             </div>
           </main>
 
           <footer className="unseen-bottomline">
-            <span>SIGNAL / STRUCTURE / SYSTEM</span>
-            <span className="unseen-enter">ENTER THE BLACKBOX <b>↗</b></span>
+            <span>THOUGHT / FORM / EXPRESSION</span>
+            <span className="unseen-enter">AN OPENING INTO THE UNSEEN <b>↗</b></span>
             <span>PLEASE ENTER</span>
           </footer>
 
