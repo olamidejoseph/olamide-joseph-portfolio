@@ -62,25 +62,14 @@ function getInitialTheme() {
 }
 
 
-const AMBIENT_PARTICLES = Array.from({ length: 840 }, (_, index) => {
-  const seed = index + 1;
-  const randomA = (Math.sin(seed * 157.7 + 31.4) * 43758.5453) % 1;
-  const randomB = (Math.sin(seed * 293.3 + 17.8) * 19341.713) % 1;
-  const randomC = (Math.sin(seed * 431.9 + 73.2) * 73129.117) % 1;
-  const unit = (value) => value - Math.floor(value);
-
-  return {
-    id: index,
-    x: unit(randomA) * 98 + 1,
-    y: unit(randomB) * 98 + 1,
-    delay: -(unit(randomC) * 16),
-    duration: 16 + unit(Math.sin(seed * 91.7) * 17321.9) * 26,
-    size: index % 23 === 0 ? 5 : index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
-    bright: index % 7 === 0,
-    moving: index % 12 === 0,
-  };
-});
-
+const AMBIENT_PARTICLES = Array.from({ length: 54 }, (_, index) => ({
+  id: index,
+  x: (index * 37 + 11) % 100,
+  y: (index * 61 + 7) % 100,
+  delay: -((index * 1.7) % 18),
+  size: index % 9 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
+  bright: index % 4 === 0,
+}));
 function AmbientField() {
   return (
     <div className="ambient-field" aria-hidden="true">
@@ -91,12 +80,11 @@ function AmbientField() {
         {AMBIENT_PARTICLES.map((particle) => (
           <span
             key={particle.id}
-            className={`ambient-particle ${particle.bright ? "particle-bright" : ""} ${particle.moving ? "particle-moving" : ""}`}
+            className={`ambient-particle particle-moving ${particle.bright ? "particle-bright" : ""}`}
             style={{
               "--particle-x": `${particle.x}%`,
               "--particle-y": `${particle.y}%`,
               "--particle-delay": `${particle.delay}s`,
-              "--particle-duration": `${particle.duration}s`,
               "--particle-size": `${particle.size}px`,
             }}
           />
