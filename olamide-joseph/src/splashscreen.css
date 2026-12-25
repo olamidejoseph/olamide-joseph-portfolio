@@ -1295,3 +1295,97 @@
   .unseen-line,.unseen-screen::before { animation:none!important; }
   .unseen-line { opacity:1;transform:none;filter:none; }
 }
+
+
+/* IRON MAN TYPE — flat lettering and a restrained, soft entrance. */
+@font-face {
+  font-family: "IronMan";
+  src: url("https://static.wfonts.com/data/2013/10/04/iron-man/IRONMAN.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.unseen-typography {
+  font-family: "IronMan", "Tektur", "Oxanium", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: .015em !important;
+  line-height: 1.08 !important;
+  perspective: none !important;
+  transform: none !important;
+  transform-style: flat !important;
+  filter: none !important;
+  text-shadow: 0 5px 24px rgba(0,0,0,.24) !important;
+  gap: .055em !important;
+}
+
+.unseen-line,
+.unseen-line--one,
+.unseen-line--two,
+.unseen-line--three,
+.unseen-italic {
+  font-family: "IronMan", "Tektur", "Oxanium", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  color: #edf3fb !important;
+  -webkit-text-fill-color: #edf3fb !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: 0 4px 22px rgba(0,0,0,.24) !important;
+  transform: none !important;
+  transform-style: flat !important;
+  backface-visibility: visible !important;
+  animation: unseen-soft-word-in .95s ease-out both !important;
+}
+.unseen-line--one { animation-delay: .92s !important; }
+.unseen-line--two { animation-delay: 1.18s !important; }
+.unseen-line--three { animation-delay: 1.44s !important; }
+.unseen-period {
+  color: #dce9f8 !important;
+  -webkit-text-fill-color: #dce9f8 !important;
+  text-shadow: none !important;
+}
+.unseen-is {
+  font-family: "Manrope", sans-serif !important;
+  font-style: normal !important;
+  color: rgba(218,230,245,.82) !important;
+  -webkit-text-fill-color: rgba(218,230,245,.82) !important;
+  text-shadow: none !important;
+}
+@keyframes unseen-soft-word-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.unseen-screen::after {
+  animation: unseen-soft-scan 4.2s .7s ease-in-out forwards !important;
+  box-shadow: 0 0 12px rgba(196,222,250,.28), 0 0 34px rgba(124,177,230,.12) !important;
+}
+@keyframes unseen-soft-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  18% { opacity: .34; }
+  82% { opacity: .18; }
+  100% { transform: translateY(125vh); opacity: 0; }
+}
+@media (max-width: 700px) {
+  .unseen-typography {
+    font-size: clamp(43px, 11.2vw, 80px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0 !important;
+  }
+  .unseen-line--one { font-size: .74em !important; }
+  .unseen-line--two { font-size: .94em !important; letter-spacing: -.015em !important; }
+  .unseen-line--three { font-size: .82em !important; letter-spacing: 0 !important; }
+}
+@media (max-width: 380px) {
+  .unseen-typography { font-size: 10.8vw !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unseen-line, .unseen-line--one, .unseen-line--two, .unseen-line--three {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
