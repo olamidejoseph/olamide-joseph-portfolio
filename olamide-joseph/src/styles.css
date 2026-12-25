@@ -2092,3 +2092,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .art-spiral-ring { animation: none; }
 }
+
+
+/* CERTIFICATIONS */
+.certifications-section { padding-top: 95px; padding-bottom: 105px; }
+.certifications-heading { align-items: end; }
+.certifications-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.certification-card { min-width: 0; min-height: 255px; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); background: var(--bg-elevated); transition: border-color .25s ease, transform .25s ease; }
+.certification-card:hover { border-color: var(--line-strong); transform: translateY(-4px); }
+.certification-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .09em; }
+.certification-card-top svg { color: var(--text-soft); }
+.certification-card h3 { margin: 34px 0 9px; font: 600 clamp(19px, 2.2vw, 25px)/1.12 'Space Grotesk', sans-serif; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.certification-issuer { margin: 0; color: var(--text); font-size: 11px; line-height: 1.6; }
+.certification-detail { margin: 8px 0 22px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.certification-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font: 7px 'IBM Plex Mono', monospace; letter-spacing: .04em; }
+.certification-link, .certification-pending { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--text); font: 8px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-decoration: none; }
+.certification-pending { color: var(--muted); }
+.certification-link:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .certifications-section { padding-top: 70px; padding-bottom: 75px; }
+  .certifications-grid { grid-template-columns: 1fr; }
+  .certification-card { min-height: 220px; }
+}
