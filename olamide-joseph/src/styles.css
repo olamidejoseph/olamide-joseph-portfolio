@@ -1024,15 +1024,19 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   50% { opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--text) 10%, transparent); }
 }
 @media (max-width: 700px) {
-  .ambient-field { opacity: .56; }
-  .ambient-grid { background-size: 72px 72px; opacity: .08; }
-  .ambient-glow { filter: blur(65px); }
+  .ambient-field { opacity: .88; }
+  .ambient-grid { background-size: 72px 72px; opacity: .11; }
+  .ambient-glow { filter: blur(58px); opacity: .09; }
+  .ambient-particle { opacity: .48; }
+  .ambient-particle.particle-bright { opacity: .9; }
   .ambient-scanline { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-glow, .ambient-particle, .ambient-scanline,
   .status-dot, .art-live i, .ai-connection-dot { animation: none !important; }
-  .ambient-field { opacity: .28; }
+  .ambient-field { opacity: .88; }
+  .ambient-particle { opacity: .48; }
+  .ambient-particle.particle-bright { opacity: .9; }
   .project-card::after, .archive-card-visual::after, .capability-card::after,
   .operator-card::after, .terminal-window::after, .resume-sheet::after, .hero-art::after {
     transition: none;
