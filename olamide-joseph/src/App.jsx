@@ -1353,9 +1353,10 @@ export default function App() {
   }
 
   return (
-    <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
-      <a className="skip-link" href="#top">SKIP TO CONTENT</a>
+    <>
       <AmbientField />
+      <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
+      <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <InteractionLayer />
       <div className="noise-layer" aria-hidden="true" />
       <header className={`site-header${headerScrolled ? " is-scrolled" : ""}`}>
@@ -1588,6 +1589,7 @@ export default function App() {
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} onOpenAI={openAI} onOpenProject={(project) => { setSelectedProject(project); setActiveView("work"); setPaletteOpen(false); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }} />
       <AIOverlay mode={aiMode} onClose={() => setAiMode(null)} />
-    </div>
+      </div>
+    </>
   );
 }
