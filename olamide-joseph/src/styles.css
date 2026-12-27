@@ -2125,11 +2125,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Restore the solid-black site surface: scrolling content must not reveal the wallpaper beneath it. */
-.app-shell {
-  background: var(--bg);
+/* OPAQUE PAGE BACKGROUND — keep the ambient wallpaper from showing through */
+.app-shell,
+.app-shell > main {
+  background-color: #050505 !important;
+  opacity: 1 !important;
 }
-.app-shell > main,
+
 .app-shell > main > section {
-  background-color: var(--bg);
+  background-color: #050505 !important;
+  opacity: 1 !important;
+}
+
+/* Also cover nested page sections without changing cards or other components. */
+.app-shell > main > section > section {
+  background-color: #050505 !important;
 }
