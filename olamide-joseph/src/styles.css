@@ -2125,21 +2125,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* OPAQUE PAGE BACKGROUND — keep the ambient wallpaper from showing through */
+/* OPAQUE PAGE BACKGROUND — follow the active theme without showing the ambient wallpaper through */
 .app-shell,
 .app-shell > main {
-  background-color: #050505 !important;
+  background-color: var(--bg) !important;
   opacity: 1 !important;
 }
 
 .app-shell > main > section {
-  background-color: #050505 !important;
+  background-color: var(--bg) !important;
   opacity: 1 !important;
 }
 
 /* Also cover nested page sections without changing cards or other components. */
 .app-shell > main > section > section {
-  background-color: #050505 !important;
+  background-color: var(--bg) !important;
 }
 
  
