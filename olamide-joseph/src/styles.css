@@ -2141,3 +2141,47 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .app-shell > main > section > section {
   background-color: #050505 !important;
 }
+
+ 
+/* Portfolio Intelligence — anchor the panel to the actual device viewport. */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.ai-drawer {
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.drawer-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 760px) {
+  .drawer-backdrop {
+    justify-content: flex-end;
+  }
+
+  .ai-drawer {
+    width: min(500px, 100vw);
+    max-width: 100vw;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    border-left: 0;
+  }
+}
