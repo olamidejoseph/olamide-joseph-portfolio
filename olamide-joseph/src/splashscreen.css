@@ -51,36 +51,6 @@
   opacity: .065;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
 }
-.unseen-rain {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.unseen-rain-drop {
-  position: absolute;
-  top: -9vh;
-  left: var(--drop-x);
-  width: var(--drop-size);
-  height: calc(var(--drop-size) * 2.15);
-  border-radius: 80% 18% 72% 72%;
-  background: linear-gradient(145deg, #fff 0%, #dce8f7 34%, #8294ad 72%, rgba(255,255,255,.15) 100%);
-  box-shadow: 0 0 5px rgba(226,238,255,.35), 0 0 12px rgba(184,207,241,.14);
-  opacity: 0;
-  transform: translate3d(-50%,0,0) rotate(42deg);
-  animation: unseen-drop-descent var(--drop-duration) cubic-bezier(.48,.02,.68,.42) var(--drop-delay) both;
-}
-.unseen-rain-drop::after {
-  content: "";
-  position: absolute;
-  width: 1px;
-  height: clamp(18px, 5vh, 52px);
-  left: 50%;
-  bottom: 65%;
-  background: linear-gradient(transparent, rgba(221,235,255,.55));
-  filter: blur(1px);
-}
 .unseen-topline, .unseen-bottomline {
   position: relative;
   z-index: 6;
@@ -93,7 +63,8 @@
   color: #8c929d;
 }
 .unseen-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--unseen-paper); font-weight: 700; letter-spacing: .23em; }
-.unseen-brand i { width: 7px; height: 7px; border: 1px solid #d8e1ef; display: inline-block; transform: rotate(45deg); }
+.unseen-brand-mark { width: 27px; height: 27px; flex: 0 0 27px; display: inline-grid; place-items: center; overflow: hidden; border: 1px solid #f4f4f2; border-radius: 6px; background: #f4f4f2; color: #08090c; }
+.unseen-brand-mark svg { width: 100%; height: 100%; display: block; }
 .unseen-edition { text-align: center; }
 .unseen-serial { color: #c7cfda; }
 .unseen-stage {
@@ -176,11 +147,11 @@
   top: 42%;
   width: 8px;
   height: 3px;
-  border: 1px solid rgba(237,245,255,.85);
+  border: 1.5px solid rgba(245,249,255,.98);
   border-radius: 50%;
   opacity: 0;
   transform: translateX(-50%) scale(.2);
-  box-shadow: 0 0 14px rgba(220,235,255,.34), inset 0 0 8px rgba(255,255,255,.18);
+  box-shadow: 0 0 18px rgba(220,235,255,.62), 0 0 42px rgba(184,207,241,.3), inset 0 0 12px rgba(255,255,255,.28);
 }
 .unseen-impact--one { animation: unseen-water-ripple 1.2s 1.34s ease-out both; }
 .unseen-impact--two { animation: unseen-water-ripple 1.45s 1.48s ease-out both; }
@@ -263,9 +234,10 @@
   100% { opacity: 0; transform: translate3d(-50%,84vh,0) rotate(42deg) scale(.35); }
 }
 @keyframes unseen-water-ripple {
-  0% { opacity: 0; width: 8px; height: 3px; transform: translateX(-50%) scale(.25); }
-  14% { opacity: .3; }
-  100% { opacity: 0; width: min(42vw, 300px); height: 16px; transform: translateX(-50%) scale(1); }
+  0% { opacity: 0; width: 8px; height: 3px; transform: translateX(-50%) scale(.2); }
+  12% { opacity: .82; }
+  42% { opacity: .62; }
+  100% { opacity: 0; width: min(72vw, 560px); height: 34px; transform: translateX(-50%) scale(1); }
 }
 @keyframes unseen-surface-light { 0%,100% { opacity: 0; } 25% { opacity: .9; } 75% { opacity: .22; } }
 @keyframes unseen-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -292,14 +264,13 @@
   .unseen-impact { top: 42%; }
   .unseen-caption { margin-top: 12px; gap: 9px; font-size: 7px; }
   .unseen-progress { grid-template-columns: 1fr minmax(55px, 24%) auto; gap: 7px; font-size: 7px; }
-  .unseen-rain-drop { box-shadow: 0 0 7px rgba(226,238,255,.8), 0 0 16px rgba(184,207,241,.28); }
 }
 @media (max-width: 380px) {
   .unseen-typography { font-size: 11.5vw; }
   .unseen-caption-number { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .unseen-screen, .unseen-screen::after, .unseen-rain-drop, .unseen-impact, .unseen-surface,
+  .unseen-screen, .unseen-screen::after, .unseen-impact, .unseen-surface,
   .unseen-line, .unseen-index, .unseen-caption, .unseen-depth-line, .unseen-progress-track i,
   .unseen-site {
     animation: none !important;
@@ -308,5 +279,5 @@
   .unseen-screen { opacity: 1 !important; transform: none !important; filter: none !important; }
   .unseen-site { opacity: 1 !important; transform: none !important; filter: none !important; }
   .unseen-line, .unseen-index, .unseen-caption, .unseen-depth-line { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
-  .unseen-rain-drop, .unseen-impact, .unseen-surface { display: none !important; }
+  .unseen-impact, .unseen-surface { display: none !important; }
 }
