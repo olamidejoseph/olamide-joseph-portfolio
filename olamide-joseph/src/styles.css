@@ -946,8 +946,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   box-shadow: 0 0 7px color-mix(in srgb, var(--text) 34%, transparent);
 }
 .ambient-particle.particle-moving {
-  /* Particle coordinates are part of the fixed wallpaper, not page motion. */
-  animation: ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
+  /* Each particle drifts only a few pixels around its original wallpaper position. */
+  animation:
+    ambient-particle-drift 24s ease-in-out var(--particle-delay) infinite alternate,
+    ambient-twinkle 7s steps(1, end) var(--particle-delay) infinite;
 }
 .ambient-glow,
 .ambient-glow-two {
@@ -969,6 +971,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: linear-gradient(180deg, transparent, var(--text), transparent);
   transform: translateY(-100%);
   animation: ambient-scan 24s linear infinite;
+}
+@keyframes ambient-particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(3px, -4px, 0); }
+  50% { transform: translate3d(-2px, -6px, 0); }
+  75% { transform: translate3d(4px, 2px, 0); }
 }
 @keyframes ambient-float {
   0%, 100% { transform: translate3d(0, 0, 0) scale(.82); }
