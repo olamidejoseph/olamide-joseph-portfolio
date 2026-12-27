@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
 import "./splashscreen.css";
 
-const fallingDrops = Array.from({ length: 12 }, (_, index) => ({
-  id: index,
-  x: (index * 41 + 7) % 100,
-  delay: 0.2 + ((index * 17) % 23) / 16,
-  duration: 2.8 + ((index * 13) % 18) / 8,
-  size: index % 4 === 0 ? 3 : 2,
-}));
-
 export default function SplashScreen({ children }) {
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
