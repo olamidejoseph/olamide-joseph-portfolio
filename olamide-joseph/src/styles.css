@@ -1957,15 +1957,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Navigation refinement — larger typography, tighter rhythm, quiet ambient detail. */
 .fullscreen-menu {
   isolation:isolate;
-  --bg:#050505;
-  --text:#f4f4f2;
-  --text-soft:#c3c3c0;
-  --muted:#92928f;
-  --line:#252525;
-  --line-strong:#3a3a3a;
-  /* Fully opaque, independent menu surface: no bleed-through from the site ambience. */
-  background:#050505;
+  /* A dedicated, opaque navigation surface. It deliberately differs from the page
+     background while following the active theme. */
+  --menu-surface:#242424;
+  --bg:var(--menu-surface);
+  --text:#f7f7f5;
+  --text-soft:#dededb;
+  --muted:#b4b4af;
+  --line:rgba(255,255,255,.19);
+  --line-strong:rgba(255,255,255,.34);
+  background:
+    radial-gradient(ellipse at 82% 14%, rgba(255,255,255,.15), transparent 42%),
+    radial-gradient(ellipse at 12% 88%, rgba(255,255,255,.075), transparent 38%),
+    linear-gradient(135deg,#303030 0%,#242424 48%,#1d1d1d 100%);
   color:var(--text);
+}
+:root[data-theme="light"] .fullscreen-menu {
+  --menu-surface:#e5e5e1;
+  --bg:var(--menu-surface);
+  --text:#151515;
+  --text-soft:#373735;
+  --muted:#666661;
+  --line:rgba(0,0,0,.17);
+  --line-strong:rgba(0,0,0,.32);
+  background:
+    radial-gradient(ellipse at 82% 14%, rgba(255,255,255,.92), transparent 44%),
+    radial-gradient(ellipse at 12% 88%, rgba(255,255,255,.48), transparent 40%),
+    linear-gradient(135deg,#eeeeea 0%,#e3e3df 52%,#d8d8d3 100%);
 }
 .fullscreen-menu::before {
   content:"";
@@ -1973,13 +1991,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   z-index:-1;
   inset:0;
   pointer-events:none;
-  opacity:.22;
-  /* Quiet concentric etched rings: a separate static treatment, not the site's particles or glow. */
+  opacity:.32;
+  /* Crisp concentric etched rings, independent of the page's ambient wallpaper. */
   background:
     repeating-radial-gradient(
       ellipse at 82% 18%,
       transparent 0 54px,
-      rgba(255,255,255,.12) 55px,
+      color-mix(in srgb,var(--text) 20%,transparent) 55px,
       transparent 56px 82px
     );
   mask-image:linear-gradient(115deg,transparent 8%,#000 58%,transparent 100%);
