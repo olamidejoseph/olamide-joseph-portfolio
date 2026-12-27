@@ -2106,3 +2106,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* The first-screen ambient composition is the single fixed wallpaper site-wide. */
 .app-shell { background: transparent; }
+
+/* Keep the site content transparent so it scrolls over the fixed 54-particle wallpaper.
+   Component surfaces (cards, panels, forms and project visuals) keep their own styling. */
+.app-shell > main,
+.app-shell > main > section {
+  background-color: transparent;
+}
