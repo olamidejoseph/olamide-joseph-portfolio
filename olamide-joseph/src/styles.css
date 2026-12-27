@@ -1957,19 +1957,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Navigation refinement — larger typography, tighter rhythm, quiet ambient detail. */
 .fullscreen-menu {
   isolation:isolate;
-  /* A dedicated, opaque navigation surface. It deliberately differs from the page
-     background while following the active theme. */
-  --menu-surface:#242424;
+  /* Dedicated, fully opaque navigation surface. */
+  --menu-surface:#000;
   --bg:var(--menu-surface);
   --text:#f7f7f5;
   --text-soft:#dededb;
   --muted:#b4b4af;
   --line:rgba(255,255,255,.19);
   --line-strong:rgba(255,255,255,.34);
-  background:
-    radial-gradient(ellipse at 82% 14%, rgba(255,255,255,.15), transparent 42%),
-    radial-gradient(ellipse at 12% 88%, rgba(255,255,255,.075), transparent 38%),
-    linear-gradient(135deg,#303030 0%,#242424 48%,#1d1d1d 100%);
+  background:#000;
   color:var(--text);
 }
 :root[data-theme="light"] .fullscreen-menu {
@@ -1985,14 +1981,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
     radial-gradient(ellipse at 12% 88%, rgba(255,255,255,.48), transparent 40%),
     linear-gradient(135deg,#eeeeea 0%,#e3e3df 52%,#d8d8d3 100%);
 }
-.fullscreen-menu::before {
+:root[data-theme="light"] .fullscreen-menu::before {
   content:"";
   position:absolute;
   z-index:-1;
   inset:0;
   pointer-events:none;
   opacity:.32;
-  /* Crisp concentric etched rings, independent of the page's ambient wallpaper. */
+  /* Crisp etched detail is reserved for the light surface; dark mode stays pure black. */
   background:
     repeating-radial-gradient(
       ellipse at 82% 18%,
@@ -2073,6 +2069,48 @@ button, a { -webkit-tap-highlight-color: transparent; }
     padding:2px 0;
   }
   .menu-number { font-size:7px; }
+}
+/* Compact fullscreen navigation for phones held in landscape orientation. */
+@media (orientation:landscape) and (max-height:600px) {
+  .fullscreen-menu {
+    height:100dvh;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .menu-inner {
+    min-height:100dvh;
+    padding:8px clamp(18px,4vw,42px);
+  }
+  .menu-kicker {
+    min-height:32px;
+    font-size:7px;
+    letter-spacing:.08em;
+  }
+  .menu-close {
+    width:34px;
+    height:34px;
+  }
+  .menu-links {
+    padding:4px 0;
+  }
+  .menu-links a {
+    min-height:clamp(38px,12vh,52px);
+    grid-template-columns:28px minmax(0,1fr) 24px;
+    gap:10px;
+    padding:2px 0;
+    font-size:clamp(30px,5.8vw,54px);
+    line-height:.9;
+  }
+  .menu-number { font-size:7px; }
+  .menu-arrow { width:18px; height:18px; }
+  .menu-footer {
+    padding-top:6px;
+    border-top:1px solid var(--line);
+    font-size:6px;
+    letter-spacing:.06em;
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   .menu-links a,.menu-arrow { transition:none; }
