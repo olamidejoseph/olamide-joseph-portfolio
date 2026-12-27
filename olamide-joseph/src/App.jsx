@@ -680,6 +680,15 @@ function AIOverlay({ mode, onClose }) {
     return () => controller.abort();
   }, [mode]);
 
+  useEffect(() => {
+    if (!mode) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mode]);
+
   async function submitQuestion(event) {
     event.preventDefault();
     const trimmed = question.trim();
@@ -773,7 +782,7 @@ function AIOverlay({ mode, onClose }) {
     }
   }
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {mode && (
         <motion.div
@@ -926,7 +935,8 @@ function AIOverlay({ mode, onClose }) {
           </motion.aside>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
