@@ -1257,6 +1257,22 @@ export default function App() {
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
   useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    const returnHome = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+
+    returnHome();
+    window.addEventListener("pageshow", returnHome);
+
+    return () => {
+      window.removeEventListener("pageshow", returnHome);
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+  useEffect(() => {
     const updateHeader = () => setHeaderScrolled(window.scrollY > 28);
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
