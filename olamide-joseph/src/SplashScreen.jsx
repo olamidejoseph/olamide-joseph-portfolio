@@ -34,23 +34,8 @@ export default function SplashScreen({ children }) {
           aria-label="Entering Olamide Joseph"
         >
           <div className="unseen-grain" aria-hidden="true" />
-          <div className="unseen-rain" aria-hidden="true">
-            {fallingDrops.map((drop) => (
-              <span
-                className="unseen-rain-drop"
-                key={drop.id}
-                style={{
-                  "--drop-x": `${drop.x}%`,
-                  "--drop-delay": `${drop.delay}s`,
-                  "--drop-duration": `${drop.duration}s`,
-                  "--drop-size": `${drop.size}px`,
-                }}
-              />
-            ))}
-          </div>
-
           <header className="unseen-topline">
-            <span className="unseen-brand"><i /> OLAMIDE JOSEPH</span>
+            <span className="unseen-brand"><span className="unseen-brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" focusable="false"><path d="M10 10h11v19H10z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" /><path d="M18 10h13v14c0 3.3-2.1 5-5.4 5H24" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 6h5M28 34h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg></span> OLAMIDE JOSEPH</span>
             <span className="unseen-edition">AN EXPLORATION OF WHAT LIES BENEATH</span>
             <span className="unseen-serial">EST. 001</span>
           </header>
