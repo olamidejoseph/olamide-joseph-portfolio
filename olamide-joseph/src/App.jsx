@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const MarkdownRenderer = lazy(async () => {
   const [markdownModule, gfmModule] = await Promise.all([
@@ -70,9 +71,9 @@ const AMBIENT_PARTICLES = Array.from({ length: 54 }, (_, index) => ({
   size: index % 9 === 0 ? 4 : index % 3 === 0 ? 3 : 2,
   bright: index % 4 === 0,
 }));
-function AmbientField() {
+function AmbientField({ theme }) {
   return (
-    <div className="ambient-field" aria-hidden="true">
+    <div className="ambient-field" data-theme={theme} aria-hidden="true">
       <div className="ambient-glow ambient-glow-one" />
       <div className="ambient-glow ambient-glow-two" />
       <div className="ambient-grid" />
@@ -1354,7 +1355,7 @@ export default function App() {
 
   return (
     <>
-      <AmbientField />
+      {createPortal(<AmbientField theme={theme} />, document.body)}
       <div className={`app-shell theme-${theme}`} data-ambient-experience="active">
       <a className="skip-link" href="#top">SKIP TO CONTENT</a>
       <InteractionLayer />
